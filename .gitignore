@@ -221,3 +221,36 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ---------------------------------------------------------------------------
+# Sabor Express (lo de arriba es la plantilla de GitHub para Python)
+# ---------------------------------------------------------------------------
+
+# Claves: se bloquea cualquier .env, menos el ejemplo, que va sin valores
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Entregas y documentos: las portadas llevan cédulas y el repositorio es público
+*.pdf
+*.doc
+*.docx
+
+# Django: archivos que se generan al publicar y fotos subidas en pruebas
+staticfiles/
+/backend/media/
+
+# Frontend (React con Vite)
+node_modules/
+*.local
+.netlify/
+
+# La plantilla de Python ignora toda carpeta lib/; en React sí es código nuestro
+!/frontend/src/lib/
+
+# Archivos que crean la computadora y los editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
