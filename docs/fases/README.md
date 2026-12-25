@@ -1,0 +1,73 @@
+# Plan de las fases 0 a 8
+
+**Meta:** todo funcionando y publicado el **4 de enero de 2027**.
+
+- 5 de enero: Entrega 4 (pantallas), con la app ya funcionando.
+- 6 de enero: Entrega 5 (backend, frontend y base de datos).
+- 7 de enero: presentación final ante el jurado.
+
+**Alcance:** los 25 requisitos funcionales. Primero los 15 Must (imprescindibles), luego los 7 Should (importantes) y al final los 3 Could (deseables).
+
+## Avance
+
+| Fase | Qué deja listo | Fechas | Estado |
+|---|---|---|---|
+| **0 · Preparar el terreno** | Cuentas, tablero, tokens y este repositorio con sus reglas | 25 dic | Terminada al unir el PR n.º 1 |
+| **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | Pendiente |
+| **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | Pendiente |
+| **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 27 al 29 dic | Pendiente |
+| **4 · Frontend PWA** | Pantallas conectadas con la API y app instalable | 29 y 30 dic | Pendiente |
+| **5 · Participación y gestión** | Paneles del dueño y del administrador, y moderación | 31 dic | Pendiente |
+| **6 · Pruebas** | Pruebas, matriz de trazabilidad y correcciones | 2 ene | Pendiente |
+| **7 · Publicación** | Publicación final con datos reales y código QR | 3 ene | Pendiente |
+| **8 · Presentación final** | Entregas 4 y 5, guía de defensa, ensayo y presentación | 4 al 7 ene | Pendiente |
+
+La **matriz de trazabilidad** es una tabla que une cada requisito con la figura de donde viene y la prueba que lo comprueba.
+
+## Requisitos por fase
+
+| Fase | Requisitos |
+|---|---|
+| 0 | RNF-10 (código ordenado por capas y módulos) |
+| 1 | Pantallas de los 25 RF; RNF-01, RNF-02 y RNF-12 |
+| 2 | Tablas que necesitan los 25 RF; RNF-11 |
+| 3 | 27 dic: RF-01 a RF-09. 28 dic: RF-10 a RF-18. 29 dic: RF-19 a RF-25. Además, RN-01 a RN-07, RNF-06 y RNF-08 |
+| 4 | Restaurantes: RF-01 a RF-09. Cuenta, reseñas y saludo: RF-10 a RF-14 y RF-25. Recetas: RF-15 a RF-18. Además, RNF-03 y RNF-07 |
+| 5 | Dueño: RF-19 a RF-21. Administrador: RF-22 a RF-24 |
+| 6 | Los 25 RF, los 12 RNF y las 7 RN |
+| 7 | RNF-04, RNF-05, RNF-06 y RNF-09, comprobados en la nube |
+
+## Calendario
+
+| Día | Qué se hace |
+|---|---|
+| Vie 25 dic | Fase 0: estructura del repositorio. Arranque de la Fase 1 |
+| Sáb 26 | Fase 1: revisión y ajustes, con vista previa en Netlify. Arranque de la Fase 2 (reanudar Supabase) |
+| Dom 27 | Fase 2: modelos y tablas, backend publicado en Render. Fase 3: RF-01 a RF-09 |
+| Lun 28 | Fase 3: RF-10 a RF-18 |
+| Mar 29 | Fase 3: RF-19 a RF-25. Fase 4: búsqueda, perfil y cómo llegar conectados |
+| Mié 30 | Fase 4: cuenta, reseñas y recetas conectadas; app instalable |
+| Jue 31 | Fase 5: paneles y moderación (día corto) |
+| Vie 1 ene | Descanso |
+| Sáb 2 | Fase 6: pruebas, matriz de trazabilidad y correcciones |
+| Dom 3 | Fase 7: publicación final con datos reales y QR |
+| Lun 4 | App lista. Pantallas en Figma y documento de la Entrega 4 |
+| Mar 5 | Entrega 4. Documento de la Entrega 5 |
+| Mié 6 | Entrega 5. Guía de defensa y ensayo |
+| Jue 7 | Presentación final. Abrir la app 30 minutos antes, para despertar Render |
+
+## Por definir antes de la Fase 2
+
+La ERS pide estos datos, pero las tablas de la Figura 22 todavía no tienen dónde guardarlos. Jhonny decide cómo resolverlos y el cambio se hace a la vez en el código y en el diagrama.
+
+- **Teléfono y fotos del restaurante** (RF-05 y RF-20).
+- **Tasa del día**, para mostrar los precios en bolívares (RF-06).
+- **Horario:** hoy es un solo texto. Para saber si un local está abierto (RF-02 y RF-05) hacen falta las horas de apertura y cierre en un formato que el programa pueda comparar.
+
+## Fase futura (no se programa ahora)
+
+Carrito, pedidos, delivery, notificaciones y pagos.
+
+## Cómo se mantiene al día
+
+Cada hilo actualiza la columna **Estado** en su propio pull request: Pendiente, En progreso, En revisión o Terminada.
