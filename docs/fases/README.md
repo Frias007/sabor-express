@@ -12,8 +12,8 @@
 
 | Fase | Qué deja listo | Fechas | Estado |
 |---|---|---|---|
-| **0 · Preparar el terreno** | Cuentas, tablero, tokens y este repositorio con sus reglas | 25 dic | Terminada al unir el PR n.º 1 |
-| **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | Pendiente |
+| **0 · Preparar el terreno** | Cuentas, tablero, tokens y este repositorio con sus reglas | 25 dic | Terminada |
+| **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | En progreso: Hilo 2 en revisión, Hilo 3 pendiente |
 | **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | Pendiente |
 | **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 27 al 29 dic | Pendiente |
 | **4 · Frontend PWA** | Pantallas conectadas con la API y app instalable | 29 y 30 dic | Pendiente |
@@ -56,13 +56,29 @@ La **matriz de trazabilidad** es una tabla que une cada requisito con la figura 
 | Mié 6 | Entrega 5. Guía de defensa y ensayo |
 | Jue 7 | Presentación final. Abrir la app 30 minutos antes, para despertar Render |
 
-## Por definir antes de la Fase 2
+## Pantallas por hilo (Fase 1)
 
-La ERS pide estos datos, pero las tablas de la Figura 22 todavía no tienen dónde guardarlos. Jhonny decide cómo resolverlos y el cambio se hace a la vez en el código y en el diagrama.
+Las 16 pantallas del mapa de la Figura 20 y los 25 RF se reparten así:
 
-- **Teléfono y fotos del restaurante** (RF-05 y RF-20).
-- **Tasa del día**, para mostrar los precios en bolívares (RF-06).
-- **Horario:** hoy es un solo texto. Para saber si un local está abierto (RF-02 y RF-05) hacen falta las horas de apertura y cierre en un formato que el programa pueda comparar.
+| Hilo | Pantallas | Requisitos |
+|---|---|---|
+| **2 · Inicio y Restaurantes** | Inicio, Top de lugares, Resultados de búsqueda, Perfil del restaurante, Menú y precios, Reseñas, Cómo llegar | RF-01 a RF-09 y RF-25 |
+| **3 · Recetas, Cuenta y Gestión** | Buscador de recetas, Buscar por ingredientes, Detalle de la receta, Crear mi versión, Iniciar sesión o registrarse, Mi cuenta, Favoritos y recetas guardadas, Panel del dueño, Panel del administrador | RF-10 y RF-14 a RF-24 |
+| **3**, dentro de pantallas del Hilo 2 | Confirmar visita (en Cómo llegar), dejar reseña y reportar (en Reseñas) | RF-11 a RF-13 |
+
+## Decidido para la Fase 2
+
+La ERS pide datos que las tablas de la Figura 22 no tenían dónde guardar. Jhonny lo decidió el 25 de diciembre de 2026. Las pantallas de la Fase 1 ya los muestran así:
+
+| Dato | Dónde se guarda | Requisito |
+|---|---|---|
+| Teléfono público del local | Campo `telefono` en `restaurante` | RF-05 y RF-20 |
+| Fotos | Tabla `foto_restaurante`: restaurante, url de Cloudinary, orden | RF-05 y RF-20 |
+| Horario | Tabla `horario_restaurante`: restaurante, día, abre, cierra. Reemplaza al campo `horario` y funciona si el local cierra después de medianoche | RF-02, RF-05 y RF-20 |
+| Tasa del día | Tabla `tasa_cambio`: fecha, valor en Bs, registrada por | RF-06 |
+
+- El administrador registra la tasa dentro de «Gestionar contenido» (RF-24). Esa parte se hace con prioridad Must, porque RF-06 es Must.
+- En la Fase 2 se actualizan a la vez el código, las Figuras 5, 11 y 22, y la ficha 0003.
 
 ## Fase futura (no se programa ahora)
 

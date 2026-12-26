@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* Tokens de diseño: copia exacta de docs/diseno/tokens.md. */
+@theme {
+  /* Letra */
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  /* Colores de área: fuerte y suave */
+  --color-marca: #C4551F;
+  --color-marca-suave: #FFF1E8;
+  --color-recetas: #2E7D5B;
+  --color-recetas-suave: #E9F5EF;
+  --color-cuenta: #2F5D8A;
+  --color-cuenta-suave: #EAF1F8;
+  --color-gestion: #6B4C9A;
+  --color-gestion-suave: #F1ECF8;
+  --color-destaque: #FFE9B8;
+
+  /* Neutros y estados */
+  --color-tinta: #1F2430;
+  --color-tinta-suave: #4E5566;
+  --color-superficie: #F4F5F7;
+  --color-borde: #D5D9E0;
+  --color-borde-campo: #858C99;
+  --color-error: #B42318;
+
+  /* Esquinas */
+  --radius-campo: 12px;
+  --radius-tarjeta: 16px;
+  --radius-hoja: 24px;
+
+  /* Sombra */
+  --shadow-tarjeta: 0 2px 8px rgb(31 36 48 / 0.08);
+}
+
+@layer base {
+  body {
+    @apply bg-white text-base text-tinta antialiased;
+  }
+
+  /* Tailwind v4 deja la flecha normal en los botones; la mano se entiende mejor. */
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+
+  /* Anillo visible para quien navega con el teclado. */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-cuenta;
+  }
+}
+
+/* Filas que se deslizan con el dedo, sin barra visible. */
+@utility sin-barra {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Leaflet usa z-index muy altos; esto deja el mapa por debajo de los menús. */
+.leaflet-container {
+  isolation: isolate;
+  z-index: 0;
+  font-family: inherit;
+}

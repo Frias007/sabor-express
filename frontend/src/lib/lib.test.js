@@ -1,0 +1,109 @@
+import { describe, expect, it } from 'vitest'
+import { conCambio, cuantosFiltros, leerFiltros, sinFiltros } from './filtros.js'
+import {
+  contar,
+  detalleDelHorario,
+  enBolivares,
+  enDolares,
+  enFecha,
+  enHora,
+  enKilometros,
+  horarioSemanal,
+  NBSP,
+  precioBs,
+} from './formatos.js'
+import { enlaceDeRuta, MEDIOS } from './googleMaps.js'
+
+// Los textos usan espacios que no se parten; aquí se cambian por normales.
+const normal = (texto) => texto.replaceAll(NBSP, ' ')
+
+describe('precios (RF-06)', () => {
+  it('muestra dólares y bolívares como se escriben aquí', () => {
+    expect(enDolares('8.00')).toBe('$8')
+    expect(enDolares('7.50')).toBe('$7,50')
+    expect(normal(enBolivares(4000))).toBe('Bs 4.000,00')
+    expect(normal(enBolivares(1234567.5))).toBe('Bs 1.234.567,50')
+  })
+
+  it('convierte con la tasa sin perder céntimos', () => {
+    expect(precioBs('8.00', '500.00')).toBe(4000)
+    expect(precioBs('1.10', '3.30')).toBe(3.63)
+    expect(precioBs('0.05', '412.37')).toBe(20.62)
+  })
+})
+
+describe('textos', () => {
+  it('escribe horas, fechas, distancias y cantidades', () => {
+    expect(normal(enHora('00:30'))).toBe('12:30 a. m.')
+    expect(normal(enHora('12:00'))).toBe('12:00 p. m.')
+    expect(normal(enHora('18:05'))).toBe('6:05 p. m.')
+    expect(enFecha('2026-12-01')).toBe('1 de diciembre de 2026')
+    expect(normal(enKilometros(2.39))).toBe('2,4 km')
+    expect(contar(1, 'reseña')).toBe('1 reseña')
+    expect(contar(9, 'local', 'locales')).toBe('9 locales')
+  })
+
+  it('explica cuándo abre o cierra', () => {
+    const detalle = (abierto, hora, dia, enDias) =>
+      normal(detalleDelHorario({ abierto, siempre: false, cambio: { hora, dia, enDias } }))
+    expect(detalle(true, '01:00', 5, 1)).toBe('cierra a la 1:00 a. m.')
+    expect(detalle(true, '00:00', 5, 1)).toBe('cierra a medianoche')
+    expect(detalle(false, '18:00', 4, 0)).toBe('abre a las 6:00 p. m.')
+    expect(detalle(false, '11:00', 5, 1)).toBe('abre mañana a las 11:00 a. m.')
+    expect(detalle(false, '11:00', 1, 3)).toBe('abre el martes a las 11:00 a. m.')
+    expect(detalleDelHorario({ abierto: true, siempre: true, cambio: null })).toBe('las 24 horas')
+  })
+
+  it('arma la semana completa, con los días cerrados', () => {
+    const semana = horarioSemanal([
+      { dia: 4, abre: '18:00', cierra: '21:00' },
+      { dia: 4, abre: '11:00', cierra: '15:00' },
+    ])
+    expect(semana).toHaveLength(7)
+    expect(semana[0].turnos).toEqual(['Cerrado'])
+    expect(semana[4].turnos.map(normal)).toEqual([
+      '11:00 a. m. a 3:00 p. m.',
+      '6:00 p. m. a 9:00 p. m.',
+    ])
+  })
+})
+
+describe('ruta en Google Maps (RF-09)', () => {
+  it('ofrece carro, moto y a pie', () => {
+    expect(MEDIOS.map(({ id }) => id)).toEqual(['carro', 'moto', 'pie'])
+  })
+
+  it('lleva el destino y el medio, pero no la ubicación de la persona (RNF-07)', () => {
+    const enlace = new URL(enlaceDeRuta({ lat: 8.6129, lng: -70.2203 }, 'driving'))
+    expect(enlace.origin + enlace.pathname).toBe('https://www.google.com/maps/dir/')
+    expect(Object.fromEntries(enlace.searchParams)).toEqual({
+      api: '1',
+      destination: '8.6129,-70.2203',
+      travelmode: 'driving',
+    })
+  })
+})
+
+describe('filtros en la dirección', () => {
+  it('lee los filtros e ignora valores desconocidos', () => {
+    const filtros = leerFiltros(
+      new URLSearchParams('q=pizza&abierto=1&distancia=2&precio=gratis&orden=otro'),
+    )
+    expect(filtros).toMatchObject({
+      texto: 'pizza',
+      abierto: true,
+      distancia: 2,
+      precio: null,
+      orden: 'valoracion',
+    })
+    expect(cuantosFiltros(filtros)).toBe(2)
+  })
+
+  it('cambia y quita filtros sin perder la búsqueda', () => {
+    const inicio = new URLSearchParams('q=pizza')
+    const conAbierto = conCambio(inicio, 'abierto', true)
+    expect(conAbierto.toString()).toBe('q=pizza&abierto=1')
+    expect(conCambio(conAbierto, 'abierto', false).toString()).toBe('q=pizza')
+    expect(sinFiltros(conAbierto).toString()).toBe('q=pizza')
+  })
+})

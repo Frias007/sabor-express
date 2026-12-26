@@ -1,0 +1,40 @@
+import { useOutletContext } from 'react-router'
+import { Cargando } from '../../componentes/Datos.jsx'
+import { obtenerTasa } from '../../lib/api.js'
+import { enBolivares, enDolares, enFecha, precioBs } from '../../lib/formatos.js'
+import { useConsulta } from '../../lib/useConsulta.js'
+
+/** Menú con precios en dólares y en bolívares, según la tasa del día (RF-06). */
+export default function Menu() {
+  const { productos } = useOutletContext()
+  const { datos: tasa, cargando } = useConsulta(obtenerTasa)
+  if (cargando) return <Cargando />
+
+  return (
+    <section className="max-w-3xl">
+      <h2 className="text-xl font-semibold">Menú y precios</h2>
+      <p className="mt-2 rounded-campo bg-destaque px-4 py-3 text-sm">
+        Tasa del {enFecha(tasa.fecha)}: {enBolivares(Number(tasa.valor_bs))} por dólar.
+      </p>
+      <ul className="mt-2 divide-y divide-borde">
+        {productos.map(({ id, nombre, precio_usd, disponible }) => (
+          <li
+            key={id}
+            className={`flex items-start justify-between gap-4 py-4 ${disponible ? '' : 'text-tinta-suave'}`}
+          >
+            <span>
+              {nombre}
+              {!disponible && <span className="block text-sm">No disponible por ahora</span>}
+            </span>
+            <span className="shrink-0 text-right">
+              <strong className="block font-semibold">{enDolares(precio_usd)}</strong>
+              <span className="text-sm text-tinta-suave">
+                {enBolivares(precioBs(precio_usd, tasa.valor_bs))}
+              </span>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )
+}
