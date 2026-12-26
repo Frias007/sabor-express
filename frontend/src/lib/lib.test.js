@@ -8,6 +8,8 @@ import {
   enFecha,
   enHora,
   enKilometros,
+  enlaceDeLlamada,
+  enTelefono,
   horarioSemanal,
   NBSP,
   precioBs,
@@ -41,6 +43,11 @@ describe('textos', () => {
     expect(normal(enKilometros(2.39))).toBe('2,4 km')
     expect(contar(1, 'reseña')).toBe('1 reseña')
     expect(contar(9, 'local', 'locales')).toBe('9 locales')
+  })
+
+  it('muestra el teléfono local y llama con el código del país', () => {
+    expect(enTelefono('+58 273-5526335')).toBe('0273-5526335')
+    expect(enlaceDeLlamada('+58 273-5526335')).toBe('tel:+582735526335')
   })
 
   it('explica cuándo abre o cierra', () => {

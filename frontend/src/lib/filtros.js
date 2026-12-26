@@ -7,9 +7,9 @@ export const DISTANCIAS = [
 ]
 
 export const PRECIOS = [
-  { valor: 'hasta-5', nombre: 'Hasta $5' },
-  { valor: '5-a-10', nombre: 'De $5 a $10' },
-  { valor: 'mas-de-10', nombre: 'Más de $10' },
+  { valor: 'hasta-10', nombre: 'Hasta $10' },
+  { valor: '10-a-15', nombre: 'De $10 a $15' },
+  { valor: 'mas-de-15', nombre: 'Más de $15' },
 ]
 
 export const ORDENES = [

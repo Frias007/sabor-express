@@ -2,7 +2,9 @@
 
 Es el mesonero de Sabor Express: lo que la persona ve y toca. Muestra las pantallas, toma el pedido y lo lleva a la ventanilla (la API REST). No guarda datos ni decide reglas; eso lo hace la cocina, en `backend/`.
 
-**Estado:** prototipo navegable de Inicio y Restaurantes, con datos de ejemplo. Recetas, Mi cuenta y Gestión llegan en el siguiente hilo. En la Fase 4 este mismo prototipo se conecta con la API ([por qué se hizo así](../docs/decisiones/0002-pantallas-en-react.md)).
+**Estado:** prototipo navegable de Inicio y Restaurantes, con cinco locales reales de Barinas y tres de ejemplo. Recetas, Mi cuenta y Gestión llegan en el siguiente hilo. En la Fase 4 este mismo prototipo se conecta con la API ([por qué se hizo así](../docs/decisiones/0002-pantallas-en-react.md)).
+
+**Sitio en Netlify:** <https://sabor-express-barinas.netlify.app>. Cada pull request tiene además su propia vista previa: `https://deploy-preview-NÚMERO--sabor-express-barinas.netlify.app`.
 
 **Tecnología:** React con Vite, Tailwind CSS v4 y PWA. Se publica en Netlify.
 
@@ -23,7 +25,7 @@ Siguen el mapa de pantallas de la Figura 20. Cada una lleva su color (ver los [t
 ```text
 frontend/
 ├── index.html           La única página; React dibuja todo lo demás
-├── public/              Íconos, datos para instalar la app y dibujos de ejemplo
+├── public/              Íconos, datos para instalar la app, fotos provisionales y dibujos
 └── src/
     ├── App.jsx          Mapa de pantallas: qué dirección muestra cada una
     ├── estilos.css      Los tokens de diseño
@@ -49,7 +51,8 @@ frontend/
 
 - **Orden:** gana la mejor nota, redondeada a un decimal. Si empatan, va primero el más cercano. También se puede ordenar por cercanía.
 - **Sin permiso de ubicación:** la distancia se mide desde la Plaza Bolívar de Barinas, y la pantalla dice «del centro». La ubicación solo se pide al tocar el botón y no sale del navegador (RNF-07).
-- **Rango de precio:** usa el precio promedio de los productos disponibles.
+- **Local sin reseñas:** dice «Aún sin reseñas» en lugar de mostrar una nota, y no entra al Top. En los resultados cuenta como un 4,0, el punto de partida del promedio bayesiano.
+- **Rango de precio:** usa el precio promedio de los productos disponibles: hasta $10, de $10 a $15 y más de $15.
 - **Moto:** Google Maps no ofrece rutas de moto en Venezuela, así que se abre la ruta de carro.
 - **Saludo sin cuenta:** el de Barinas, donde comienza la app. Con la sesión iniciada será el de la región de cada persona.
 

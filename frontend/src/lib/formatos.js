@@ -48,6 +48,12 @@ export function enFecha(fecha) {
   )
 }
 
+/** «+58 273-5526335» → «0273-5526335», como se marca dentro del país. */
+export const enTelefono = (telefono) => telefono.replace(/^\+58\s*/, '0')
+
+/** Enlace para llamar, con el código del país para que sirva desde cualquier parte. */
+export const enlaceDeLlamada = (telefono) => `tel:${telefono.replace(/[^+\d]/g, '')}`
+
 export const nombreDelDia = (dia) => DIAS[dia]
 
 /** «18:30» → «6:30 p. m.». */

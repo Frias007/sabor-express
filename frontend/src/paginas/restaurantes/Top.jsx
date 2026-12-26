@@ -21,7 +21,7 @@ export default function Top() {
       <Volver destino="/" />
       <h1 className="mt-1 text-2xl font-semibold">Top de lugares</h1>
       <p className="mt-1 mb-4 max-w-2xl text-tinta-suave">
-        Los 5 mejor valorados por la gente. Cuentan la nota y cuántas personas opinaron: una sola
+        Los mejor valorados por la gente. Cuentan la nota y cuántas personas opinaron: una sola
         opinión excelente no le gana a cien muy buenas.
       </p>
       <AvisoUbicacion />

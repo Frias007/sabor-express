@@ -14,7 +14,7 @@ export default function Menu() {
     <section className="max-w-3xl">
       <h2 className="text-xl font-semibold">Menú y precios</h2>
       <p className="mt-2 rounded-campo bg-destaque px-4 py-3 text-sm">
-        Tasa del {enFecha(tasa.fecha)}: {enBolivares(Number(tasa.valor_bs))} por dólar.
+        {tasa.es_ejemplo ? 'Tasa de ejemplo' : 'Tasa'} del {enFecha(tasa.fecha)}: {enBolivares(Number(tasa.valor_bs))} por dólar.
       </p>
       <ul className="mt-2 divide-y divide-borde">
         {productos.map(({ id, nombre, precio_usd, disponible }) => (

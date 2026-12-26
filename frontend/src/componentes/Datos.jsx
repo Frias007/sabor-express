@@ -1,4 +1,4 @@
-import { IconClock, IconMapPin, IconStarFilled } from '@tabler/icons-react'
+import { IconClock, IconMapPin, IconStar, IconStarFilled } from '@tabler/icons-react'
 import {
   contar,
   detalleDelHorario,
@@ -10,6 +10,17 @@ import { useUbicacion } from '../lib/ubicacion.js'
 /** Nota ponderada y cantidad de reseñas: «★ 4,7 · 101 reseñas». */
 export function Valoracion({ restaurante, corta = false }) {
   const { valoracion, total_resenas: total } = restaurante
+
+  // Sin reseñas no hay nota que mostrar: un número aquí parecería una opinión.
+  if (total === 0) {
+    return (
+      <span className="inline-flex items-center gap-1 whitespace-nowrap text-tinta-suave">
+        <IconStar size={16} aria-hidden />
+        {corta ? 'Sin reseñas' : 'Aún sin reseñas'}
+      </span>
+    )
+  }
+
   return (
     <span className="inline-flex items-center gap-1 whitespace-nowrap">
       <IconStarFilled size={16} className="text-marca" aria-hidden />
@@ -54,6 +65,17 @@ export function Etiqueta({ children }) {
   return (
     <span className="inline-flex items-center gap-1 rounded-full bg-marca-suave px-2.5 py-1 text-xs font-medium">
       {children}
+    </span>
+  )
+}
+
+/** Distingue los locales inventados de los reales mientras dure el prototipo. */
+export function EtiquetaEjemplo({ className = '' }) {
+  return (
+    <span
+      className={`inline-flex items-center rounded-full bg-destaque px-2.5 py-1 text-xs font-medium ${className}`}
+    >
+      Ejemplo
     </span>
   )
 }

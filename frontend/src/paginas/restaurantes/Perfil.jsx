@@ -1,6 +1,6 @@
 import { IconMapPin, IconPhone } from '@tabler/icons-react'
 import { useOutletContext } from 'react-router'
-import { horarioSemanal } from '../../lib/formatos.js'
+import { enlaceDeLlamada, enTelefono, horarioSemanal } from '../../lib/formatos.js'
 import Galeria from './Galeria.jsx'
 
 function Horario({ filas, hoy }) {
@@ -53,13 +53,13 @@ export default function Perfil() {
           </li>
           <li>
             <a
-              href={`tel:${telefono.replaceAll('-', '')}`}
+              href={enlaceDeLlamada(telefono)}
               className="flex min-h-11 items-center gap-3"
             >
               <IconPhone size={22} className="shrink-0 text-marca" aria-hidden />
               <span className="underline underline-offset-4">
                 <span className="sr-only">Llamar al </span>
-                {telefono}
+                {enTelefono(telefono)}
               </span>
             </a>
           </li>

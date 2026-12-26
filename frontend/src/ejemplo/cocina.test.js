@@ -18,9 +18,15 @@ const nombres = (filtros) => buscar(filtros).map(({ nombre }) => nombre)
 
 describe('búsqueda (RF-01)', () => {
   it('encuentra por tipo de comida, nombre y plato', () => {
-    expect(nombres({ texto: 'pizza' })).toEqual(['Pizzería La Llanera', 'Pizzas Doña Luna'])
-    expect(nombres({ texto: 'samán' })).toEqual(['Arepera El Samán'])
-    expect(buscar({ texto: 'pabellon' })[0].plato_encontrado.nombre).toBe('Pabellón criollo')
+    expect(nombres({ texto: 'pizza' })).toEqual([
+      'Pizzería La Llanera',
+      'Pizzas Doña Luna',
+      'El Budare',
+      'La Cascada',
+      'El Pollo Dorado',
+    ])
+    expect(nombres({ texto: 'cachamita' })).toEqual(['La Cachamita Dorada'])
+    expect(buscar({ texto: 'cachama frita' })[0].plato_encontrado.precio_usd).toBe('15.00')
   })
 
   it('no distingue acentos, mayúsculas ni plurales', () => {
@@ -35,20 +41,27 @@ describe('búsqueda (RF-01)', () => {
 
 describe('filtros (RF-02)', () => {
   it('muestra solo los abiertos', () => {
-    const abiertos = nombres({ abierto: true })
-    expect(abiertos).toContain('Pizzería La Llanera')
-    expect(abiertos).not.toContain('El Bagre Dorado')
+    const LUNES_10AM = new Date('2026-12-28T10:00:00-04:00')
+    const abiertos = buscarRestaurantes({ punto, abierto: true }, LUNES_10AM)
+    expect(abiertos.map(({ nombre }) => nombre).toSorted()).toEqual([
+      'El Budare',
+      'La Cachamita Dorada',
+      'La Cascada',
+    ])
   })
 
   it('filtra por categoría, distancia, precio y delivery', () => {
-    expect(buscar({ categoria: 1 })).toHaveLength(2)
+    expect(buscar({ categoria: 4 }).map(({ nombre }) => nombre).toSorted()).toEqual([
+      'El Budare',
+      'El Pollo Dorado',
+    ])
     expect(buscar({ distancia: 2 }).every(({ distancia_km }) => distancia_km <= 2)).toBe(true)
-    expect(nombres({ precio: 'mas-de-10' })).toEqual(['Parrilla El Estero'])
+    expect(nombres({ precio: '10-a-15' }).toSorted()).toEqual(['El Budare', 'La Cachamita Dorada'])
     expect(buscar({ delivery: true }).every(({ ofrece_delivery }) => ofrece_delivery)).toBe(true)
   })
 
   it('cada restaurante cae en un solo rango de precio', () => {
-    const porRango = ['hasta-5', '5-a-10', 'mas-de-10'].flatMap((precio) => nombres({ precio }))
+    const porRango = ['hasta-10', '10-a-15', 'mas-de-15'].flatMap((precio) => nombres({ precio }))
     expect(porRango.toSorted()).toEqual(nombres({}).toSorted())
   })
 })
@@ -71,9 +84,13 @@ describe('orden y Top (RF-03 y RF-04)', () => {
     expect(orden('cercania')).toEqual(['cerca', 'lejos', 'mejor'])
   })
 
-  it('el Top trae los primeros de la lista completa', () => {
+  it('el Top va de mejor a peor nota y deja fuera a los que no tienen reseñas', () => {
     const top = topDeLugares({ punto, cantidad: 5 }, VIERNES_7PM)
-    expect(top.map(({ nombre }) => nombre)).toEqual(nombres({}).slice(0, 5))
+    expect(top.map(({ nombre }) => nombre)).toEqual([
+      'El Fogón de la Abuela',
+      'Pizzería La Llanera',
+      'Pizzas Doña Luna',
+    ])
   })
 })
 
@@ -92,6 +109,26 @@ describe('reglas de negocio', () => {
   it('RN-06: el restaurante Pendiente no se ve ni con el enlace directo', () => {
     expect(nombres({})).not.toContain('Hamburguesas Por Aprobar')
     expect(obtenerRestaurante({ id: 30, punto }, VIERNES_7PM)).toBeNull()
+  })
+})
+
+describe('locales reales', () => {
+  const reales = buscar({}).filter(({ es_ejemplo }) => !es_ejemplo)
+
+  it('son cinco, con diez platos, siete días de horario y su foto', () => {
+    expect(reales).toHaveLength(5)
+    for (const { productos, horarios, fotos } of reales) {
+      expect(productos).toHaveLength(10)
+      expect(new Set(horarios.map(({ dia }) => dia)).size).toBe(7)
+      expect(fotos).toHaveLength(1)
+    }
+  })
+
+  it('no tienen ninguna reseña inventada', () => {
+    for (const { id, total_resenas } of reales) {
+      expect(total_resenas).toBe(0)
+      expect(resenasDe({ id })).toEqual([])
+    }
   })
 })
 

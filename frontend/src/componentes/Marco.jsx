@@ -112,7 +112,8 @@ export default function Marco() {
 
       <footer className="border-t border-borde bg-superficie">
         <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-tinta-suave">
-          Esto es un prototipo: los locales, precios, fotos y reseñas son de ejemplo.
+          Esto es un prototipo. Los locales marcados «Ejemplo», sus reseñas y la tasa del día son
+          inventados. Las fotos de los demás locales son provisionales.
         </p>
       </footer>
 

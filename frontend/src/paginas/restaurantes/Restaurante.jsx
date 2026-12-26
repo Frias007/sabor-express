@@ -6,6 +6,7 @@ import {
   Distancia,
   EstadoDelLocal,
   Etiqueta,
+  EtiquetaEjemplo,
   Valoracion,
 } from '../../componentes/Datos.jsx'
 import Volver from '../../componentes/Volver.jsx'
@@ -44,7 +45,8 @@ export default function Restaurante() {
     )
   }
 
-  const { nombre, categorias, horario_ahora, distancia_km, ofrece_delivery } = restaurante
+  const { nombre, categorias, horario_ahora, distancia_km, ofrece_delivery, es_ejemplo } =
+    restaurante
 
   return (
     <article>
@@ -59,6 +61,7 @@ export default function Restaurante() {
               <Etiqueta key={categoria.id}>{categoria.nombre}</Etiqueta>
             ))}
             {ofrece_delivery && <Etiqueta>Delivery</Etiqueta>}
+            {es_ejemplo && <EtiquetaEjemplo />}
           </div>
           <Valoracion restaurante={restaurante} />
           <EstadoDelLocal horario={horario_ahora} />

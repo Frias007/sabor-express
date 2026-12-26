@@ -65,8 +65,10 @@ export function buscarRestaurantes({ punto, texto = '', orden, ...filtros }, aho
   return ordenar(encontrados, orden)
 }
 
+/** Mejor valorados por la gente: sin reseñas todavía no se entra al Top. */
 export function topDeLugares({ punto, cantidad }, ahora) {
-  return ordenar(visibles(punto, ahora)).slice(0, cantidad)
+  const conResenas = visibles(punto, ahora).filter(({ total_resenas }) => total_resenas > 0)
+  return ordenar(conResenas).slice(0, cantidad)
 }
 
 export function obtenerRestaurante({ id, punto }, ahora) {

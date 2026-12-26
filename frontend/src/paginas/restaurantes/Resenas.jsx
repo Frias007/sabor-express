@@ -1,4 +1,9 @@
-import { IconRosetteDiscountCheckFilled, IconStar, IconStarFilled } from '@tabler/icons-react'
+import {
+  IconMessageCircle,
+  IconRosetteDiscountCheckFilled,
+  IconStar,
+  IconStarFilled,
+} from '@tabler/icons-react'
 import { useMemo } from 'react'
 import { useOutletContext } from 'react-router'
 import { Cargando } from '../../componentes/Datos.jsx'
@@ -86,6 +91,18 @@ export default function Resenas() {
     obtenerResenas,
     useMemo(() => ({ id }), [id]),
   )
+
+  if (total_resenas === 0) {
+    return (
+      <section className="rounded-tarjeta bg-superficie px-5 py-10 text-center">
+        <IconMessageCircle size={36} className="mx-auto text-marca" aria-hidden />
+        <h2 className="mt-3 text-xl font-semibold">Aún no hay reseñas</h2>
+        <p className="mx-auto mt-2 max-w-md text-tinta-suave">
+          Nadie ha opinado todavía sobre {nombre}. Cuando alguien cuente cómo le fue, lo verás aquí.
+        </p>
+      </section>
+    )
+  }
 
   return (
     <section className="grid items-start gap-6 lg:grid-cols-[24rem_1fr] lg:gap-10">

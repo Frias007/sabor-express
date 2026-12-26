@@ -95,9 +95,12 @@ export default function Resultados() {
   const { datos: categorias = [] } = useConsulta(obtenerCategorias)
 
   // «replace» evita que cada filtro sume un paso al botón de volver.
-  const actualizar = (nuevos) => setParametros(nuevos, { replace: true })
-  const cambiar = (nombre, valor) => actualizar(conCambio(parametros, nombre, valor))
-  const quitarFiltros = () => actualizar(sinFiltros(parametros))
+  // Se parte siempre de la dirección actual: así dos toques seguidos no se pisan.
+  const actualizar = (cambio) =>
+    setParametros(cambio(new URLSearchParams(window.location.search)), { replace: true })
+  const cambiar = (nombre, valor) =>
+    actualizar((actuales) => conCambio(actuales, nombre, valor))
+  const quitarFiltros = () => actualizar(sinFiltros)
 
   const enCuadricula = parametros.get('vista') === 'cuadricula'
   const activos = cuantosFiltros(filtros)

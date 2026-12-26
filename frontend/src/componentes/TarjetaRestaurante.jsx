@@ -1,7 +1,13 @@
 import { Link } from 'react-router'
 import { enDolares } from '../lib/formatos.js'
 import BotonIr from './BotonIr.jsx'
-import { Distancia, EstadoDelLocal, Etiqueta, Valoracion } from './Datos.jsx'
+import {
+  Distancia,
+  EstadoDelLocal,
+  Etiqueta,
+  EtiquetaEjemplo,
+  Valoracion,
+} from './Datos.jsx'
 
 const nombres = (categorias) => categorias.map(({ nombre }) => nombre).join(' · ')
 
@@ -13,7 +19,7 @@ const nombres = (categorias) => categorias.map(({ nombre }) => nombre).join(' ·
  */
 export default function TarjetaRestaurante({ restaurante, puesto, enCuadricula = false }) {
   const { id, nombre, categorias, fotos, horario_ahora, distancia_km } = restaurante
-  const { ofrece_delivery, precio_promedio, plato_encontrado } = restaurante
+  const { ofrece_delivery, precio_promedio, plato_encontrado, es_ejemplo } = restaurante
 
   const foto = (
     <div className={`relative shrink-0 ${enCuadricula ? '' : 'w-28 self-stretch sm:w-40'}`}>
@@ -29,6 +35,7 @@ export default function TarjetaRestaurante({ restaurante, puesto, enCuadricula =
           {puesto}
         </span>
       )}
+      {es_ejemplo && <EtiquetaEjemplo className="absolute bottom-2 left-2" />}
     </div>
   )
 
@@ -71,7 +78,7 @@ export default function TarjetaRestaurante({ restaurante, puesto, enCuadricula =
         <Valoracion restaurante={restaurante} />
         <EstadoDelLocal horario={horario_ahora} />
         {plato_encontrado && (
-          <p>
+          <p className="line-clamp-3">
             Tiene <strong className="font-semibold">{plato_encontrado.nombre}</strong> a{' '}
             {enDolares(plato_encontrado.precio_usd)}
           </p>

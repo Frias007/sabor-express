@@ -36,5 +36,5 @@ Las pantallas (el mesonero) solo hablan con `frontend/src/lib/api.js` (la ventan
 
 **Lo que hay que cuidar**
 
-- Los datos son inventados. El pie de la app lo dice, y se quita cuando haya datos reales.
+- Hay locales reales y locales inventados. Los inventados llevan la etiqueta «Ejemplo» y el pie de la app lo explica; se quitan antes de la publicación final.
 - Si una pantalla cambia después de pasarla a Figma, hay que actualizar la captura. Por eso Figma se hace el 4 de enero, con la app lista.

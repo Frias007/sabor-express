@@ -38,9 +38,9 @@ export function coincidencia(restaurante, texto) {
 
 /** Rangos del filtro de precio, según el precio promedio del menú disponible. */
 export const RANGOS_DE_PRECIO = {
-  'hasta-5': ({ precio_promedio: precio }) => precio <= 5,
-  '5-a-10': ({ precio_promedio: precio }) => precio > 5 && precio <= 10,
-  'mas-de-10': ({ precio_promedio: precio }) => precio > 10,
+  'hasta-10': ({ precio_promedio: precio }) => precio <= 10,
+  '10-a-15': ({ precio_promedio: precio }) => precio > 10 && precio <= 15,
+  'mas-de-15': ({ precio_promedio: precio }) => precio > 15,
 }
 
 /** Verdadero si el restaurante cumple todos los filtros marcados (RF-02). */
