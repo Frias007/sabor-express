@@ -1,0 +1,51 @@
+[
+  {
+    "nombre": "Equipo Sabor Express",
+    "correo": "equipo@example.com",
+    "rol": "ADMINISTRADOR",
+    "region": "Barinas",
+    "favoritos": [],
+    "recetas_guardadas": []
+  },
+  {
+    "nombre": "María Pérez",
+    "correo": "maria@example.com",
+    "rol": "USUARIO",
+    "region": "Barinas",
+    "favoritos": ["El Fogón de la Abuela"],
+    "recetas_guardadas": ["Pabellón criollo"]
+  },
+  { "nombre": "Ramón Quintero", "correo": "ramon@example.com", "rol": "DUEÑO", "region": "Barinas", "favoritos": [], "recetas_guardadas": [] },
+  { "nombre": "Rosa Abreu", "correo": "rosa@example.com", "rol": "DUEÑO", "region": "Barinas", "favoritos": [], "recetas_guardadas": [] },
+  { "nombre": "Wilmer Paredes", "correo": "wilmer@example.com", "rol": "DUEÑO", "region": "Barinas", "favoritos": [], "recetas_guardadas": [] },
+  { "nombre": "Luna Contreras", "correo": "luna@example.com", "rol": "DUEÑO", "region": "Barinas", "favoritos": [], "recetas_guardadas": [] },
+  {
+    "nombre": "José Gregorio M.",
+    "correo": "josegregorio@example.com",
+    "rol": "USUARIO",
+    "region": "Barinas",
+    "favoritos": [],
+    "recetas_guardadas": []
+  },
+  { "nombre": "Yuleisy R.", "correo": "yuleisy@example.com", "rol": "USUARIO", "region": "Barinas", "favoritos": [], "recetas_guardadas": [] },
+  {
+    "nombre": "Luis Alfredo T.",
+    "correo": "luisalfredo@example.com",
+    "rol": "USUARIO",
+    "region": "Barinas",
+    "favoritos": [],
+    "recetas_guardadas": []
+  },
+  {
+    "nombre": "Carmen Elena S.",
+    "correo": "carmenelena@example.com",
+    "rol": "USUARIO",
+    "region": "Barinas",
+    "favoritos": [],
+    "recetas_guardadas": []
+  },
+  { "nombre": "Rafael O.", "correo": "rafael@example.com", "rol": "USUARIO", "region": "Apure", "favoritos": [], "recetas_guardadas": [] },
+  { "nombre": "Daniela V.", "correo": "daniela@example.com", "rol": "USUARIO", "region": "Lara", "favoritos": [], "recetas_guardadas": [] },
+  { "nombre": "Gabriela N.", "correo": "gabriela@example.com", "rol": "USUARIO", "region": "Barinas", "favoritos": [], "recetas_guardadas": [] },
+  { "nombre": "Cuenta anónima", "correo": "anonima@example.com", "rol": "USUARIO", "region": "Barinas", "favoritos": [], "recetas_guardadas": [] }
+]

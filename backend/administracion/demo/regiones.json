@@ -1,0 +1,9 @@
+[
+  { "estado": "Barinas", "saludo": "¡Épale, llanero!" },
+  { "estado": "Apure", "saludo": "¡Épale, llanero!" },
+  { "estado": "Lara", "saludo": "¡Hola, guaro!" },
+  { "estado": "Zulia", "saludo": "¿Qué hubo, primo?" },
+  { "estado": "Táchira", "saludo": "¿Qué más, gocho?" },
+  { "estado": "Mérida", "saludo": "¿Qué más, gocho?" },
+  { "estado": "Caracas", "saludo": "¿Qué más, chamo?" }
+]

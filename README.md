@@ -11,7 +11,7 @@ Proyecto de la materia Arquitecturas Software, sección FS-01, UNELLEZ (Barinas)
 
 ## Estado
 
-**Fase 1 · Diseño de pantallas.** El frontend ya tiene un prototipo navegable con las 16 pantallas de la Figura 20: Inicio, Restaurantes, Recetas, Mi cuenta y Gestión. Usa cinco locales reales y datos de ejemplo. Todavía no hay backend. El avance se sigue en [docs/fases](docs/fases/README.md).
+**Fase 2 · Base de datos y modelos.** El backend ya tiene sus 22 tablas, con las reglas de los datos y los locales de la demo; falta publicarlo. El frontend es un prototipo navegable con las 16 pantallas de la Figura 20 y todavía usa sus propios datos de ejemplo: se conecta con el backend en la Fase 4. El avance se sigue en [docs/fases](docs/fases/README.md).
 
 ## Cómo está hecho
 
@@ -40,6 +40,7 @@ sabor-express/
 ├── .github/
 │   └── pull_request_template.md
 ├── backend/             Capa de lógica (Django)
+│   ├── config/          Configuración de Django
 │   ├── usuarios/        Usuarios y sesiones
 │   ├── restaurantes/    Restaurantes y menú
 │   ├── resenas/         Reseñas y moderación
@@ -50,6 +51,7 @@ sabor-express/
 └── docs/
     ├── REGLAS_DEL_EQUIPO.md
     ├── decisiones/      Por qué elegimos cada tecnología
+    ├── diagramas/       Figuras que cambiaron con la base de datos
     ├── diseno/          Tokens de diseño
     └── fases/           Plan y avance de las fases 0 a 8
 ```

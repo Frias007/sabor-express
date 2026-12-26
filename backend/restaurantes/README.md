@@ -24,5 +24,6 @@ Para RF-02 y RF-03, la distancia la calcula [ubicacion](../ubicacion/README.md) 
 - **RN-06:** un restaurante nuevo queda Pendiente, y no se ve, hasta que el administrador lo aprueba.
 - **Estados (Figura 15):** PENDIENTE, ACTIVO (abierto o cerrado), RECHAZADO y SUSPENDIDO.
 - **Clases:** Figura 11.
-- **Tablas (Figura 22):** `restaurante`, `producto`, `categoria` y `restaurante_categoria`.
+- **Tablas ([Figura 22](../../docs/diagramas/README.md#figura-22)):** `restaurante`, `producto`, `categoria`, `restaurante_categoria`, `foto_restaurante`, `horario_restaurante`, `reclamo_restaurante` y `tasa_cambio`.
+- **Abierto o cerrado:** `HorarioRestaurante.incluye(momento)` dice si un turno está en curso, aunque cierre después de medianoche.
 - **Casos de uso y actividad:** Figuras 2, 4 y 7.

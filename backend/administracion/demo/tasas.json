@@ -1,0 +1,5 @@
+[
+  { "fecha": "2026-12-23", "valor_bs": "490.00", "registrada_por": "equipo@example.com" },
+  { "fecha": "2026-12-24", "valor_bs": "495.00", "registrada_por": "equipo@example.com" },
+  { "fecha": "2026-12-25", "valor_bs": "500.00", "registrada_por": "equipo@example.com" }
+]

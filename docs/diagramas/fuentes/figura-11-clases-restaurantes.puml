@@ -1,0 +1,89 @@
+@startuml
+!include estilo.iuml
+!include clases.iuml
+skinparam linetype polyline
+skinparam Nodesep 70
+skinparam Ranksep 75
+
+class "Región" as Region <<cuenta>> {
+  - estado: String
+  - saludo: String
+}
+class Usuario <<cuenta>> {
+  - nombre: String
+  - correo: String
+  - clave: String
+  - rol: Rol
+  + iniciarSesion(): bool
+}
+enum Rol <<enum>> {
+  USUARIO
+  DUEÑO
+  ADMINISTRADOR
+}
+class Restaurante <<rest>> {
+  - nombre: String
+  - descripcion: String
+  - direccion: String
+  - ubicacion: Punto
+  - telefono: String
+  - ofreceDelivery: bool
+  - estado: EstadoRestaurante
+  + calcularValoracion(): float
+  + distanciaA(p: Punto): float
+}
+enum EstadoRestaurante <<enum>> {
+  PENDIENTE
+  ACTIVO
+  RECHAZADO
+  SUSPENDIDO
+}
+class "Categoría" as Categoria <<rest>> {
+  - nombre: String
+}
+class Producto <<rest>> {
+  - nombre: String
+  - precioUSD: decimal
+  - disponible: bool
+  + precioBs(tasa: decimal): decimal
+}
+class HorarioRestaurante <<rest>> {
+  - dia: int
+  - abre: Time
+  - cierra: Time
+  + incluye(momento: Date): bool
+}
+class FotoRestaurante <<rest>> {
+  - url: String
+  - orden: int
+}
+class ReclamoRestaurante <<rest>> {
+  - mensaje: String
+  - estado: EstadoReclamo
+  - fecha: Date
+}
+enum EstadoReclamo <<enum>> {
+  PENDIENTE
+  APROBADO
+  RECHAZADO
+}
+class TasaCambio <<rest>> {
+  - fecha: Date
+  - valorBs: decimal
+}
+
+Usuario "*" -left-> "1" Region : vive en
+Usuario .up.> Rol
+Usuario "0..1" -right- "0..*" Restaurante : administra
+Usuario "*" -right- "*" Restaurante : favoritos
+Restaurante .up.> EstadoRestaurante
+Restaurante "1" *-right- "0..*" Producto
+Usuario "1   " -down- "0..*   " TasaCambio : <U+00A0><U+00A0>registra
+Usuario "1   " -down- "0..*         " ReclamoRestaurante : <U+00A0><U+00A0>reclama
+Usuario "0..1" -down- "0..*   " ReclamoRestaurante : <U+00A0><U+00A0>revisa
+Restaurante "1      " -down- "0..*   " ReclamoRestaurante
+Restaurante "*" o-down- "1..*   " Categoria
+Restaurante "1   " *-down- "0..*         " HorarioRestaurante
+Restaurante "1   " *-down- "0..*   " FotoRestaurante
+ReclamoRestaurante .down.> EstadoReclamo
+@enduml
