@@ -1,6 +1,7 @@
 import { IconStar, IconStarFilled } from '@tabler/icons-react'
 import { useId, useState } from 'react'
 import { contar } from '../lib/formatos.js'
+import { useErrorVigente } from '../lib/useErrorVigente.js'
 import { MensajeDeError } from './Campo.jsx'
 
 const DE_UNA_A_CINCO = [1, 2, 3, 4, 5]
@@ -22,8 +23,9 @@ export function Estrellas({ cantidad }) {
 }
 
 /** Estrellas para calificar. Por dentro son botones de radio: también sirve el teclado. */
-export function ElegirEstrellas({ valor, alCambiar, error }) {
+export function ElegirEstrellas({ valor, alCambiar, error: recibido }) {
   const id = useId()
+  const error = useErrorVigente(recibido, valor)
   const [encima, setEncima] = useState(0)
   const pintadas = encima || valor
   return (

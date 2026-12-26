@@ -1,10 +1,9 @@
 import { useId } from 'react'
 import { AREAS } from '../lib/areas.js'
+import { useErrorVigente } from '../lib/useErrorVigente.js'
 
 const CAJA =
-  'w-full rounded-campo border bg-white px-4 placeholder:text-tinta-suave disabled:bg-superficie disabled:text-tinta-suave'
-
-const bordeDe = (error) => (error ? 'border-error' : 'border-borde-campo')
+  'w-full rounded-campo border border-borde-campo bg-white px-4 aria-invalid:border-error placeholder:text-tinta-suave disabled:bg-superficie disabled:text-tinta-suave'
 
 export function MensajeDeError({ id, children }) {
   if (!children) return null
@@ -16,8 +15,9 @@ export function MensajeDeError({ id, children }) {
 }
 
 /** Etiqueta, campo, ayuda y error, unidos para los lectores de pantalla. */
-function Marco({ etiqueta, ayuda, error, className = '', children }) {
+function Marco({ etiqueta, ayuda, error: recibido, valor, className = '', children }) {
   const id = useId()
+  const error = useErrorVigente(recibido, valor)
   const idAyuda = `${id}-ayuda`
   const idError = `${id}-error`
   const descrito = [ayuda && idAyuda, error && idError].filter(Boolean).join(' ')
@@ -44,14 +44,14 @@ function Marco({ etiqueta, ayuda, error, className = '', children }) {
 /** Campo de una línea. «alCambiar» recibe el texto, no el evento. */
 export function Campo({ etiqueta, ayuda, error, className, valor, alCambiar, ...resto }) {
   return (
-    <Marco {...{ etiqueta, ayuda, error, className }}>
+    <Marco {...{ etiqueta, ayuda, error, valor, className }}>
       {(accesible) => (
         <input
           type="text"
           autoComplete="off"
           value={valor}
           onChange={(evento) => alCambiar(evento.target.value)}
-          className={`h-12 ${CAJA} ${bordeDe(error)}`}
+          className={`h-12 ${CAJA}`}
           {...resto}
           {...accesible}
         />
@@ -62,13 +62,13 @@ export function Campo({ etiqueta, ayuda, error, className, valor, alCambiar, ...
 
 export function AreaDeTexto({ etiqueta, ayuda, error, className, valor, alCambiar, ...resto }) {
   return (
-    <Marco {...{ etiqueta, ayuda, error, className }}>
+    <Marco {...{ etiqueta, ayuda, error, valor, className }}>
       {(accesible) => (
         <textarea
           rows={4}
           value={valor}
           onChange={(evento) => alCambiar(evento.target.value)}
-          className={`block py-3 ${CAJA} ${bordeDe(error)}`}
+          className={`block py-3 ${CAJA}`}
           {...resto}
           {...accesible}
         />
@@ -89,12 +89,12 @@ export function Lista({
   ...resto
 }) {
   return (
-    <Marco {...{ etiqueta, ayuda, error, className }}>
+    <Marco {...{ etiqueta, ayuda, error, valor, className }}>
       {(accesible) => (
         <select
           value={valor}
           onChange={(evento) => alCambiar(evento.target.value)}
-          className={`h-12 ${CAJA} ${bordeDe(error)}`}
+          className={`h-12 ${CAJA}`}
           {...resto}
           {...accesible}
         >
@@ -133,9 +133,10 @@ export function Pildoras({
   alCambiar,
   varias = false,
   area = 'marca',
-  error,
+  error: recibido,
 }) {
   const id = useId()
+  const error = useErrorVigente(recibido, elegidas)
   const alternar = (valor) => {
     if (!varias) return alCambiar([valor])
     return alCambiar(
