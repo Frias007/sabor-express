@@ -11,7 +11,7 @@ Proyecto de la materia Arquitecturas Software, sección FS-01, UNELLEZ (Barinas)
 
 ## Estado
 
-**Fase 1 · Diseño de pantallas.** El frontend ya tiene un prototipo navegable de Inicio y Restaurantes, con cinco locales reales y tres de ejemplo. Todavía no hay backend. El avance se sigue en [docs/fases](docs/fases/README.md).
+**Fase 1 · Diseño de pantallas.** El frontend ya tiene un prototipo navegable con las 16 pantallas de la Figura 20: Inicio, Restaurantes, Recetas, Mi cuenta y Gestión. Usa cinco locales reales y datos de ejemplo. Todavía no hay backend. El avance se sigue en [docs/fases](docs/fases/README.md).
 
 ## Cómo está hecho
 

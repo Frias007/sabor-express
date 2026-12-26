@@ -2,7 +2,7 @@
 
 Es el mesonero de Sabor Express: lo que la persona ve y toca. Muestra las pantallas, toma el pedido y lo lleva a la ventanilla (la API REST). No guarda datos ni decide reglas; eso lo hace la cocina, en `backend/`.
 
-**Estado:** prototipo navegable de Inicio y Restaurantes, con cinco locales reales de Barinas y tres de ejemplo. Recetas, Mi cuenta y Gestión llegan en el siguiente hilo. En la Fase 4 este mismo prototipo se conecta con la API ([por qué se hizo así](../docs/decisiones/0002-pantallas-en-react.md)).
+**Estado:** prototipo navegable con las 16 pantallas de la Figura 20. Usa cinco locales reales de Barinas y datos de ejemplo. Lo que alguien haga en él se queda en su pestaña y se borra al cerrarla. En la Fase 4 este mismo prototipo se conecta con la API ([por qué se hizo así](../docs/decisiones/0002-pantallas-en-react.md)).
 
 **Sitio en Netlify:** <https://sabor-express-barinas.netlify.app>. Cada pull request tiene además su propia vista previa: `https://deploy-preview-NÚMERO--sabor-express-barinas.netlify.app`.
 
@@ -29,9 +29,9 @@ frontend/
 └── src/
     ├── App.jsx          Mapa de pantallas: qué dirección muestra cada una
     ├── estilos.css      Los tokens de diseño
-    ├── paginas/         Una pantalla por archivo
-    ├── componentes/     Piezas que se repiten (tarjeta, buscador, botón «Ir»)
-    ├── lib/             La ventanilla (api.js) y los formatos de precios, horas y textos
+    ├── paginas/         Una pantalla por archivo: restaurantes/, recetas/, cuenta/ y gestion/
+    ├── componentes/     Piezas que se repiten (tarjeta, buscador, botón, formulario)
+    ├── lib/             La ventanilla (api.js), la sesión y los formatos de precios, horas y textos
     └── ejemplo/         Cocina de mentira: datos y reglas hasta que exista Django
 ```
 
@@ -44,8 +44,19 @@ frontend/
 | Resultados de búsqueda | `/restaurantes` | RF-01 a RF-04 y RF-08 |
 | Perfil del restaurante | `/restaurantes/15` | RF-05, RF-07 y RF-08 |
 | Menú y precios | `/restaurantes/15/menu` | RF-06 |
-| Reseñas | `/restaurantes/15/resenas` | RF-07 |
-| Cómo llegar | `/restaurantes/15/como-llegar` | RF-08 y RF-09 |
+| Reseñas | `/restaurantes/15/resenas` | RF-07, RF-12 y RF-13 |
+| Cómo llegar | `/restaurantes/15/como-llegar` | RF-08, RF-09 y RF-11 (confirmar visita) |
+| Buscador de recetas | `/recetas` | RF-15 |
+| Buscar por ingredientes | `/recetas/ingredientes` | RF-16 |
+| Detalle de la receta | `/recetas/1` | RF-15 y RF-17 (guardar y valorar) |
+| Crear mi versión | `/recetas/1/version` | RF-18 |
+| Crear receta (el mismo formulario, en blanco) | `/recetas/nueva` | RF-17 |
+| Iniciar sesión o registrarse | `/cuenta/entrar` y `/cuenta/registrarse` | RF-10 |
+| Mi cuenta | `/cuenta` | RF-10 |
+| Favoritos y recetas guardadas | `/cuenta/guardados` | RF-14 y RF-17 |
+| Registrar o reclamar un local | `/gestion/registrar` | RF-19 |
+| Panel del dueño | `/gestion/dueno`, con `/horario`, `/menu` y `/resenas` | RF-20 y RF-21 |
+| Panel del administrador | `/gestion/administrador`, con `/reportes` y `/contenido` | RF-22 a RF-24 |
 
 ## Cómo se comporta en los casos que la ERS no detalla
 
@@ -54,7 +65,23 @@ frontend/
 - **Local sin reseñas:** dice «Aún sin reseñas» en lugar de mostrar una nota, y no entra al Top. En los resultados cuenta como un 4,0, el punto de partida del promedio bayesiano.
 - **Rango de precio:** usa el precio promedio de los productos disponibles: hasta $10, de $10 a $15 y más de $15.
 - **Moto:** Google Maps no ofrece rutas de moto en Venezuela, así que se abre la ruta de carro.
-- **Saludo sin cuenta:** el de Barinas, donde comienza la app. Con la sesión iniciada será el de la región de cada persona.
+- **Saludo sin cuenta:** el de Barinas, donde comienza la app. Con la sesión iniciada es el de la región de cada persona.
+- **Una opinión por persona:** cada cuenta deja una sola reseña por local y una sola valoración por receta. Así nadie infla una nota.
+- **Nota de las recetas:** usa el mismo promedio bayesiano de los restaurantes.
+- **Recetas sin foto:** la tabla `receta` de la Figura 24 no tiene ese campo. Cada categoría se muestra con un ícono.
+- **Ingrediente que no está en la lista:** quien publica una receta lo escribe y se suma. Si ya existe con otro acento o en plural, se usa el que había.
+- **Quién pasa a ser dueño:** la cuenta cambia a dueño al enviar el registro o el reclamo. El local no se publica hasta que el administrador lo aprueba. Si lo que reclama ya está publicado, sigue visible mientras tanto.
+- **Nombre del local:** el dueño edita sus datos, menos el nombre que el administrador aprobó.
+- **Reseña oculta:** es una decisión final, como en la Figura 16. La persona que modera primero la pasa a «En revisión».
+- **Tasa del día:** si se registra dos veces el mismo día, se corrige la de hoy en lugar de duplicarla.
+- **Categoría en uso:** no se puede quitar mientras un local o una receta la tenga.
+
+## Cuentas y permisos en el prototipo
+
+- En «Iniciar sesión» hay tres cuentas de ejemplo para entrar de un toque: una usuaria, un dueño y el administrador. Cada una llega a su espacio.
+- **La contraseña no se comprueba ni se guarda.** La pantalla lo avisa. La sesión de verdad la hará Django en la Fase 3.
+- Quien no tiene cuenta puede mirar todo. Al tocar algo que la necesita (guardar, reseñar, confirmar visita), la app le invita a entrar y después lo devuelve a donde estaba.
+- Cada panel revisa el rol dos veces: en la pantalla (`SoloPara.jsx`) y en la cocina. La que protege de verdad es la de la cocina, porque lo que está en el navegador se puede cambiar.
 
 ## Comandos
 
