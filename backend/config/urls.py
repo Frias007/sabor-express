@@ -6,6 +6,8 @@ from config.vistas import salud
 
 urlpatterns = [
     path("salud", salud),
+    path("", include("usuarios.urls")),
     path("", include("restaurantes.urls")),
     path("", include("resenas.urls")),
+    path("", include("recetas.urls")),
 ]

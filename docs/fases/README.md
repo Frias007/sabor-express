@@ -81,11 +81,11 @@ La ERS pide datos que las tablas de la Figura 22 no tenían dónde guardar. Jhon
 
 Empezó el 26 de diciembre, un día antes de lo previsto. Cada hilo espera a que el anterior esté unido.
 
-| Hilo | Qué deja listo | Requisitos |
-|---|---|---|
-| **6 · API de restaurantes** | Buscar, filtrar, Top, perfil, menú en $ y Bs, reseñas y distancia. Permiso para Netlify (CORS) | RF-01 a RF-09 |
-| **7 · API de cuenta, reseñas y recetas** | Registro, inicio de sesión con token, visitas, reseñas, reportes, favoritos y recetas | RF-10 a RF-18 |
-| **8 · API de gestión** | Lo del dueño y el administrador, y el saludo regional | RF-19 a RF-25 |
+| Hilo | Qué deja listo | Requisitos | Estado |
+|---|---|---|---|
+| **6 · API de restaurantes** | Buscar, filtrar, Top, perfil, menú en $ y Bs, reseñas y distancia. Permiso para Netlify (CORS) | RF-01 a RF-09 | Terminado |
+| **7 · API de cuenta, reseñas y recetas** | Registro, inicio de sesión con token, visitas, reseñas, reportes, favoritos y recetas | RF-10 a RF-18 | En revisión |
+| **8 · API de gestión** | Lo del dueño y el administrador, y el saludo regional | RF-19 a RF-25 | Pendiente |
 
 Las direcciones de la API están en el [README del backend](../../backend/README.md#la-ventanilla-la-api-rest).
 

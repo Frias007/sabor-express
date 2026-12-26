@@ -8,6 +8,7 @@ set -e
 python manage.py migrate --noinput   # crea o actualiza las tablas que falten
 python manage.py cargar_demo         # solo llena una base vacía
 
-# Gunicorn atiende las visitas: hasta cuatro a la vez, con poca memoria.
+# Gunicorn atiende las visitas: hasta cuatro a la vez, con poca memoria. Es un solo proceso
+# porque los intentos de inicio de sesión se cuentan en su memoria (ficha 0005).
 exec gunicorn config.wsgi --bind "0.0.0.0:${PORT:-10000}" --workers 1 --threads 4 \
     --worker-tmp-dir /dev/shm --no-control-socket

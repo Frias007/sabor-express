@@ -38,6 +38,7 @@ INSTALLED_APPS = [
     "django.contrib.auth",
     "django.contrib.gis",
     "rest_framework",
+    "rest_framework.authtoken",  # La tabla de los tokens de sesión (ficha 0005).
     "corsheaders",
     "usuarios",
     "restaurantes",
@@ -55,12 +56,23 @@ MIDDLEWARE = [
     "django.middleware.common.CommonMiddleware",
 ]
 
-# Django REST Framework: la ventanilla recibe y entrega solo JSON. Por ahora, todas las
-# consultas son públicas; la sesión llega con RF-10.
+# Django REST Framework: la ventanilla recibe y entrega solo JSON. Cualquiera puede consultar,
+# pero para guardar algo hace falta la sesión (RNF-06). Cada vista puede pedir más que eso.
 REST_FRAMEWORK = {
     "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
-    "DEFAULT_AUTHENTICATION_CLASSES": [],
+    "DEFAULT_AUTHENTICATION_CLASSES": ["usuarios.sesion.SesionConToken"],
+    "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticatedOrReadOnly"],
+    "EXCEPTION_HANDLER": "config.errores.responder_error",
+}
+
+# La memoria rápida del servidor, donde se cuentan los intentos de inicio de sesión. Alcanza
+# porque Gunicorn usa un solo proceso (arrancar.sh). Con varios haría falta una compartida.
+CACHES = {
+    "default": {
+        "BACKEND": "django.core.cache.backends.locmem.LocMemCache",
+        "OPTIONS": {"MAX_ENTRIES": 10_000},
+    }
 }
 
 # CORS: qué páginas web pueden usar la API desde el navegador de una persona. Solo la nuestra
