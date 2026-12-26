@@ -19,3 +19,7 @@ export function enlaceDeRuta({ lat, lng }, modo) {
   })
   return `https://www.google.com/maps/dir/?${datos}`
 }
+
+/** Enlace para ver un punto en Google Maps, sin ruta. */
+export const enlaceDePunto = ({ lat, lng }) =>
+  `https://www.google.com/maps/search/?${new URLSearchParams({ api: '1', query: `${lat},${lng}` })}`

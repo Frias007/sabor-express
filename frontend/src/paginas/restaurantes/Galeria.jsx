@@ -1,5 +1,6 @@
 import { IconChevronLeft, IconChevronRight } from '@tabler/icons-react'
 import { useRef, useState } from 'react'
+import Foto from '../../componentes/Foto.jsx'
 
 function Flecha({ nombre, Icono, onClick, className }) {
   return (
@@ -27,6 +28,10 @@ export default function Galeria({ fotos, nombre }) {
 
   const mover = (paso) =>
     fila.current.scrollBy({ left: paso * fila.current.clientWidth, behavior: 'smooth' })
+
+  if (fotos.length === 0) {
+    return <Foto alt="" className="aspect-[4/3] w-full self-start rounded-tarjeta" />
+  }
 
   return (
     <div className="relative self-start">

@@ -1,5 +1,6 @@
 import { useMemo } from 'react'
-import { NavLink, Outlet, useMatch, useParams } from 'react-router'
+import { Outlet, useMatch, useParams } from 'react-router'
+import BotonGuardar from '../../componentes/BotonGuardar.jsx'
 import BotonIr from '../../componentes/BotonIr.jsx'
 import {
   Cargando,
@@ -9,8 +10,9 @@ import {
   EtiquetaEjemplo,
   Valoracion,
 } from '../../componentes/Datos.jsx'
+import Pestanas from '../../componentes/Pestanas.jsx'
 import Volver from '../../componentes/Volver.jsx'
-import { obtenerRestaurante } from '../../lib/api.js'
+import { cambiarFavorito, obtenerRestaurante } from '../../lib/api.js'
 import { useUbicacion } from '../../lib/ubicacion.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import NoEncontrada from '../NoEncontrada.jsx'
@@ -51,7 +53,15 @@ export default function Restaurante() {
   return (
     <article>
       <title>{`${nombre} · Sabor Express`}</title>
-      <Volver destino="/restaurantes" />
+      <div className="flex justify-between gap-4">
+        <Volver destino="/restaurantes" />
+        <BotonGuardar
+          tipo="favorito"
+          guardado={restaurante.es_favorito}
+          accion={cambiarFavorito}
+          pedido={{ restaurante_id: id }}
+        />
+      </div>
 
       <header className="mt-1 grid gap-4 sm:grid-cols-[1fr_auto] sm:items-end">
         <div className="grid gap-2">
@@ -72,32 +82,7 @@ export default function Restaurante() {
         </div>
       </header>
 
-      <nav
-        aria-label={`Información de ${nombre}`}
-        className="sticky top-0 z-20 -mx-4 mt-4 mb-5 border-b border-borde bg-white px-2 md:top-16"
-      >
-        <ul className="grid grid-cols-4 sm:flex">
-          {PANTALLAS.map(({ ruta, nombre: pantalla }) => (
-            <li key={ruta}>
-              <NavLink
-                to={ruta}
-                end
-                // Así «Volver» regresa a la lista, no a la pestaña anterior.
-                replace
-                className={({ isActive }) =>
-                  `flex min-h-12 items-center justify-center border-b-2 px-1 text-center text-sm whitespace-nowrap sm:px-5 sm:text-base ${
-                    isActive
-                      ? 'border-marca font-semibold text-marca'
-                      : 'border-transparent font-medium text-tinta-suave hover:text-tinta'
-                  }`
-                }
-              >
-                {pantalla}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      <Pestanas etiqueta={`Información de ${nombre}`} opciones={PANTALLAS} />
 
       <Outlet context={restaurante} />
     </article>

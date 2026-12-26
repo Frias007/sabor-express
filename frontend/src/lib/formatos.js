@@ -91,3 +91,30 @@ export function horarioSemanal(filas) {
     return { dia, nombre, turnos: turnos.length > 0 ? turnos : ['Cerrado'] }
   })
 }
+
+const LISTA = new Intl.ListFormat('es', { type: 'conjunction' })
+
+/** ['huevo', 'leche'] → «huevo y leche». */
+export const enLista = (palabras) => LISTA.format(palabras)
+
+const CANTIDAD = new Intl.NumberFormat('es-VE', { maximumFractionDigits: 2 })
+const FRACCIONES = { '0.25': '¼', '0.50': '½', '0.75': '¾' }
+const EN_SINGULAR = {
+  unidades: 'unidad',
+  litros: 'litro',
+  tazas: 'taza',
+  cucharadas: 'cucharada',
+  cucharaditas: 'cucharadita',
+  pizcas: 'pizca',
+  dientes: 'diente',
+  ramas: 'rama',
+}
+
+/** ('0.50', 'tazas') → «½ taza», ('2.50', 'litros') → «2 ½ litros», ('600.00', 'g') → «600 g». */
+export function enCantidad(cantidad, unidad) {
+  const valor = Number(cantidad)
+  const entero = Math.floor(valor)
+  const fraccion = FRACCIONES[(valor - entero).toFixed(2)]
+  const numero = fraccion ? [entero || '', fraccion].join(NBSP).trim() : CANTIDAD.format(valor)
+  return `${numero}${NBSP}${valor <= 1 ? (EN_SINGULAR[unidad] ?? unidad) : unidad}`
+}

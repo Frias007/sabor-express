@@ -5,7 +5,7 @@ import {
   IconToolsKitchen2,
   IconUser,
 } from '@tabler/icons-react'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 
 // Cada sección con el color de su área (docs/diseno/tokens.md).
@@ -38,7 +38,11 @@ const SECCIONES = [
 function useSubirAlNavegar() {
   const { pathname } = useLocation()
   const tipo = useNavigationType()
+  const anterior = useRef(pathname)
   useEffect(() => {
+    // Si solo cambió lo que va después del «?», sigue siendo la misma pantalla.
+    if (anterior.current === pathname) return
+    anterior.current = pathname
     if (tipo !== 'POP') window.scrollTo(0, 0)
   }, [pathname, tipo])
 }
@@ -48,8 +52,10 @@ function Navegacion({ className, claseEnlace }) {
   return (
     <nav aria-label="Secciones" className={className}>
       {SECCIONES.map(({ ruta, nombre, Icono, activa, linea }) => {
-        // El Top pertenece a la sección Restaurantes (Figura 20).
-        const forzada = ruta === '/restaurantes' && pathname === '/top'
+        // El Top es de Restaurantes, y a los paneles se llega por la cuenta (Figura 20).
+        const forzada =
+          (ruta === '/restaurantes' && pathname === '/top') ||
+          (ruta === '/cuenta' && pathname.startsWith('/gestion'))
         return (
           <NavLink
             key={ruta}
@@ -112,8 +118,9 @@ export default function Marco() {
 
       <footer className="border-t border-borde bg-superficie">
         <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-tinta-suave">
-          Esto es un prototipo. Los locales marcados «Ejemplo», sus reseñas y la tasa del día son
-          inventados. Las fotos de los demás locales son provisionales.
+          Esto es un prototipo. Los locales marcados «Ejemplo», las reseñas, las personas, las
+          opiniones de las recetas y la tasa del día son inventados. Las fotos de los demás locales
+          son provisionales. Lo que hagas aquí se queda en esta pestaña y se borra al cerrarla.
         </p>
       </footer>
 

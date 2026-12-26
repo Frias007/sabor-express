@@ -1,16 +1,7 @@
 import L from 'leaflet'
 import 'leaflet/dist/leaflet.css'
 import { useEffect, useRef } from 'react'
-
-const COLORES = { local: 'bg-marca', persona: 'bg-cuenta' }
-
-/** Pin redondo con los colores de la app, en lugar del ícono azul de Leaflet. */
-const pin = (tipo) =>
-  L.divIcon({
-    className: '',
-    html: `<span class="block size-6 rounded-full border-4 border-white shadow-tarjeta ${COLORES[tipo]}"></span>`,
-    iconSize: [24, 24],
-  })
+import { agregarFondo, pin } from '../../lib/mapa.js'
 
 /** Mapa de OpenStreetMap con el local y, si dio permiso, la persona. */
 export default function Mapa({ local, nombre, persona }) {
@@ -23,14 +14,7 @@ export default function Mapa({ local, nombre, persona }) {
       16,
     )
     L.control.zoom({ zoomInTitle: 'Acercar', zoomOutTitle: 'Alejar' }).addTo(mapa)
-    mapa.attributionControl.setPrefix('<a href="https://leafletjs.com">Leaflet</a>')
-
-    // OpenStreetMap es libre, pero pide que su crédito esté a la vista.
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 19,
-      attribution:
-        '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
-    }).addTo(mapa)
+    agregarFondo(mapa)
 
     L.marker(destino, { icon: pin('local'), title: nombre, alt: nombre }).addTo(mapa)
 
