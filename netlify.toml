@@ -1,0 +1,18 @@
+# Cómo publica Netlify el frontend de Sabor Express.
+# Lo que está aquí manda sobre lo que se escriba en la página de Netlify.
+
+[build]
+  # El frontend vive en su propia carpeta. "publish" se cuenta desde ella.
+  base = "frontend"
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# La app tiene una sola página (index.html) y React decide qué pantalla mostrar.
+# Sin esta regla, abrir directo un enlace como /restaurantes/15 daría error 404.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

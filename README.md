@@ -11,7 +11,7 @@ Proyecto de la materia Arquitecturas Software, sección FS-01, UNELLEZ (Barinas)
 
 ## Estado
 
-**Fase 0 · Preparar el terreno.** El repositorio ya tiene su estructura y sus reglas. Todavía no hay código de la app. El avance se sigue en [docs/fases](docs/fases/README.md).
+**Fase 1 · Diseño de pantallas.** El frontend ya tiene un prototipo navegable de Inicio y Restaurantes, con cinco locales reales y tres de ejemplo. Todavía no hay backend. El avance se sigue en [docs/fases](docs/fases/README.md).
 
 ## Cómo está hecho
 
@@ -36,6 +36,7 @@ sabor-express/
 ├── CLAUDE.md            Reglas que lee cada hilo de Claude
 ├── .gitignore           Lo que nunca se sube (por ejemplo, .env)
 ├── .env.example         Nombres de las claves, sin valores
+├── netlify.toml        Cómo publica Netlify el frontend
 ├── .github/
 │   └── pull_request_template.md
 ├── backend/             Capa de lógica (Django)
