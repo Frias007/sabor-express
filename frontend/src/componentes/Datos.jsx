@@ -35,6 +35,9 @@ export function Valoracion({ restaurante, corta = false }) {
 
 /** «Abierto · cierra a las 11:00 p. m.», calculado con el horario (Figura 15). */
 export function EstadoDelLocal({ horario, corto = false }) {
+  // Un local recién aprobado puede no haber cargado su horario todavía.
+  if (horario.sin_horario) return <span className="text-tinta-suave">Horario sin publicar</span>
+
   const detalle = detalleDelHorario(horario)
   return (
     <span className="inline-flex items-start gap-1.5">

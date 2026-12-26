@@ -8,6 +8,7 @@ import {
   EtiquetaEjemplo,
   Valoracion,
 } from './Datos.jsx'
+import Foto from './Foto.jsx'
 
 const nombres = (categorias) => categorias.map(({ nombre }) => nombre).join(' · ')
 
@@ -23,8 +24,8 @@ export default function TarjetaRestaurante({ restaurante, puesto, enCuadricula =
 
   const foto = (
     <div className={`relative shrink-0 ${enCuadricula ? '' : 'w-28 self-stretch sm:w-40'}`}>
-      <img
-        src={fotos[0].url}
+      <Foto
+        url={fotos[0]?.url}
         alt=""
         loading="lazy"
         className={`w-full object-cover ${enCuadricula ? 'aspect-[4/3]' : 'absolute inset-0 h-full'}`}
@@ -73,7 +74,8 @@ export default function TarjetaRestaurante({ restaurante, puesto, enCuadricula =
       <div className="flex min-w-0 grow flex-col gap-1.5 p-3 text-sm sm:p-4">
         <div className="text-base">{titulo}</div>
         <p className="text-tinta-suave">
-          {nombres(categorias)} · {enDolares(precio_promedio.toFixed(2))} en promedio
+          {nombres(categorias)}
+          {precio_promedio !== null && ` · ${enDolares(precio_promedio.toFixed(2))} en promedio`}
         </p>
         <Valoracion restaurante={restaurante} />
         <EstadoDelLocal horario={horario_ahora} />

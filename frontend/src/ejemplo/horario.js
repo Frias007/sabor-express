@@ -29,6 +29,22 @@ function vuelta(minutos) {
   return ((minutos % SEMANA) + SEMANA) % SEMANA
 }
 
+/** Convierte una fila en { inicio, duracion }, contados en minutos de la semana. */
+function aTurno({ dia, abre, cierra }) {
+  const apertura = aMinutos(abre)
+  // Si cierra a la misma hora que abre, el turno dura las 24 horas.
+  const duracion = (aMinutos(cierra) - apertura + DIA) % DIA || DIA
+  return { inicio: dia * DIA + apertura, duracion }
+}
+
+/** Verdadero si algún turno empieza antes de que termine otro. */
+export function turnosQueChocan(filas) {
+  const turnos = filas.map(aTurno)
+  return turnos.some((uno, i) =>
+    turnos.some((otro, j) => i !== j && vuelta(otro.inicio - uno.inicio) < uno.duracion),
+  )
+}
+
 /** Día (0 = lunes) y minuto del día en Barinas. */
 export function momentoEnBarinas(fecha) {
   const partes = Object.fromEntries(
@@ -51,14 +67,11 @@ export function estadoDelHorario(filas, fecha = new Date()) {
   const hoy = ahora.dia
   const minutoActual = hoy * DIA + ahora.minutos
 
-  const turnos = filas.map(({ dia, abre, cierra }) => {
-    const apertura = aMinutos(abre)
-    // Si cierra a la misma hora que abre, el turno dura las 24 horas.
-    const duracion = (aMinutos(cierra) - apertura + DIA) % DIA || DIA
-    return { inicio: dia * DIA + apertura, duracion }
-  })
+  const turnos = filas.map(aTurno)
 
-  if (turnos.length === 0) return { hoy, abierto: false, siempre: false, cambio: null }
+  if (turnos.length === 0) {
+    return { hoy, abierto: false, siempre: false, cambio: null, sin_horario: true }
+  }
 
   const describir = (faltan) => {
     const minuto = vuelta(minutoActual + faltan)

@@ -1,31 +1,16 @@
-import {
-  IconMessageCircle,
-  IconRosetteDiscountCheckFilled,
-  IconStar,
-  IconStarFilled,
-} from '@tabler/icons-react'
-import { useMemo } from 'react'
+import { IconMessageCircle } from '@tabler/icons-react'
+import { useMemo, useState } from 'react'
 import { useOutletContext } from 'react-router'
+import BotonConCuenta from '../../componentes/BotonConCuenta.jsx'
 import { Cargando } from '../../componentes/Datos.jsx'
+import Resena from '../../componentes/Resena.jsx'
 import { obtenerResenas } from '../../lib/api.js'
-import { contar, enEstrellas, enFecha } from '../../lib/formatos.js'
+import { contar, enEstrellas } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
+import Reportar from './Reportar.jsx'
+import Valorar from './Valorar.jsx'
 
-const DE_UNA_A_CINCO = [1, 2, 3, 4, 5]
-
-function Estrellas({ cantidad }) {
-  return (
-    <span role="img" aria-label={contar(cantidad, 'estrella')} className="inline-flex text-marca">
-      {DE_UNA_A_CINCO.map((estrella) =>
-        estrella <= cantidad ? (
-          <IconStarFilled key={estrella} size={18} aria-hidden />
-        ) : (
-          <IconStar key={estrella} size={18} aria-hidden />
-        ),
-      )}
-    </span>
-  )
-}
+const DE_CINCO_A_UNA = [5, 4, 3, 2, 1]
 
 /** Nota ponderada y cuántas personas dieron cada cantidad de estrellas. */
 function Resumen({ valoracion, total, conteo }) {
@@ -36,7 +21,7 @@ function Resumen({ valoracion, total, conteo }) {
         <p className="text-sm">{contar(total, 'reseña')}</p>
       </div>
       <ul className="grid gap-1">
-        {DE_UNA_A_CINCO.toReversed().map((estrellas) => (
+        {DE_CINCO_A_UNA.map((estrellas) => (
           <li key={estrellas} className="grid grid-cols-[1rem_1fr_2rem] items-center gap-2 text-sm">
             <span>
               {estrellas}
@@ -56,37 +41,30 @@ function Resumen({ valoracion, total, conteo }) {
   )
 }
 
-function Resena({ resena, local }) {
-  const { autor, estrellas, comentario, fecha, visita_verificada, respuesta } = resena
+/** Un botón pequeño para avisar que una reseña es falsa u ofensiva (RF-13). */
+function BotonReportar({ resena, reportar }) {
+  if (resena.es_mia) return <p className="mt-2 text-sm text-tinta-suave">Esta es tu reseña.</p>
+  if (resena.ya_la_reporte) {
+    return <p className="mt-2 text-sm text-tinta-suave">La reportaste. La estamos revisando.</p>
+  }
   return (
-    <article className="py-5">
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <h3 className="font-semibold">{autor}</h3>
-        {visita_verificada && (
-          <span className="inline-flex items-center gap-1 rounded-full bg-recetas-suave py-1 pr-2.5 pl-1.5 text-xs font-medium">
-            <IconRosetteDiscountCheckFilled size={16} className="text-recetas" aria-hidden />
-            Visita verificada
-          </span>
-        )}
-      </div>
-      <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-tinta-suave">
-        <Estrellas cantidad={estrellas} />
-        {enFecha(fecha)}
-      </p>
-      <p className="mt-2">{comentario}</p>
-      {respuesta && (
-        <div className="mt-3 rounded-campo bg-superficie p-4">
-          <p className="text-sm font-semibold">Respuesta de {local}</p>
-          <p className="mt-1">{respuesta.texto}</p>
-        </div>
-      )}
-    </article>
+    <BotonConCuenta
+      motivo="Para reportar una reseña necesitas una cuenta."
+      variante="texto"
+      onClick={() => reportar(resena)}
+      aria-label={`Reportar la reseña de ${resena.autor}`}
+      className="-ml-2 text-sm"
+    >
+      Reportar
+    </BotonConCuenta>
   )
 }
 
-/** Valoración del restaurante y sus reseñas (RF-07). */
+/** Valoración del restaurante, sus reseñas y el botón para opinar (RF-07, RF-12 y RF-13). */
 export default function Resenas() {
-  const { id, nombre, valoracion, total_resenas, conteo_estrellas } = useOutletContext()
+  const restaurante = useOutletContext()
+  const { id, nombre, valoracion, total_resenas, conteo_estrellas } = restaurante
+  const [reportada, setReportada] = useState(null)
   const { datos: resenas, cargando } = useConsulta(
     obtenerResenas,
     useMemo(() => ({ id }), [id]),
@@ -97,9 +75,10 @@ export default function Resenas() {
       <section className="rounded-tarjeta bg-superficie px-5 py-10 text-center">
         <IconMessageCircle size={36} className="mx-auto text-marca" aria-hidden />
         <h2 className="mt-3 text-xl font-semibold">Aún no hay reseñas</h2>
-        <p className="mx-auto mt-2 max-w-md text-tinta-suave">
-          Nadie ha opinado todavía sobre {nombre}. Cuando alguien cuente cómo le fue, lo verás aquí.
+        <p className="mx-auto mt-2 mb-6 max-w-md text-tinta-suave">
+          Nadie ha opinado todavía sobre {nombre}. Si ya fuiste, cuenta cómo te fue.
         </p>
+        <Valorar restaurante={restaurante} />
       </section>
     )
   }
@@ -109,6 +88,9 @@ export default function Resenas() {
       <div>
         <h2 className="mb-3 text-xl font-semibold">Lo que dice la gente</h2>
         <Resumen valoracion={valoracion} total={total_resenas} conteo={conteo_estrellas} />
+        <div className="mt-4">
+          <Valorar restaurante={restaurante} />
+        </div>
         <p className="mt-3 text-sm text-tinta-suave">
           La nota toma en cuenta cuántas personas opinaron. Con pocas reseñas se queda cerca de 4, y
           se va ajustando a medida que opina más gente.
@@ -120,7 +102,9 @@ export default function Resenas() {
         {cargando && <Cargando />}
         <div className="divide-y divide-borde">
           {resenas?.map((resena) => (
-            <Resena key={resena.id} resena={resena} local={nombre} />
+            <Resena key={resena.id} resena={resena} local={nombre}>
+              <BotonReportar resena={resena} reportar={setReportada} />
+            </Resena>
           ))}
         </div>
         {resenas && total_resenas > resenas.length && (
@@ -129,6 +113,8 @@ export default function Resenas() {
           </p>
         )}
       </div>
+
+      {reportada && <Reportar resena={reportada} alCerrar={() => setReportada(null)} />}
     </section>
   )
 }

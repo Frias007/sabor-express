@@ -13,7 +13,7 @@
 | Fase | Qué deja listo | Fechas | Estado |
 |---|---|---|---|
 | **0 · Preparar el terreno** | Cuentas, tablero, tokens y este repositorio con sus reglas | 25 dic | Terminada |
-| **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | En progreso: Hilo 2 en revisión, Hilo 3 pendiente |
+| **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | En progreso: Hilo 2 terminado, Hilo 3 en revisión |
 | **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | Pendiente |
 | **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 27 al 29 dic | Pendiente |
 | **4 · Frontend PWA** | Pantallas conectadas con la API y app instalable | 29 y 30 dic | Pendiente |
@@ -79,6 +79,10 @@ La ERS pide datos que las tablas de la Figura 22 no tenían dónde guardar. Jhon
 
 - El administrador registra la tasa dentro de «Gestionar contenido» (RF-24). Esa parte se hace con prioridad Must, porque RF-06 es Must.
 - En la Fase 2 se actualizan a la vez el código, las Figuras 5, 11 y 22, y la ficha 0003.
+
+## Por decidir en la Fase 2
+
+- **Reclamos de locales (RF-19).** El dueño puede registrar un local nuevo o reclamar uno que ya aparece en la app. El registro nuevo cabe en `restaurante` (estado Pendiente y su dueño). El reclamo no: la Figura 22 no tiene dónde guardar quién reclama un local que ya está publicado mientras el administrador lo revisa. La propuesta es una tabla `reclamo_restaurante` (restaurante, usuario, fecha, estado). El prototipo ya funciona así con datos de ejemplo.
 
 ## Fase futura (no se programa ahora)
 

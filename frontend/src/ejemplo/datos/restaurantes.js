@@ -12,6 +12,7 @@ const reales = [
     telefono: '+58 273-5526335',
     ofrece_delivery: true,
     estado: 'ACTIVO',
+    dueno_id: null,
   },
   {
     id: 2,
@@ -23,6 +24,7 @@ const reales = [
     telefono: '+58 412-7664823',
     ofrece_delivery: false,
     estado: 'ACTIVO',
+    dueno_id: null,
   },
   {
     id: 3,
@@ -34,6 +36,7 @@ const reales = [
     telefono: '+58 424-5062521',
     ofrece_delivery: true,
     estado: 'ACTIVO',
+    dueno_id: null,
   },
   {
     id: 4,
@@ -45,6 +48,7 @@ const reales = [
     telefono: '+58 414-3518281',
     ofrece_delivery: false,
     estado: 'ACTIVO',
+    dueno_id: null,
   },
   {
     id: 5,
@@ -56,13 +60,15 @@ const reales = [
     telefono: '+58 412-6726580',
     ofrece_delivery: false,
     estado: 'ACTIVO',
+    dueno_id: null,
   },
 ]
 
 /**
  * Locales inventados: sirven para mostrar las estrellas y el Top sin inventarle
  * reseñas a un local real. «es_ejemplo» existe solo en el prototipo y les pone la
- * etiqueta «Ejemplo». Sus teléfonos (273-000…) tampoco son reales.
+ * etiqueta «Ejemplo». Sus teléfonos (273-000…) tampoco son reales. «dueno_id» apunta
+ * a la tabla usuario; null significa que nadie lo ha reclamado todavía (RF-19).
  */
 const de_ejemplo = [
   {
@@ -75,6 +81,7 @@ const de_ejemplo = [
     telefono: '+58 273-0000008',
     ofrece_delivery: true,
     estado: 'ACTIVO',
+    dueno_id: 4,
     es_ejemplo: true,
   },
   {
@@ -87,6 +94,7 @@ const de_ejemplo = [
     telefono: '+58 273-0000012',
     ofrece_delivery: false,
     estado: 'ACTIVO',
+    dueno_id: null,
     es_ejemplo: true,
   },
   {
@@ -99,6 +107,7 @@ const de_ejemplo = [
     telefono: '+58 273-0000015',
     ofrece_delivery: true,
     estado: 'ACTIVO',
+    dueno_id: 3,
     es_ejemplo: true,
   },
   {
@@ -111,6 +120,7 @@ const de_ejemplo = [
     telefono: '+58 273-0000030',
     ofrece_delivery: true,
     estado: 'PENDIENTE',
+    dueno_id: 5,
     es_ejemplo: true,
   },
 ]

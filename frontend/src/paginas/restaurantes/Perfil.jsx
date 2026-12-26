@@ -67,7 +67,11 @@ export default function Perfil() {
 
         <section>
           <h2 className="mb-2 text-xl font-semibold">Horario</h2>
-          <Horario filas={horarios} hoy={horario_ahora.hoy} />
+          {horarios.length > 0 ? (
+            <Horario filas={horarios} hoy={horario_ahora.hoy} />
+          ) : (
+            <p className="text-tinta-suave">El local todavía no publica su horario.</p>
+          )}
         </section>
       </div>
     </div>

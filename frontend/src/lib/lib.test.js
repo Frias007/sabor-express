@@ -4,17 +4,21 @@ import {
   contar,
   detalleDelHorario,
   enBolivares,
+  enCantidad,
   enDolares,
   enFecha,
   enHora,
   enKilometros,
   enlaceDeLlamada,
+  enLista,
   enTelefono,
   horarioSemanal,
   NBSP,
   precioBs,
 } from './formatos.js'
 import { enlaceDeRuta, MEDIOS } from './googleMaps.js'
+import { espacioDe, leerVolver } from './sesion.js'
+import { escribirTengo, leerTengo } from './tengo.js'
 
 // Los textos usan espacios que no se parten; aquí se cambian por normales.
 const normal = (texto) => texto.replaceAll(NBSP, ' ')
@@ -112,5 +116,46 @@ describe('filtros en la dirección', () => {
     expect(conAbierto.toString()).toBe('q=pizza&abierto=1')
     expect(conCambio(conAbierto, 'abierto', false).toString()).toBe('q=pizza')
     expect(sinFiltros(conAbierto).toString()).toBe('q=pizza')
+  })
+})
+
+describe('recetas (RF-16 y RF-17)', () => {
+  it.each([
+    ['2.00', 'unidades', '2 unidades'],
+    ['1.00', 'unidades', '1 unidad'],
+    ['0.50', 'tazas', '½ taza'],
+    ['2.50', 'litros', '2 ½ litros'],
+    ['600.00', 'g', '600 g'],
+    ['1.33', 'tazas', '1,33 tazas'],
+  ])('%s %s se lee «%s»', (cantidad, unidad, texto) => {
+    expect(normal(enCantidad(cantidad, unidad))).toBe(texto)
+  })
+
+  it('une lo que falta con «y»', () => {
+    expect(enLista(['leche'])).toBe('leche')
+    expect(enLista(['huevo', 'leche'])).toBe('huevo y leche')
+  })
+
+  it('los ingredientes marcados van y vienen en la dirección', () => {
+    const ids = [4, 7]
+    expect(leerTengo(new URLSearchParams(escribirTengo(ids)))).toEqual(ids)
+    expect(leerTengo(new URLSearchParams('tengo=4,x,-1'))).toEqual([4])
+    expect(leerTengo(new URLSearchParams())).toEqual([])
+  })
+})
+
+describe('sesión (RF-10)', () => {
+  it('cada rol llega a su espacio (Figura 20)', () => {
+    expect(espacioDe({ rol: 'USUARIO' })).toBe('/cuenta')
+    expect(espacioDe({ rol: 'DUEÑO' })).toBe('/gestion/dueno')
+    expect(espacioDe({ rol: 'ADMINISTRADOR' })).toBe('/gestion/administrador')
+  })
+
+  it('después de entrar solo se vuelve a direcciones de la app', () => {
+    const volver = (destino) => leerVolver(new URLSearchParams({ volver: destino }))
+    expect(volver('/restaurantes/15/resenas?valorar=1')).toBe('/restaurantes/15/resenas?valorar=1')
+    for (const ajeno of ['https://otro.com', '//otro.com', '/\\otro.com', '']) {
+      expect(volver(ajeno)).toBeNull()
+    }
   })
 })

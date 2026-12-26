@@ -1,18 +1,17 @@
 // Buscar, filtrar y ordenar restaurantes (RF-01 a RF-03).
 
+import { sinAcentos } from '../lib/textos.js'
+
 /** Quita mayúsculas, acentos y la «s» final: «Pizzas» y «pizza» son lo mismo. */
 export function palabras(texto) {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
+  return sinAcentos(texto)
     .split(/[^a-z0-9]+/)
     .filter(Boolean)
     .map((palabra) => (palabra.length > 3 ? palabra.replace(/s$/, '') : palabra))
 }
 
 /** Verdadero si cada palabra buscada comienza alguna palabra del texto. */
-function contieneTodas(texto, buscadas) {
+export function contieneTodas(texto, buscadas) {
   const presentes = palabras(texto)
   return buscadas.every((buscada) =>
     presentes.some((presente) => presente.startsWith(buscada)),
@@ -50,7 +49,11 @@ export function cumpleFiltros(restaurante, filtros) {
   if (abierto && !restaurante.horario_ahora.abierto) return false
   if (distancia && restaurante.distancia_km > distancia) return false
   if (delivery && !restaurante.ofrece_delivery) return false
-  if (precio && !RANGOS_DE_PRECIO[precio]?.(restaurante)) return false
+  if (precio) {
+    // Sin platos no hay precio promedio: el local no entra en ningún rango.
+    if (restaurante.precio_promedio === null) return false
+    if (!RANGOS_DE_PRECIO[precio]?.(restaurante)) return false
+  }
   return true
 }
 

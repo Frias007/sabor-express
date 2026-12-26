@@ -1,42 +1,32 @@
-import { IconChevronRight, IconSoup, IconUser } from '@tabler/icons-react'
+import { IconSoup, IconUser } from '@tabler/icons-react'
 import { useMemo } from 'react'
 import { Link, useNavigate } from 'react-router'
+import Acceso from '../componentes/Acceso.jsx'
 import Buscador from '../componentes/Buscador.jsx'
 import { Cargando } from '../componentes/Datos.jsx'
 import TarjetaRestaurante from '../componentes/TarjetaRestaurante.jsx'
 import { obtenerCategorias, obtenerRegion, obtenerTop } from '../lib/api.js'
+import { espacioDe, useSesion } from '../lib/sesion.js'
 import { useUbicacion } from '../lib/ubicacion.js'
 import { useConsulta } from '../lib/useConsulta.js'
 
-// Sabor Express comienza en Barinas. Cuando exista la sesión, el saludo usará la
-// región que la persona tiene en su cuenta (usuario.region_id, Figura 22).
+// Sin cuenta no sabemos de dónde es la persona: la saludamos como en Barinas,
+// donde comienza Sabor Express.
 const REGION_DEL_VISITANTE = { estado: 'Barinas' }
 
-function Acceso({ a, Icono, titulo, texto, colores }) {
-  return (
-    <Link
-      to={a}
-      className={`flex items-center gap-4 rounded-tarjeta p-4 hover:brightness-[0.98] ${colores.fondo}`}
-    >
-      <span
-        className={`grid size-12 shrink-0 place-items-center rounded-campo text-white ${colores.icono}`}
-      >
-        <Icono size={26} aria-hidden />
-      </span>
-      <span className="grow">
-        <strong className="block font-semibold">{titulo}</strong>
-        <span className="text-sm text-tinta-suave">{texto}</span>
-      </span>
-      <IconChevronRight size={20} className="shrink-0 text-tinta-suave" aria-hidden />
-    </Link>
-  )
+const TEXTO_POR_ROL = {
+  USUARIO: 'Tus favoritos, tus recetas y tus datos.',
+  DUEÑO: 'Actualiza tu local y responde a tus clientes.',
+  ADMINISTRADOR: 'Revisa locales, reportes y la tasa del día.',
 }
 
 /** Inicio: saludo regional (RF-25) y acceso a cada sección (Figura 20). */
 export default function Inicio() {
   const navegar = useNavigate()
   const { punto } = useUbicacion()
-  const { datos: region } = useConsulta(obtenerRegion, REGION_DEL_VISITANTE)
+  const { usuario, cargando: cargandoSesion } = useSesion()
+  const { datos: regionDelVisitante } = useConsulta(obtenerRegion, REGION_DEL_VISITANTE)
+  const region = usuario?.region ?? regionDelVisitante
   const { datos: categorias = [] } = useConsulta(obtenerCategorias)
   const { datos: top, cargando } = useConsulta(
     obtenerTop,
@@ -51,8 +41,8 @@ export default function Inicio() {
       <title>Sabor Express · Dónde comer en Barinas</title>
 
       <section className="rounded-hoja bg-marca-suave p-5 md:p-10">
-        <h1 className="min-h-9 text-3xl font-bold">{region?.saludo}</h1>
-        <p className="mt-1 mb-5">¿Qué se te antoja hoy en {region?.estado}?</p>
+        <h1 className="min-h-9 text-3xl font-bold">{!cargandoSesion && region?.saludo}</h1>
+        <p className="mt-1 mb-5">¿Qué se te antoja hoy en Barinas?</p>
         <div className="max-w-2xl">
           <Buscador alBuscar={buscar} />
         </div>
@@ -97,18 +87,28 @@ export default function Inicio() {
         <h2 className="sr-only">Otras secciones</h2>
         <Acceso
           a="/recetas"
+          area="recetas"
           Icono={IconSoup}
           titulo="¿Hoy cocinas tú?"
           texto="Consigue recetas con lo que tienes en casa."
-          colores={{ fondo: 'bg-recetas-suave', icono: 'bg-recetas' }}
         />
-        <Acceso
-          a="/cuenta"
-          Icono={IconUser}
-          titulo="Entra a tu cuenta"
-          texto="Opina, guarda favoritos y comparte recetas."
-          colores={{ fondo: 'bg-cuenta-suave', icono: 'bg-cuenta' }}
-        />
+        {usuario ? (
+          <Acceso
+            a={espacioDe(usuario)}
+            area={usuario.rol === 'USUARIO' ? 'cuenta' : 'gestion'}
+            Icono={IconUser}
+            titulo={`Hola, ${usuario.nombre}`}
+            texto={TEXTO_POR_ROL[usuario.rol]}
+          />
+        ) : (
+          <Acceso
+            a="/cuenta/entrar"
+            area="cuenta"
+            Icono={IconUser}
+            titulo="Entra a tu cuenta"
+            texto="Opina, guarda favoritos y comparte recetas."
+          />
+        )}
       </section>
     </>
   )
