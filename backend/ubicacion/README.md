@@ -1,6 +1,6 @@
 # ubicacion · Ubicación (GeoDjango)
 
-Aquí irá lo que tiene que ver con el mapa: calcular a cuántos kilómetros queda un restaurante y preparar el enlace de la ruta. Usa **GeoDjango**, la parte de Django que entiende de coordenadas, y **PostGIS**, la extensión que le enseña a PostgreSQL a medir distancias.
+Aquí está el punto desde donde se mide la distancia hasta cada restaurante. Usa **GeoDjango**, la parte de Django que entiende de coordenadas, y **PostGIS**, la extensión que le enseña a PostgreSQL a medir distancias.
 
 ## Requisitos que cubre
 
@@ -11,8 +11,14 @@ Aquí irá lo que tiene que ver con el mapa: calcular a cuántos kilómetros que
 
 También ayuda a [restaurantes](../restaurantes/README.md) a filtrar (RF-02) y ordenar (RF-03) por distancia.
 
+## Cómo funciona
+
+- **Desde dónde se mide:** desde `lat` y `lng`, si la persona dio permiso. Si no, desde la Plaza Bolívar de Barinas (`punto.py`).
+- **Quién mide:** PostGIS, en línea recta sobre la Tierra. Lo pide `con_resumen(punto)`, en [restaurantes](../restaurantes/README.md).
+- **La ruta:** la API entrega las coordenadas del local y React arma el enlace de Google Maps, como en la Figura 18. Así la ubicación de la persona no se le pasa a Google.
+
 ## Reglas y figuras
 
-- **RNF-07:** la ubicación se usa solo con permiso de la persona y solo para calcular distancias.
+- **RNF-07:** la ubicación se usa solo con permiso de la persona y solo para calcular distancias. Django no la guarda.
 - **Tablas:** no tiene tablas propias. Usa el campo `ubicacion` de la tabla `restaurante` (Figura 22).
 - **Actividad y secuencia:** Figuras 7 y 18.

@@ -37,17 +37,37 @@ INSTALLED_APPS = [
     "django.contrib.contenttypes",
     "django.contrib.auth",
     "django.contrib.gis",
+    "rest_framework",
+    "corsheaders",
     "usuarios",
     "restaurantes",
     "resenas",
     "recetas",
+    "ubicacion",
     "administracion",
 ]
 
 # Pasos por los que pasa cada pedido antes de llegar a su función.
 MIDDLEWARE = [
     "django.middleware.security.SecurityMiddleware",
+    # Va antes que CommonMiddleware, para que toda respuesta salga con el permiso de CORS.
+    "corsheaders.middleware.CorsMiddleware",
     "django.middleware.common.CommonMiddleware",
+]
+
+# Django REST Framework: la ventanilla recibe y entrega solo JSON. Por ahora, todas las
+# consultas son públicas; la sesión llega con RF-10.
+REST_FRAMEWORK = {
+    "DEFAULT_RENDERER_CLASSES": ["rest_framework.renderers.JSONRenderer"],
+    "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
+    "DEFAULT_AUTHENTICATION_CLASSES": [],
+}
+
+# CORS: qué páginas web pueden usar la API desde el navegador de una persona. Solo la nuestra
+# y sus vistas previas, que Netlify numera como el pull request. Nunca todas.
+CORS_ALLOWED_ORIGINS = ["https://sabor-express-barinas.netlify.app"]
+CORS_ALLOWED_ORIGIN_REGEXES = [
+    r"^https://deploy-preview-[0-9]+--sabor-express-barinas\.netlify\.app$",
 ]
 
 # PostgreSQL con PostGIS. Venga como venga la dirección, se usa el motor geográfico.

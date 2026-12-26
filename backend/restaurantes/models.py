@@ -1,12 +1,20 @@
 """Tablas de los restaurantes, su menú, los reclamos y la tasa del día (Figuras 11 y 22)."""
 
+from decimal import ROUND_HALF_UP, Decimal
+
 from django.conf import settings
 from django.contrib.gis.db import models
-from django.db.models import Q
+from django.contrib.gis.db.models.functions import Distance
+from django.db.models import Count, Prefetch, Q
 from django.utils import timezone
 
-MINUTOS_DEL_DIA = 24 * 60
-MINUTOS_DE_LA_SEMANA = 7 * MINUTOS_DEL_DIA
+from resenas.models import ESTADOS_VISIBLES
+from resenas.valoracion import promedio_bayesiano
+
+from .horario import estado_del_horario, le_queda, minuto_de_la_semana
+
+CENTIMOS = Decimal("0.01")
+ESTRELLAS = range(1, 6)
 
 
 class Categoria(models.Model):
@@ -29,6 +37,31 @@ class EstadoRestaurante(models.TextChoices):
     ACTIVO = "ACTIVO", "Activo"
     RECHAZADO = "RECHAZADO", "Rechazado"
     SUSPENDIDO = "SUSPENDIDO", "Suspendido"
+
+
+class RestauranteQuerySet(models.QuerySet):
+    def visibles(self):
+        """Solo los activos: un restaurante Pendiente no aparece (RN-06)."""
+        return self.filter(estado=EstadoRestaurante.ACTIVO)
+
+    def con_resumen(self, punto):
+        """Trae de una vez la distancia, las estrellas y lo que está en otras tablas.
+
+        Son cinco consultas en total, haya un restaurante o cien.
+        """
+        estrellas = {
+            f"con_{cuantas}": Count(
+                "resenas",
+                filter=Q(resenas__estrellas=cuantas, resenas__estado__in=ESTADOS_VISIBLES),
+            )
+            for cuantas in ESTRELLAS
+        }
+        return self.annotate(distancia=Distance("ubicacion", punto), **estrellas).prefetch_related(
+            "fotos",
+            "horarios",
+            Prefetch("categorias", Categoria.objects.order_by("id")),
+            Prefetch("productos", Producto.objects.order_by("id")),
+        )
 
 
 class Restaurante(models.Model):
@@ -59,6 +92,8 @@ class Restaurante(models.Model):
         Categoria, through="RestauranteCategoria", related_name="restaurantes"
     )
 
+    objects = RestauranteQuerySet.as_manager()
+
     class Meta:
         db_table = "restaurante"
         constraints = [
@@ -69,6 +104,34 @@ class Restaurante(models.Model):
 
     def __str__(self):
         return self.nombre
+
+    # Lo que sigue usa lo que trae «con_resumen».
+
+    @property
+    def conteo_estrellas(self):
+        """Cuántas personas dieron cada cantidad de estrellas, sin las reseñas ocultas."""
+        return {cuantas: getattr(self, f"con_{cuantas}") for cuantas in ESTRELLAS}
+
+    @property
+    def total_resenas(self):
+        return sum(self.conteo_estrellas.values())
+
+    def calcular_valoracion(self):
+        """La nota justa (RF-03): el promedio bayesiano de sus reseñas (Figura 11)."""
+        suma = sum(cuantas * veces for cuantas, veces in self.conteo_estrellas.items())
+        return promedio_bayesiano(suma, self.total_resenas)
+
+    @property
+    def precio_promedio(self):
+        """El promedio de los platos disponibles, o None si no hay ninguno."""
+        precios = [plato.precio_usd for plato in self.productos.all() if plato.disponible]
+        if not precios:
+            return None
+        return (sum(precios) / len(precios)).quantize(CENTIMOS, ROUND_HALF_UP)
+
+    def horario_en(self, momento):
+        """Si está abierto en ese momento y a qué hora cambia (Figura 15)."""
+        return estado_del_horario(self.horarios.all(), momento)
 
 
 class RestauranteCategoria(models.Model):
@@ -106,6 +169,10 @@ class Producto(models.Model):
 
     def __str__(self):
         return self.nombre
+
+    def precio_bs(self, tasa):
+        """El precio en bolívares, con la tasa que se le dé (RF-06, Figura 11)."""
+        return (self.precio_usd * tasa).quantize(CENTIMOS, ROUND_HALF_UP)
 
 
 class FotoRestaurante(models.Model):
@@ -164,19 +231,8 @@ class HorarioRestaurante(models.Model):
         return f"{self.restaurante}: {self.get_dia_display()} de {self.abre} a {self.cierra}"
 
     def incluye(self, momento):
-        """Dice si el local está abierto en ese momento, gracias a este turno (Figura 15).
-
-        La semana se ve como un reloj de 10.080 minutos que empieza el lunes a las 00:00.
-        Así, cruzar la medianoche, incluso la del domingo, no necesita un caso especial.
-        """
-        aqui = timezone.localtime(momento)
-        ahora = aqui.weekday() * MINUTOS_DEL_DIA + aqui.hour * 60 + aqui.minute
-        abre = self.abre.hour * 60 + self.abre.minute
-        cierra = self.cierra.hour * 60 + self.cierra.minute
-
-        duracion = (cierra - abre) % MINUTOS_DEL_DIA or MINUTOS_DEL_DIA
-        inicio = self.dia * MINUTOS_DEL_DIA + abre
-        return (ahora - inicio) % MINUTOS_DE_LA_SEMANA < duracion
+        """Dice si el local está abierto en ese momento, gracias a este turno (Figura 15)."""
+        return le_queda(self, minuto_de_la_semana(momento)) > 0
 
 
 class EstadoReclamo(models.TextChoices):
@@ -231,6 +287,12 @@ class ReclamoRestaurante(models.Model):
         return f"{self.usuario} reclama {self.restaurante}"
 
 
+class TasaCambioQuerySet(models.QuerySet):
+    def vigente(self):
+        """La última que registró el administrador, o None si todavía no hay ninguna."""
+        return self.order_by("-fecha").first()
+
+
 class TasaCambio(models.Model):
     """Cuántos bolívares vale un dólar en una fecha (RF-06). La registra el administrador."""
 
@@ -239,6 +301,8 @@ class TasaCambio(models.Model):
     registrada_por = models.ForeignKey(
         settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="tasas_registradas"
     )
+
+    objects = TasaCambioQuerySet.as_manager()
 
     class Meta:
         db_table = "tasa_cambio"

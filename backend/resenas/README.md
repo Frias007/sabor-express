@@ -1,6 +1,6 @@
 # resenas · Reseñas y moderación
 
-Aquí irán las visitas, las reseñas con sus estrellas, las respuestas del dueño y los reportes. La carpeta se llama `resenas`, sin ñ, porque así los nombres del código funcionan igual en cualquier sistema.
+Aquí está la consulta de las reseñas de un local (RF-07) y la fórmula de la nota (`valoracion.py`). Faltan las visitas, dejar una reseña, reportarla y la respuesta del dueño. La carpeta se llama `resenas`, sin ñ, porque así los nombres del código funcionan igual en cualquier sistema.
 
 ## Requisitos que cubre
 

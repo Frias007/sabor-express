@@ -1,6 +1,6 @@
 # restaurantes · Restaurantes y menú
 
-Aquí irá la búsqueda de restaurantes, su perfil, su menú con precios y lo que el dueño puede actualizar de su local.
+Aquí está la búsqueda de restaurantes, su perfil y su menú con precios (RF-01 a RF-06). Falta lo que el dueño puede actualizar de su local (RF-19 y RF-20). Las direcciones están en el [README del backend](../README.md#la-ventanilla-la-api-rest).
 
 ## Requisitos que cubre
 
@@ -17,6 +17,13 @@ Aquí irá la búsqueda de restaurantes, su perfil, su menú con precios y lo qu
 
 El **promedio bayesiano** es un promedio que toma en cuenta cuántas opiniones hay: una sola reseña de 5 estrellas no supera a 100 reseñas de 4,7.
 
+## Cómo decide
+
+- **Buscar (`busqueda.py`):** no importan los acentos, las mayúsculas ni la «s» final. Cada palabra escrita debe comenzar alguna palabra del plato, o del nombre y el tipo de comida juntos. Un plato no disponible no cuenta.
+- **Ordenar:** primero la mejor nota, con un decimal, que es la que se ve en pantalla. Si empatan, va primero el más cercano. Un local sin reseñas se ordena como si tuviera 4,0, pero su nota se responde vacía y no entra al Top.
+- **Abierto o cerrado (`horario.py`):** la semana se ve como un reloj de 10.080 minutos. Así, un turno que cruza la medianoche no necesita un caso especial. También dice a qué hora cierra o vuelve a abrir.
+- **Precio en Bs:** precio en $ por la última tasa registrada, redondeado al céntimo.
+
 Para RF-02 y RF-03, la distancia la calcula [ubicacion](../ubicacion/README.md) y las estrellas vienen de [resenas](../resenas/README.md).
 
 ## Reglas y figuras
@@ -25,5 +32,5 @@ Para RF-02 y RF-03, la distancia la calcula [ubicacion](../ubicacion/README.md) 
 - **Estados (Figura 15):** PENDIENTE, ACTIVO (abierto o cerrado), RECHAZADO y SUSPENDIDO.
 - **Clases:** Figura 11.
 - **Tablas ([Figura 22](../../docs/diagramas/README.md#figura-22)):** `restaurante`, `producto`, `categoria`, `restaurante_categoria`, `foto_restaurante`, `horario_restaurante`, `reclamo_restaurante` y `tasa_cambio`.
-- **Abierto o cerrado:** `HorarioRestaurante.incluye(momento)` dice si un turno está en curso, aunque cierre después de medianoche.
+- **Operaciones de la Figura 11:** `calcular_valoracion()` y `precio_bs(tasa)` están en `models.py`. `distanciaA(p)` la hace PostGIS en la consulta `con_resumen(punto)`, para medir todos los locales de una vez.
 - **Casos de uso y actividad:** Figuras 2, 4 y 7.
