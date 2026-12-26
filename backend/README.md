@@ -2,7 +2,7 @@
 
 Es la cocina de Sabor Express. Recibe los pedidos que llegan por la ventanilla (la API REST), aplica las reglas de negocio y busca o guarda los datos en la despensa (PostgreSQL).
 
-**Estado:** solo la estructura. El código empieza en la Fase 2 (base de datos y modelos) y sigue en la Fase 3 (API REST).
+**Estado:** están los modelos, las 22 tablas y los datos de la demo (Fase 2, Hilo 4). Falta publicarlo (Hilo 5) y construir la API REST (Fase 3).
 
 **Tecnología:** Python 3.13, Django 5.2 LTS, Django REST Framework y GeoDjango. Se publica en Render con Docker.
 
@@ -26,3 +26,27 @@ Los 25 requisitos funcionales aparecen una sola vez en esta tabla. Cuando un mó
 - **RNF-06 · Seguridad:** HTTPS, contraseñas guardadas como *hash* (una huella que no se puede devolver a la contraseña original) y permisos según el rol.
 - **RNF-08 · Validez de los datos:** se rechazan datos inválidos, como 6 estrellas o un precio negativo.
 - **RNF-10 · Mantenibilidad:** código organizado por capas y módulos.
+
+## Cómo se crean las tablas
+
+Un **modelo** es una clase de Python que describe una tabla. Django lo convierte en una **migración**, que es la receta paso a paso para crear o cambiar esa tabla en PostgreSQL. Nadie escribe las tablas a mano.
+
+| Archivo o carpeta | Para qué sirve |
+|---|---|
+| `config/` | La configuración de Django. Lee las claves de las variables de entorno |
+| `<módulo>/models.py` | Las tablas del módulo y sus reglas |
+| `<módulo>/migrations/` | Las migraciones, en orden |
+| `<módulo>/tests.py` | Las pruebas del módulo |
+| `administracion/demo/` | Los datos de la demo |
+
+## Comandos
+
+No hace falta ejecutarlos para revisar un pull request: Claude los corre en la nube y pega el resultado. Necesitan Python 3.13, PostgreSQL con PostGIS, las librerías geográficas de GeoDjango (GDAL, GEOS y PROJ) y las variables `DATABASE_URL` y `DJANGO_SECRET_KEY`.
+
+```bash
+pip install -r requirements-dev.txt
+python manage.py migrate        # crea las tablas
+python manage.py cargar_demo    # llena una base vacía con la demo
+python manage.py test           # pruebas, en una base aparte que se borra al terminar
+ruff check . && ruff format --check .
+```

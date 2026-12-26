@@ -1,0 +1,381 @@
+[
+  {
+    "nombre": "El Budare",
+    "descripcion": "Restaurante y pizzería con desayunos criollos, pizzas familiares, pollo a la broaster y combos para compartir.",
+    "direccion": "Calle Mérida",
+    "latitud": 8.628595,
+    "longitud": -70.215597,
+    "telefono": "+58 273-5526335",
+    "ofrece_delivery": true,
+    "estado": "ACTIVO",
+    "dueno": null,
+    "categorias": ["Pizzas", "Comida criolla", "Pollo"],
+    "horarios": [
+      { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "08:00", "cierra": "23:30" }
+    ],
+    "fotos": ["https://sabor-express-barinas.netlify.app/locales/el-budare-1.jpg"],
+    "menu": [
+      { "nombre": "Arepa con 2 rellenos", "precio_usd": "4.50", "disponible": true },
+      {
+        "nombre": "Desayuno criollo (arepa con carne mechada, huevos revueltos, caraotas y queso + café grande)",
+        "precio_usd": "9.00",
+        "disponible": true
+      },
+      {
+        "nombre": "Desayuno especial (arepa con carne mechada, huevos revueltos, caraotas, queso y tocineta + café grande)",
+        "precio_usd": "11.00",
+        "disponible": true
+      },
+      { "nombre": "Sándwich de jamón y queso (con lechuga, tomate y salsa)", "precio_usd": "4.00", "disponible": true },
+      { "nombre": "Club house", "precio_usd": "18.00", "disponible": true },
+      { "nombre": "Promo 9: pizza sencilla normal + refresco de vaso", "precio_usd": "8.50", "disponible": true },
+      { "nombre": "Promo 8: pizza sencilla familiar + refresco 1,5 L", "precio_usd": "18.00", "disponible": true },
+      { "nombre": "Promo 1: pizza al Budare familiar + refresco 1,5 L", "precio_usd": "26.00", "disponible": true },
+      { "nombre": "Combo Kids: 2 piezas de pollo a la broaster, papas fritas y refresco de vaso", "precio_usd": "10.00", "disponible": true },
+      { "nombre": "Combo Pack: 5 piezas de pollo a la broaster, ensalada, papas fritas y refresco 1 L", "precio_usd": "17.00", "disponible": true }
+    ],
+    "resenas": [],
+    "reclamos": []
+  },
+  {
+    "nombre": "La Cachamita Dorada",
+    "descripcion": "Comida criolla llanera: cachama y pescados de río, carne y lechón en vara, cachapas y desayunos.",
+    "direccion": "Av. Marquitos con calle Capri, C.C. Espacio Vivo, diagonal a Miami Pizza",
+    "latitud": 8.616646,
+    "longitud": -70.250063,
+    "telefono": "+58 412-7664823",
+    "ofrece_delivery": false,
+    "estado": "ACTIVO",
+    "dueno": null,
+    "categorias": ["Comida criolla", "Pescados y mariscos", "Parrilla y carnes"],
+    "horarios": [
+      { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "07:00", "cierra": "22:00" }
+    ],
+    "fotos": ["https://sabor-express-barinas.netlify.app/locales/la-cachamita-dorada-1.jpg"],
+    "menu": [
+      { "nombre": "Desayuno criollo (2 arepas, huevo y queso, con carne, pollo o chigüire)", "precio_usd": "8.00", "disponible": true },
+      { "nombre": "Empanada grande (carne, pollo, queso o chigüire)", "precio_usd": "7.00", "disponible": true },
+      { "nombre": "Arepa rellena", "precio_usd": "6.00", "disponible": true },
+      { "nombre": "Cachama frita, guisada o al vapor (con arroz, ensalada, yuca o tostones)", "precio_usd": "15.00", "disponible": true },
+      { "nombre": "Res en vara, 1 kg (con ensalada, yuca o tostón)", "precio_usd": "52.00", "disponible": true },
+      { "nombre": "Churrasco de solomo", "precio_usd": "17.00", "disponible": true },
+      { "nombre": "Pollo frito (con arroz, yuca y ensalada)", "precio_usd": "15.00", "disponible": true },
+      { "nombre": "Cachapa con queso de mano", "precio_usd": "9.00", "disponible": true },
+      { "nombre": "Sopa de pescado", "precio_usd": "8.00", "disponible": true },
+      { "nombre": "Papelón con limón, jarra de 1 L", "precio_usd": "6.00", "disponible": true }
+    ],
+    "resenas": [],
+    "reclamos": []
+  },
+  {
+    "nombre": "La Cascada",
+    "descripcion": "Pizzería y carnes: pizzas sencillas y especiales, parrillas, pescados y mariscos, pastas y batidos.",
+    "direccion": "Av. 23 de Enero",
+    "latitud": 8.628866,
+    "longitud": -70.216214,
+    "telefono": "+58 424-5062521",
+    "ofrece_delivery": true,
+    "estado": "ACTIVO",
+    "dueno": null,
+    "categorias": ["Pizzas", "Parrilla y carnes", "Pescados y mariscos"],
+    "horarios": [
+      { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "08:00", "cierra": "23:30" }
+    ],
+    "fotos": ["https://sabor-express-barinas.netlify.app/locales/la-cascada-1.jpg"],
+    "menu": [
+      { "nombre": "Pizza margarita mediana", "precio_usd": "12.00", "disponible": true },
+      { "nombre": "Pizza La Cascada familiar (pollo, jamón, tocineta y pimentón)", "precio_usd": "25.00", "disponible": true },
+      { "nombre": "Parrilla mixta (2 personas)", "precio_usd": "32.00", "disponible": true },
+      { "nombre": "Churrasco criollo", "precio_usd": "20.00", "disponible": true },
+      { "nombre": "Pabellón criollo", "precio_usd": "9.00", "disponible": true },
+      { "nombre": "Menú ejecutivo", "precio_usd": "11.00", "disponible": true },
+      { "nombre": "Bagre a la plancha", "precio_usd": "11.00", "disponible": true },
+      { "nombre": "Churrasco de mero a la plancha", "precio_usd": "17.00", "disponible": true },
+      { "nombre": "Pasta con salsa a la boloña", "precio_usd": "9.00", "disponible": true },
+      { "nombre": "Hamburguesa Royal (queso, jamón, huevo, tomate, lechuga y papas fritas)", "precio_usd": "11.00", "disponible": true }
+    ],
+    "resenas": [],
+    "reclamos": []
+  },
+  {
+    "nombre": "Ahumados Restaurant",
+    "descripcion": "Carnes y cerdo ahumados, cachapas, pescados, hamburguesas, sopas y cócteles.",
+    "direccion": "Av. Los Toros, a 100 m del Club Español",
+    "latitud": 8.619023,
+    "longitud": -70.248287,
+    "telefono": "+58 414-3518281",
+    "ofrece_delivery": false,
+    "estado": "ACTIVO",
+    "dueno": null,
+    "categorias": ["Parrilla y carnes", "Comida criolla", "Pescados y mariscos"],
+    "horarios": [
+      { "dias": [0, 1, 2, 3, 6], "abre": "11:00", "cierra": "22:00" },
+      { "dias": [4, 5], "abre": "11:00", "cierra": "23:00" }
+    ],
+    "fotos": ["https://sabor-express-barinas.netlify.app/locales/ahumados-restaurant-1.jpg"],
+    "menu": [
+      { "nombre": "Ración de tequeños (10 unidades con salsa rosada)", "precio_usd": "12.00", "disponible": true },
+      { "nombre": "Arepa de chicharrón", "precio_usd": "1.50", "disponible": true },
+      { "nombre": "Cachapa mediana con queso de mano", "precio_usd": "7.00", "disponible": true },
+      { "nombre": "Lomito de res encebollado (con yuca, ensalada, aguacate y guacamole)", "precio_usd": "15.00", "disponible": true },
+      { "nombre": "Pernil, costilla o carne en vara, 1 kg", "precio_usd": "48.00", "disponible": true },
+      { "nombre": "Salmón a la plancha, al ajillo o a la meunière (con contorno)", "precio_usd": "22.00", "disponible": true },
+      { "nombre": "Parrilla mar y tierra", "precio_usd": "40.00", "disponible": true },
+      { "nombre": "Pollo a la plancha, 400 g (con ensalada y papas fritas)", "precio_usd": "13.00", "disponible": true },
+      { "nombre": "Hamburguesa clásica (250 g de carne)", "precio_usd": "8.00", "disponible": true },
+      { "nombre": "Picadillo llanero (con carne ahumada, arroz o yuca)", "precio_usd": "7.00", "disponible": true }
+    ],
+    "resenas": [],
+    "reclamos": []
+  },
+  {
+    "nombre": "El Pollo Dorado",
+    "descripcion": "Pollo a la brasa y crispy, pizzas, parrillas y comida criolla.",
+    "direccion": "Av. Andrés Bello con calle Suiza, al lado del C.C. Cima, Alto Barinas",
+    "latitud": 8.613569,
+    "longitud": -70.24947,
+    "telefono": "+58 412-6726580",
+    "ofrece_delivery": false,
+    "estado": "ACTIVO",
+    "dueno": null,
+    "categorias": ["Pollo", "Pizzas", "Parrilla y carnes"],
+    "horarios": [
+      { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "10:30", "cierra": "23:00" }
+    ],
+    "fotos": ["https://sabor-express-barinas.netlify.app/locales/el-pollo-dorado-1.jpg"],
+    "menu": [
+      { "nombre": "Pollo entero a la brasa", "precio_usd": "12.00", "disponible": true },
+      { "nombre": "Medio pollo a la brasa", "precio_usd": "6.50", "disponible": true },
+      { "nombre": "Combo Junior: 3 piezas de pollo crispy, papas fritas, ensalada y bebida pequeña", "precio_usd": "12.00", "disponible": true },
+      {
+        "nombre": "Combo Super Pollo Dorado: 12 piezas de pollo, papas fritas, ensalada y refresco 1,5 L",
+        "precio_usd": "34.00",
+        "disponible": true
+      },
+      { "nombre": "Pizza margarita mediana", "precio_usd": "11.00", "disponible": true },
+      { "nombre": "Pizza El Pollo Dorado familiar (pollo, jamón, tocineta y pimentón)", "precio_usd": "24.00", "disponible": true },
+      { "nombre": "Parrilla mixta (2 personas)", "precio_usd": "30.00", "disponible": true },
+      { "nombre": "Pabellón criollo", "precio_usd": "9.00", "disponible": true },
+      { "nombre": "Pasticho de carne", "precio_usd": "9.00", "disponible": true },
+      { "nombre": "Hamburguesa Popular (250 g de carne, jamón, queso, tocineta y papas fritas)", "precio_usd": "8.00", "disponible": true }
+    ],
+    "resenas": [],
+    "reclamos": []
+  },
+  {
+    "nombre": "El Fogón de la Abuela",
+    "descripcion": "Comida de casa, cocinada a leña: pabellón, pisillo y sopas los fines de semana. El menú sale temprano y se acaba rápido.",
+    "direccion": "Calle Camejo, casco central",
+    "latitud": 8.6287,
+    "longitud": -70.2059,
+    "telefono": "+58 273-0000008",
+    "ofrece_delivery": true,
+    "estado": "ACTIVO",
+    "dueno": "rosa@example.com",
+    "categorias": ["Comida criolla"],
+    "horarios": [
+      { "dias": [1, 2, 3, 4, 5], "abre": "11:00", "cierra": "15:00" },
+      { "dias": [1, 2, 3, 4, 5], "abre": "18:00", "cierra": "21:00" },
+      { "dias": [6], "abre": "11:00", "cierra": "16:00" }
+    ],
+    "fotos": [
+      "https://sabor-express-barinas.netlify.app/ejemplos/pabellon.svg",
+      "https://sabor-express-barinas.netlify.app/ejemplos/sopa.svg",
+      "https://sabor-express-barinas.netlify.app/ejemplos/fachada-azul.svg"
+    ],
+    "menu": [
+      { "nombre": "Pabellón criollo", "precio_usd": "7.00", "disponible": true },
+      { "nombre": "Pisillo de chigüire", "precio_usd": "9.00", "disponible": false },
+      { "nombre": "Sopa de picadillo", "precio_usd": "5.50", "disponible": true },
+      { "nombre": "Pollo guisado con arroz", "precio_usd": "6.00", "disponible": true },
+      { "nombre": "Papelón con limón", "precio_usd": "1.50", "disponible": true }
+    ],
+    "resenas": [
+      {
+        "usuario": "carmenelena@example.com",
+        "fecha": "2026-12-20",
+        "estrellas": 5,
+        "comentario": "El pabellón sabe a casa. La caraota viene en su punto.",
+        "visita_verificada": true,
+        "estado": "PUBLICADA",
+        "respuesta": null,
+        "reportes": []
+      },
+      {
+        "usuario": "rafael@example.com",
+        "fecha": "2026-12-13",
+        "estrellas": 5,
+        "comentario": "La sopa de picadillo del sábado levanta a cualquiera.",
+        "visita_verificada": true,
+        "estado": "PUBLICADA",
+        "respuesta": { "fecha": "2026-12-13", "texto": "¡Los esperamos este sábado, Rafael!" },
+        "reportes": []
+      },
+      {
+        "usuario": "daniela@example.com",
+        "fecha": "2026-12-05",
+        "estrellas": 4,
+        "comentario": "Todo rico, pero si llegas después de las dos ya no queda pisillo.",
+        "visita_verificada": false,
+        "estado": "PUBLICADA",
+        "respuesta": null,
+        "reportes": []
+      },
+      {
+        "usuario": "anonima@example.com",
+        "fecha": "2026-12-22",
+        "estrellas": 1,
+        "comentario": "Nunca he ido, pero seguro es malo. Mejor vayan a otro lado.",
+        "visita_verificada": false,
+        "estado": "REPORTADA",
+        "respuesta": null,
+        "reportes": [
+          { "usuario": "carmenelena@example.com", "fecha": "2026-12-23", "motivo": "Es falsa: dice que nunca ha ido." }
+        ]
+      }
+    ],
+    "reclamos": []
+  },
+  {
+    "nombre": "Pizzas Doña Luna",
+    "descripcion": "Pizzas de masa gruesa hechas en horno de casa. Abrió hace poco y ya está dando de qué hablar en la urbanización.",
+    "direccion": "Urb. Alto Barinas Norte, calle principal",
+    "latitud": 8.6118,
+    "longitud": -70.2424,
+    "telefono": "+58 273-0000012",
+    "ofrece_delivery": false,
+    "estado": "ACTIVO",
+    "dueno": null,
+    "categorias": ["Pizzas"],
+    "horarios": [
+      { "dias": [2, 3, 4, 5, 6], "abre": "17:00", "cierra": "22:00" }
+    ],
+    "fotos": ["https://sabor-express-barinas.netlify.app/ejemplos/pizza-maiz.svg", "https://sabor-express-barinas.netlify.app/ejemplos/fachada-azul.svg"],
+    "menu": [
+      { "nombre": "Pizza de la casa", "precio_usd": "10.00", "disponible": true },
+      { "nombre": "Pizza de jamón", "precio_usd": "8.50", "disponible": true },
+      { "nombre": "Pizza de maíz y tocineta", "precio_usd": "9.50", "disponible": true },
+      { "nombre": "Refresco de 1,5 litros", "precio_usd": "2.50", "disponible": true }
+    ],
+    "resenas": [
+      {
+        "usuario": "gabriela@example.com",
+        "fecha": "2026-12-18",
+        "estrellas": 5,
+        "comentario": "Se nota que la hacen con cariño. ¡Vale la pena ir hasta allá!",
+        "visita_verificada": true,
+        "estado": "PUBLICADA",
+        "respuesta": null,
+        "reportes": []
+      }
+    ],
+    "reclamos": [
+      { "usuario": "luna@example.com", "fecha": "2026-12-24", "mensaje": "Soy la dueña. Reclamo de ejemplo para probar la revisión." }
+    ]
+  },
+  {
+    "nombre": "Pizzería La Llanera",
+    "descripcion": "Pizzas a la leña con masa delgada y queso llanero. El sitio preferido de las familias para cenar los viernes.",
+    "direccion": "Av. 23 de Enero",
+    "latitud": 8.6129,
+    "longitud": -70.2203,
+    "telefono": "+58 273-0000015",
+    "ofrece_delivery": true,
+    "estado": "ACTIVO",
+    "dueno": "ramon@example.com",
+    "categorias": ["Pizzas"],
+    "horarios": [
+      { "dias": [0, 1, 2, 3, 6], "abre": "16:00", "cierra": "23:00" },
+      { "dias": [4, 5], "abre": "16:00", "cierra": "01:00" }
+    ],
+    "fotos": [
+      "https://sabor-express-barinas.netlify.app/ejemplos/pizza.svg",
+      "https://sabor-express-barinas.netlify.app/ejemplos/pizza-pepperoni.svg",
+      "https://sabor-express-barinas.netlify.app/ejemplos/fachada-naranja.svg"
+    ],
+    "menu": [
+      { "nombre": "Pizza margarita", "precio_usd": "8.00", "disponible": true },
+      { "nombre": "Pizza llanera con carne mechada", "precio_usd": "11.00", "disponible": true },
+      { "nombre": "Pizza de pepperoni", "precio_usd": "9.50", "disponible": true },
+      { "nombre": "Pizza cuatro quesos", "precio_usd": "10.50", "disponible": false },
+      { "nombre": "Tequeños (6 unidades)", "precio_usd": "4.00", "disponible": true },
+      { "nombre": "Limonada frappé", "precio_usd": "2.50", "disponible": true }
+    ],
+    "resenas": [
+      {
+        "usuario": "maria@example.com",
+        "fecha": "2026-11-14",
+        "estrellas": 5,
+        "comentario": "¡Buenísima!",
+        "visita_verificada": true,
+        "estado": "PUBLICADA",
+        "respuesta": null,
+        "reportes": []
+      },
+      {
+        "usuario": "josegregorio@example.com",
+        "fecha": "2026-12-19",
+        "estrellas": 5,
+        "comentario": "La pizza llanera con carne mechada es otra cosa. Llegamos sin reservar y nos atendieron rapidito.",
+        "visita_verificada": true,
+        "estado": "PUBLICADA",
+        "respuesta": { "fecha": "2026-12-20", "texto": "¡Gracias, José Gregorio! La mechada la hacemos aquí mismo todos los días." },
+        "reportes": []
+      },
+      {
+        "usuario": "yuleisy@example.com",
+        "fecha": "2026-12-12",
+        "estrellas": 4,
+        "comentario": "Muy rica la masa. El viernes en la noche se llena, vayan temprano.",
+        "visita_verificada": true,
+        "estado": "PUBLICADA",
+        "respuesta": null,
+        "reportes": []
+      },
+      {
+        "usuario": "luisalfredo@example.com",
+        "fecha": "2026-12-03",
+        "estrellas": 4,
+        "comentario": "Buen sabor y buen precio. Faltó más queso en la mía.",
+        "visita_verificada": false,
+        "estado": "REPORTADA",
+        "respuesta": null,
+        "reportes": [
+          { "usuario": "ramon@example.com", "fecha": "2026-12-04", "motivo": "Es falsa: todas llevan el mismo queso." }
+        ]
+      },
+      {
+        "usuario": "anonima@example.com",
+        "fecha": "2026-12-21",
+        "estrellas": 1,
+        "comentario": "Comentario ofensivo de ejemplo.",
+        "visita_verificada": false,
+        "estado": "OCULTA",
+        "respuesta": null,
+        "reportes": []
+      }
+    ],
+    "reclamos": []
+  },
+  {
+    "nombre": "Hamburguesas Por Aprobar",
+    "descripcion": "Restaurante recién registrado que espera la revisión del administrador.",
+    "direccion": "Av. Industrial",
+    "latitud": 8.6105,
+    "longitud": -70.2301,
+    "telefono": "+58 273-0000030",
+    "ofrece_delivery": true,
+    "estado": "PENDIENTE",
+    "dueno": "wilmer@example.com",
+    "categorias": ["Comida criolla"],
+    "horarios": [
+      { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "18:00", "cierra": "23:00" }
+    ],
+    "fotos": ["https://sabor-express-barinas.netlify.app/ejemplos/fachada-azul.svg"],
+    "menu": [
+      { "nombre": "Hamburguesa sencilla", "precio_usd": "4.00", "disponible": true }
+    ],
+    "resenas": [],
+    "reclamos": []
+  }
+]

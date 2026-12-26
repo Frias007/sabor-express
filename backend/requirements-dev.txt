@@ -1,0 +1,3 @@
+# Lo anterior más el corrector de código, que solo se usa al programar.
+-r requirements.txt
+ruff==0.17.8

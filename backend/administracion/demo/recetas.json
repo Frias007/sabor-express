@@ -1,0 +1,292 @@
+{
+  "ingredientes_basicos": ["Sal", "Agua", "Aceite"],
+  "recetas": [
+    {
+      "nombre": "Pabellón criollo",
+      "porciones": 4,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Platos fuertes"],
+      "ingredientes": [
+        { "nombre": "Carne para mechar", "cantidad": "600.00", "unidad": "g" },
+        { "nombre": "Caraotas negras", "cantidad": "2.00", "unidad": "tazas" },
+        { "nombre": "Arroz", "cantidad": "2.00", "unidad": "tazas" },
+        { "nombre": "Plátano", "cantidad": "2.00", "unidad": "unidades" },
+        { "nombre": "Cebolla", "cantidad": "1.00", "unidad": "unidades" },
+        { "nombre": "Pimentón", "cantidad": "1.00", "unidad": "unidades" },
+        { "nombre": "Ajo", "cantidad": "4.00", "unidad": "dientes" },
+        { "nombre": "Aceite", "cantidad": "4.00", "unidad": "cucharadas" },
+        { "nombre": "Sal", "cantidad": "2.00", "unidad": "cucharaditas" },
+        { "nombre": "Agua", "cantidad": "3.00", "unidad": "litros" }
+      ],
+      "preparacion": [
+        "Remoja las caraotas desde la noche anterior. Cocínalas en agua limpia hasta que ablanden.",
+        "Hierve la carne con sal hasta que esté muy blanda. Déjala enfriar y desméchala con las manos.",
+        "Sofríe la cebolla, el pimentón y el ajo picaditos. Usa la mitad para la carne y la otra mitad para las caraotas.",
+        "Prepara el arroz blanco con cuatro tazas de agua y una pizca de sal.",
+        "Corta los plátanos maduros en tajadas y fríelos hasta que doren.",
+        "Sirve el arroz en el centro, con la carne a un lado, las caraotas al otro y las tajadas alrededor."
+      ],
+      "valoraciones": [
+        { "usuario": "carmenelena@example.com", "estrellas": 5, "comentario": "Así lo hacía mi mamá. El secreto está en no apurar la carne." },
+        { "usuario": "rafael@example.com", "estrellas": 5, "comentario": "Rendidor y sabroso. Con queso rallado encima queda mejor." },
+        { "usuario": "yuleisy@example.com", "estrellas": 4, "comentario": "Las caraotas necesitaron más tiempo, pero valió la pena." }
+      ]
+    },
+    {
+      "nombre": "Sopa de picadillo",
+      "porciones": 6,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Sopas"],
+      "ingredientes": [
+        { "nombre": "Carne seca", "cantidad": "500.00", "unidad": "g" },
+        { "nombre": "Topocho", "cantidad": "3.00", "unidad": "unidades" },
+        { "nombre": "Yuca", "cantidad": "500.00", "unidad": "g" },
+        { "nombre": "Auyama", "cantidad": "300.00", "unidad": "g" },
+        { "nombre": "Cebolla", "cantidad": "1.00", "unidad": "unidades" },
+        { "nombre": "Ají dulce", "cantidad": "4.00", "unidad": "unidades" },
+        { "nombre": "Ajo", "cantidad": "3.00", "unidad": "dientes" },
+        { "nombre": "Cilantro", "cantidad": "1.00", "unidad": "ramas" },
+        { "nombre": "Agua", "cantidad": "2.50", "unidad": "litros" },
+        { "nombre": "Sal", "cantidad": "1.00", "unidad": "cucharaditas" }
+      ],
+      "preparacion": [
+        "Lava la carne seca y déjala en agua un par de horas para quitarle la sal.",
+        "Cocínala hasta que ablande. Guarda ese caldo y pica la carne bien menudita.",
+        "Pela y pica en cuadritos el topocho, la yuca y la auyama. Cocínalos en el caldo.",
+        "Agrega la carne, la cebolla, el ají dulce y el ajo picaditos. Deja hervir 20 minutos.",
+        "Prueba la sal, apaga y termina con el cilantro picado."
+      ],
+      "valoraciones": [
+        { "usuario": "rafael@example.com", "estrellas": 5, "comentario": "Sopa de verdad, de las que levantan." },
+        { "usuario": "luisalfredo@example.com", "estrellas": 5, "comentario": "La hice un domingo y no quedó nada." }
+      ]
+    },
+    {
+      "nombre": "Pisillo llanero",
+      "porciones": 4,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Platos fuertes"],
+      "ingredientes": [
+        { "nombre": "Carne seca", "cantidad": "500.00", "unidad": "g" },
+        { "nombre": "Cebolla", "cantidad": "1.00", "unidad": "unidades" },
+        { "nombre": "Ají dulce", "cantidad": "5.00", "unidad": "unidades" },
+        { "nombre": "Ajo", "cantidad": "3.00", "unidad": "dientes" },
+        { "nombre": "Tomate", "cantidad": "1.00", "unidad": "unidades" },
+        { "nombre": "Aceite", "cantidad": "3.00", "unidad": "cucharadas" },
+        { "nombre": "Agua", "cantidad": "2.00", "unidad": "litros" }
+      ],
+      "preparacion": [
+        "Remoja la carne seca desde la noche anterior y cambia el agua una vez.",
+        "Hiérvela hasta que ablande y déjala enfriar.",
+        "Desméchala y machácala en el pilón hasta que quede como una hebra fina.",
+        "Sofríe la cebolla, el ají dulce, el ajo y el tomate picaditos.",
+        "Agrega la carne y remueve a fuego bajo hasta que quede suelta y seca."
+      ],
+      "valoraciones": [
+        { "usuario": "daniela@example.com", "estrellas": 4, "comentario": "Con arroz y topocho queda perfecto." }
+      ]
+    },
+    {
+      "nombre": "Tortilla de plátano",
+      "porciones": 2,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Desayunos"],
+      "ingredientes": [
+        { "nombre": "Plátano", "cantidad": "2.00", "unidad": "unidades" },
+        { "nombre": "Huevo", "cantidad": "4.00", "unidad": "unidades" },
+        { "nombre": "Aceite", "cantidad": "3.00", "unidad": "cucharadas" },
+        { "nombre": "Sal", "cantidad": "1.00", "unidad": "pizcas" }
+      ],
+      "preparacion": [
+        "Pela los plátanos maduros, córtalos en tajadas y fríelos hasta que doren.",
+        "Bate los huevos con la sal.",
+        "Pon las tajadas en un sartén con poco aceite y vierte los huevos encima.",
+        "Cocina a fuego bajo hasta que cuaje. Voltéala con ayuda de un plato y dora el otro lado."
+      ],
+      "valoraciones": [
+        { "usuario": "maria@example.com", "estrellas": 5, "comentario": "Con lo que había en la nevera. ¡Me salvó el domingo!" },
+        { "usuario": "gabriela@example.com", "estrellas": 4, "comentario": "Facilísima. A los niños les encantó." }
+      ]
+    },
+    {
+      "nombre": "Tortilla con queso",
+      "porciones": 2,
+      "es_tipica": false,
+      "autor": "maria@example.com",
+      "receta_origen": "Tortilla de plátano",
+      "categorias": ["Desayunos"],
+      "ingredientes": [
+        { "nombre": "Plátano", "cantidad": "2.00", "unidad": "unidades" },
+        { "nombre": "Huevo", "cantidad": "4.00", "unidad": "unidades" },
+        { "nombre": "Queso blanco", "cantidad": "100.00", "unidad": "g" },
+        { "nombre": "Aceite", "cantidad": "3.00", "unidad": "cucharadas" }
+      ],
+      "preparacion": [
+        "Pela los plátanos maduros, córtalos en tajadas y fríelos hasta que doren.",
+        "Bate los huevos con el queso rallado. No hace falta más sal.",
+        "Pon las tajadas en un sartén con poco aceite y vierte la mezcla encima.",
+        "Cocina a fuego bajo hasta que cuaje. Voltéala con ayuda de un plato y dora el otro lado."
+      ],
+      "valoraciones": [
+        { "usuario": "carmenelena@example.com", "estrellas": 5, "comentario": "El queso le da el toque." }
+      ]
+    },
+    {
+      "nombre": "Reina pepiada",
+      "porciones": 4,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Desayunos", "Para picar"],
+      "ingredientes": [
+        { "nombre": "Harina de maíz", "cantidad": "2.00", "unidad": "tazas" },
+        { "nombre": "Pollo", "cantidad": "400.00", "unidad": "g" },
+        { "nombre": "Aguacate", "cantidad": "1.00", "unidad": "unidades" },
+        { "nombre": "Mayonesa", "cantidad": "3.00", "unidad": "cucharadas" },
+        { "nombre": "Agua", "cantidad": "2.50", "unidad": "tazas" },
+        { "nombre": "Sal", "cantidad": "1.00", "unidad": "cucharaditas" }
+      ],
+      "preparacion": [
+        "Hierve el pollo con sal, déjalo enfriar y desméchalo.",
+        "Mezcla el pollo con el aguacate en trocitos y la mayonesa.",
+        "Amasa la harina con el agua y la sal. Deja reposar cinco minutos y forma cuatro arepas.",
+        "Ásalas en el budare hasta que suenen huecas al tocarlas.",
+        "Ábrelas y rellénalas."
+      ],
+      "valoraciones": []
+    },
+    {
+      "nombre": "Torta de plátano",
+      "porciones": 6,
+      "es_tipica": false,
+      "autor": "carmenelena@example.com",
+      "receta_origen": null,
+      "categorias": ["Dulces"],
+      "ingredientes": [
+        { "nombre": "Plátano", "cantidad": "4.00", "unidad": "unidades" },
+        { "nombre": "Huevo", "cantidad": "3.00", "unidad": "unidades" },
+        { "nombre": "Queso blanco", "cantidad": "200.00", "unidad": "g" },
+        { "nombre": "Leche", "cantidad": "0.50", "unidad": "tazas" }
+      ],
+      "preparacion": [
+        "Usa plátanos bien maduros. Hiérvelos o ásalos y hazlos puré.",
+        "Bate los huevos con la leche y mézclalos con el puré y el queso rallado.",
+        "Vierte todo en un molde engrasado.",
+        "Hornea a 180 °C durante unos 40 minutos, hasta que dore."
+      ],
+      "valoraciones": [
+        { "usuario": "josegregorio@example.com", "estrellas": 4, "comentario": "Quedó húmeda y dulcita." }
+      ]
+    },
+    {
+      "nombre": "Tequeños",
+      "porciones": 4,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Para picar"],
+      "ingredientes": [
+        { "nombre": "Harina de trigo", "cantidad": "2.00", "unidad": "tazas" },
+        { "nombre": "Queso blanco", "cantidad": "400.00", "unidad": "g" },
+        { "nombre": "Huevo", "cantidad": "1.00", "unidad": "unidades" },
+        { "nombre": "Mantequilla", "cantidad": "3.00", "unidad": "cucharadas" },
+        { "nombre": "Agua", "cantidad": "0.50", "unidad": "tazas" },
+        { "nombre": "Sal", "cantidad": "1.00", "unidad": "cucharaditas" },
+        { "nombre": "Aceite", "cantidad": "3.00", "unidad": "tazas" }
+      ],
+      "preparacion": [
+        "Amasa la harina con la mantequilla, el huevo, el agua y la sal. Deja reposar 30 minutos.",
+        "Corta el queso en palitos del largo de un dedo.",
+        "Estira la masa y córtala en tiras.",
+        "Envuelve cada palito en espiral y cierra bien las puntas, para que el queso no se salga.",
+        "Fríelos en aceite caliente hasta que doren."
+      ],
+      "valoraciones": [
+        { "usuario": "gabriela@example.com", "estrellas": 5, "comentario": "Hay que cerrar bien las puntas, como dice la receta." },
+        { "usuario": "maria@example.com", "estrellas": 5, "comentario": "Se acabaron en cinco minutos." }
+      ]
+    },
+    {
+      "nombre": "Cachapas con queso",
+      "porciones": 4,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Desayunos"],
+      "ingredientes": [
+        { "nombre": "Maíz tierno", "cantidad": "6.00", "unidad": "unidades" },
+        { "nombre": "Leche", "cantidad": "0.25", "unidad": "tazas" },
+        { "nombre": "Azúcar", "cantidad": "2.00", "unidad": "cucharadas" },
+        { "nombre": "Queso blanco", "cantidad": "300.00", "unidad": "g" },
+        { "nombre": "Mantequilla", "cantidad": "2.00", "unidad": "cucharadas" },
+        { "nombre": "Sal", "cantidad": "1.00", "unidad": "cucharaditas" }
+      ],
+      "preparacion": [
+        "Desgrana el maíz y muélelo con la leche, el azúcar y la sal. La mezcla debe quedar espesa.",
+        "Calienta el budare y engrásalo con un poquito de mantequilla.",
+        "Vierte un cucharón de mezcla y extiéndelo en forma de círculo.",
+        "Cuando salgan burbujas arriba, voltéala y dora el otro lado.",
+        "Rellénala con el queso y dóblala."
+      ],
+      "valoraciones": [
+        { "usuario": "yuleisy@example.com", "estrellas": 5, "comentario": "Con queso de mano, una maravilla." }
+      ]
+    },
+    {
+      "nombre": "Perico con arepa",
+      "porciones": 2,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Desayunos"],
+      "ingredientes": [
+        { "nombre": "Huevo", "cantidad": "4.00", "unidad": "unidades" },
+        { "nombre": "Tomate", "cantidad": "1.00", "unidad": "unidades" },
+        { "nombre": "Cebolla", "cantidad": "0.50", "unidad": "unidades" },
+        { "nombre": "Harina de maíz", "cantidad": "1.00", "unidad": "tazas" },
+        { "nombre": "Agua", "cantidad": "1.25", "unidad": "tazas" },
+        { "nombre": "Aceite", "cantidad": "2.00", "unidad": "cucharadas" },
+        { "nombre": "Sal", "cantidad": "1.00", "unidad": "cucharaditas" }
+      ],
+      "preparacion": [
+        "Amasa la harina con el agua y la mitad de la sal. Forma dos arepas y ásalas en el budare.",
+        "Sofríe la cebolla y el tomate picaditos.",
+        "Agrega los huevos batidos con el resto de la sal y remueve hasta que cuajen.",
+        "Sirve el perico con la arepa caliente."
+      ],
+      "valoraciones": [
+        { "usuario": "luisalfredo@example.com", "estrellas": 4, "comentario": "El desayuno de todos los días." }
+      ]
+    },
+    {
+      "nombre": "Arroz con leche",
+      "porciones": 6,
+      "es_tipica": true,
+      "autor": "equipo@example.com",
+      "receta_origen": null,
+      "categorias": ["Dulces"],
+      "ingredientes": [
+        { "nombre": "Arroz", "cantidad": "1.00", "unidad": "tazas" },
+        { "nombre": "Leche", "cantidad": "1.00", "unidad": "litros" },
+        { "nombre": "Azúcar", "cantidad": "0.75", "unidad": "tazas" },
+        { "nombre": "Canela", "cantidad": "2.00", "unidad": "ramas" },
+        { "nombre": "Agua", "cantidad": "2.00", "unidad": "tazas" },
+        { "nombre": "Sal", "cantidad": "1.00", "unidad": "pizcas" }
+      ],
+      "preparacion": [
+        "Cocina el arroz en el agua, con la canela y la sal, hasta que casi se seque.",
+        "Agrega la leche y el azúcar. Remueve seguido, a fuego bajo.",
+        "Apaga cuando esté cremoso: al enfriarse espesa un poco más."
+      ],
+      "valoraciones": []
+    }
+  ]
+}

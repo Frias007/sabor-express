@@ -13,8 +13,8 @@
 | Fase | Qué deja listo | Fechas | Estado |
 |---|---|---|---|
 | **0 · Preparar el terreno** | Cuentas, tablero, tokens y este repositorio con sus reglas | 25 dic | Terminada |
-| **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | En progreso: Hilo 2 terminado, Hilo 3 en revisión |
-| **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | Pendiente |
+| **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | Terminada |
+| **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | En progreso: Hilo 4 en revisión |
 | **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 27 al 29 dic | Pendiente |
 | **4 · Frontend PWA** | Pantallas conectadas con la API y app instalable | 29 y 30 dic | Pendiente |
 | **5 · Participación y gestión** | Paneles del dueño y del administrador, y moderación | 31 dic | Pendiente |
@@ -66,27 +66,20 @@ Las 16 pantallas del mapa de la Figura 20 y los 25 RF se reparten así:
 | **3 · Recetas, Cuenta y Gestión** | Buscador de recetas, Buscar por ingredientes, Detalle de la receta, Crear mi versión, Iniciar sesión o registrarse, Mi cuenta, Favoritos y recetas guardadas, Panel del dueño, Panel del administrador | RF-10 y RF-14 a RF-24 |
 | **3**, dentro de pantallas del Hilo 2 | Confirmar visita (en Cómo llegar), dejar reseña y reportar (en Reseñas) | RF-11 a RF-13 |
 
-## Decidido para la Fase 2
+## Datos agregados en la Fase 2
 
-La ERS pide datos que las tablas de la Figura 22 no tenían dónde guardar. Jhonny lo decidió el 25 de diciembre de 2026. Las pantallas de la Fase 1 ya los muestran así:
+La ERS pide datos que las tablas de la Figura 22 no tenían dónde guardar. Jhonny lo decidió el 25 de diciembre de 2026: el campo `telefono` y las tablas `foto_restaurante`, `horario_restaurante`, `tasa_cambio` y `reclamo_restaurante`. El detalle y el porqué están en la [ficha 0003](../decisiones/0003-modelo-de-datos.md), y las figuras al día, en [docs/diagramas](../diagramas/README.md).
 
-| Dato | Dónde se guarda | Requisito |
-|---|---|---|
-| Teléfono público del local | Campo `telefono` en `restaurante` | RF-05 y RF-20 |
-| Fotos | Tabla `foto_restaurante`: restaurante, url de Cloudinary, orden | RF-05 y RF-20 |
-| Horario | Tabla `horario_restaurante`: restaurante, día, abre, cierra. Reemplaza al campo `horario` y funciona si el local cierra después de medianoche | RF-02, RF-05 y RF-20 |
-| Tasa del día | Tabla `tasa_cambio`: fecha, valor en Bs, registrada por | RF-06 |
+## Hilos de la Fase 2
 
-- El administrador registra la tasa dentro de «Gestionar contenido» (RF-24). Esa parte se hace con prioridad Must, porque RF-06 es Must.
-- En la Fase 2 se actualizan a la vez el código, las Figuras 5, 11 y 22, y la ficha 0003.
-
-## Por decidir en la Fase 2
-
-- **Reclamos de locales (RF-19).** El dueño puede registrar un local nuevo o reclamar uno que ya aparece en la app. El registro nuevo cabe en `restaurante` (estado Pendiente y su dueño). El reclamo no: la Figura 22 no tiene dónde guardar quién reclama un local que ya está publicado mientras el administrador lo revisa. La propuesta es una tabla `reclamo_restaurante` (restaurante, usuario, fecha, estado). El prototipo ya funciona así con datos de ejemplo.
+| Hilo | Qué deja listo |
+|---|---|
+| **4 · Modelos y tablas** | Django, las 22 tablas, los datos de la demo y las Figuras 5, 11 y 22 al día |
+| **5 · Backend publicado** | Django en Render, conectado a Supabase, y las fotos en Cloudinary |
 
 ## Fase futura (no se programa ahora)
 
-Carrito, pedidos, delivery, notificaciones y pagos.
+Carrito, pedidos, delivery, notificaciones y pagos. El [diagrama de la extensión futura](../diagramas/extension-futura.png) muestra cómo entrarían en la base de datos.
 
 ## Cómo se mantiene al día
 

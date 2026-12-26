@@ -1,0 +1,21 @@
+hide circle
+hide stereotype
+skinparam classAttributeIconSize 0
+skinparam class {
+  BorderColor<<cuenta>> #2F5D8A
+  HeaderBackgroundColor<<cuenta>> #EAF1F8
+  BorderColor<<rest>> #C4551F
+  HeaderBackgroundColor<<rest>> #FFF1E8
+  BorderColor<<rec>> #2E7D5B
+  HeaderBackgroundColor<<rec>> #E9F5EF
+  BorderColor<<enum>> #8C8C8C
+  HeaderBackgroundColor<<enum>> #F2F2F2
+}
+skinparam class {
+  BorderColor<<refc>> #2F5D8A
+  HeaderBackgroundColor<<refc>> #EAF1F8
+  BorderColor<<refr>> #C4551F
+  HeaderBackgroundColor<<refr>> #FFF1E8
+  BorderStyle<<refc>> dashed
+  BorderStyle<<refr>> dashed
+}

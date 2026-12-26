@@ -1,0 +1,7 @@
+[tool.ruff]
+line-length = 100
+target-version = "py313"
+
+[tool.ruff.lint]
+# E, W y F: errores y estilo. I: orden de los import. B: errores comunes. DJ: buenas prácticas de Django.
+select = ["E", "W", "F", "I", "B", "DJ"]
