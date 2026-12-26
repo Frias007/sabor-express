@@ -1,6 +1,6 @@
 # resenas · Reseñas y moderación
 
-Aquí está la consulta de las reseñas de un local (RF-07) y la fórmula de la nota (`valoracion.py`). Faltan las visitas, dejar una reseña, reportarla y la respuesta del dueño. La carpeta se llama `resenas`, sin ñ, porque así los nombres del código funcionan igual en cualquier sistema.
+Aquí están las visitas, las reseñas, los reportes (RF-07 y RF-11 a RF-13) y la fórmula de la nota (`valoracion.py`). Falta la respuesta del dueño (RF-21). La carpeta se llama `resenas`, sin ñ, porque así los nombres del código funcionan igual en cualquier sistema.
 
 ## Requisitos que cubre
 
@@ -13,6 +13,13 @@ Aquí está la consulta de las reseñas de un local (RF-07) y la fórmula de la 
 | RF-21 | Responder reseñas, una respuesta por reseña, sin poder borrarlas | Should |
 
 También participa en **RF-23** (moderar): este módulo guarda los reportes y el estado de cada reseña; la revisión la hace el administrador desde [administracion](../administracion/README.md).
+
+## Cómo decide
+
+- **El sello «Visita verificada»:** lo pone Django al publicar la reseña, si esa persona ya confirmó una visita a ese local. Lo que envíe la app no cuenta. En la versión 1, la visita la confirma la misma persona: el GPS no la comprueba.
+- **La nota:** se calcula en cada consulta, así que una reseña nueva cuenta enseguida.
+- **Reportar:** la reseña pasa de PUBLICADA a REPORTADA y sigue a la vista hasta que el administrador la revise. Nadie reporta la suya, ni la misma dos veces mientras se revisa.
+- **Una reseña por persona y local.** Lo asegura PostgreSQL, aunque lleguen dos toques a la vez.
 
 ## Reglas y figuras
 

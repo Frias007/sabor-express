@@ -11,7 +11,7 @@ Proyecto de la materia Arquitecturas Software, sección FS-01, UNELLEZ (Barinas)
 
 ## Estado
 
-**Fase 3 · API REST.** El backend está publicado en Render, con sus 22 tablas en Supabase, y ya responde las consultas de restaurantes ([ejemplo: buscar «pizza»](https://sabor-express-api-gg2f.onrender.com/restaurantes?q=pizza)). Faltan la cuenta, las recetas y la gestión. El frontend es un prototipo navegable con las 16 pantallas de la Figura 20 y todavía usa sus propios datos de ejemplo: se conecta con el backend en la Fase 4. El avance se sigue en [docs/fases](docs/fases/README.md).
+**Fase 3 · API REST.** El backend está publicado en Render, con sus 22 tablas en Supabase, y ya responde lo de restaurantes ([ejemplo: buscar «pizza»](https://sabor-express-api-gg2f.onrender.com/restaurantes?q=pizza)). También responde la cuenta, las reseñas, los favoritos y las recetas. Falta la gestión. El frontend es un prototipo navegable con las 16 pantallas de la Figura 20 y todavía usa sus propios datos de ejemplo: se conecta con el backend en la Fase 4. El avance se sigue en [docs/fases](docs/fases/README.md).
 
 ## Cómo está hecho
 

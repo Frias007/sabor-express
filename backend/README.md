@@ -2,7 +2,7 @@
 
 Es la cocina de Sabor Express. Recibe los pedidos que llegan por la ventanilla (la API REST), aplica las reglas de negocio y busca o guarda los datos en la despensa (PostgreSQL).
 
-**Estado:** publicado en Render y conectado a Supabase, con las 22 tablas y los datos de la demo. La API REST ya responde lo de restaurantes (RF-01 a RF-09). Faltan la cuenta, las recetas y la gestión (RF-10 a RF-25).
+**Estado:** publicado en Render y conectado a Supabase, con las 22 tablas y los datos de la demo. La API REST ya responde lo de restaurantes, la cuenta, las reseñas y las recetas (RF-01 a RF-18). Falta la gestión (RF-19 a RF-25).
 
 **Tecnología:** Python 3.13, Django 5.2 LTS, Django REST Framework y GeoDjango. Se publica en Render con Docker.
 
@@ -23,7 +23,11 @@ Los 25 requisitos funcionales aparecen una sola vez en esta tabla. Cuando un mó
 
 ## La ventanilla: la API REST
 
-Cada dirección es un pedido que React puede hacer. Todas empiezan por `https://sabor-express-api-gg2f.onrender.com` y responden en **JSON**, un texto ordenado en pares de nombre y valor. Las de esta tabla son públicas y se pueden abrir en el navegador.
+Cada dirección es un pedido que React puede hacer. Todas empiezan por `https://sabor-express-api-gg2f.onrender.com` y responden en **JSON**, un texto ordenado en pares de nombre y valor.
+
+### Consultas públicas
+
+No piden cuenta y se pueden abrir en el navegador.
 
 | Pedido | Qué responde | Requisitos |
 |---|---|---|
@@ -33,6 +37,11 @@ Cada dirección es un pedido que React puede hacer. Todas empiezan por `https://
 | `GET /restaurantes/{id}/resenas` | Sus reseñas, de la más nueva a la más vieja | RF-07 |
 | `GET /categorias` | Los tipos de comida, para el filtro | RF-02 |
 | `GET /tasa` | Cuántos bolívares vale un dólar, según la última tasa registrada | RF-06 |
+| `GET /regiones` | Los estados que se eligen al registrarse, con su saludo | RF-10 |
+| `GET /recetas` | Recetas por nombre (`q`) y categoría (`categoria`), primero las mejor valoradas | RF-15 |
+| `GET /recetas/por-ingredientes?tengo=4,7` | Qué se puede cocinar y qué falta. `tengo` lleva los `id` de lo que hay en casa | RF-16, RN-07 |
+| `GET /recetas/{id}` | Ingredientes, preparación, opiniones, de cuál viene y sus versiones | RF-15, RF-18 |
+| `GET /recetas/categorias` y `GET /ingredientes` | Las listas para filtrar y para marcar | RF-15, RF-16 |
 | `GET /salud` | Si Django y la base se están hablando | RNF-05 |
 
 **Lo que acepta `GET /restaurantes`.** Todo es opcional y se combina, por ejemplo `/restaurantes?q=pizza&abierto=1&orden=cercania`:
@@ -49,7 +58,45 @@ Cada dirección es un pedido que React puede hacer. Todas empiezan por `https://
 
 `lat` y `lng` también sirven en el Top y en el perfil.
 
-**Si algo sale mal**, la respuesta trae un código: `400` si un dato no vale, con el nombre del dato, y `404` si el local no existe o no está activo (RN-06).
+### La cuenta y la sesión
+
+Al registrarse o iniciar sesión, la API entrega un **token**: una ficha de guardarropa que la app muestra en cada pedido, así: `Authorization: Token 9f2c…`. El porqué está en la [ficha 0005](../docs/decisiones/0005-sesion-con-token.md).
+
+| Pedido | Qué hace | Requisitos |
+|---|---|---|
+| `POST /cuentas` | Registrarse con `nombre`, `correo`, `clave` y `region_id`. Responde el token y la persona | RF-10 |
+| `POST /sesion` | Iniciar sesión con `correo` y `clave`. Al fallar 5 veces, hay que esperar 15 minutos | RF-10 |
+| `GET /sesion` | Quién tiene la sesión iniciada | RF-10 |
+| `DELETE /sesion` | Cerrar sesión: el token se borra | RF-10 |
+
+### Lo que pide la sesión iniciada
+
+| Pedido | Qué hace | Requisitos |
+|---|---|---|
+| `POST /visitas` | Confirmar la visita a `restaurante_id`. Dos veces el mismo día es una sola | RF-11, RN-01 |
+| `POST /restaurantes/{id}/resenas` | Dejar una reseña: `estrellas` y `comentario`. Django decide si lleva el sello | RF-12, RN-02 |
+| `POST /resenas/{id}/reportes` | Reportarla: `motivo` (`falsa` u `ofensiva`) y `detalle`, si quiere | RF-13 |
+| `GET /favoritos` | Mis restaurantes guardados. Acepta `lat` y `lng` | RF-14 |
+| `PUT` o `DELETE /favoritos/{id}` | Guardar o quitar un restaurante | RF-14 |
+| `POST /recetas` | Publicar una receta. Con `receta_origen_id`, es mi versión de esa | RF-17, RF-18, RN-05 |
+| `POST /recetas/{id}/valoraciones` | Valorarla: `estrellas` y `comentario`, si quiere | RF-17 |
+| `GET /recetas/mias` y `GET /recetas/guardadas` | Las que publiqué y las que guardé | RF-17 |
+| `PUT` o `DELETE /recetas/guardadas/{id}` | Guardar o quitar una receta | RF-17 |
+
+Con la sesión iniciada, algunas consultas públicas traen datos propios: el perfil dice si es favorito, la última visita y mi reseña; cada reseña dice si es mía o ya la reporté; y cada receta, si es mía o la guardé.
+
+**Los verbos:** `GET` consulta, `POST` crea, `PUT` deja algo guardado y `DELETE` lo quita. Repetir un `PUT` o un `DELETE` no cambia nada más.
+
+### Si algo sale mal
+
+| Código | Qué pasó |
+|---|---|
+| `400` | Un dato no vale. La respuesta trae el nombre del dato y qué corregir (RNF-08) |
+| `401` | Falta iniciar sesión, o el token ya se borró |
+| `403` | Esa persona no puede hacerlo, como reportar su propia reseña |
+| `404` | No existe, o el local no está activo (RN-06) |
+| `409` | Ya estaba hecho, como una segunda reseña al mismo local |
+| `429` | Demasiados intentos de iniciar sesión |
 
 **Quién puede usarla desde otra página:** solo la app en Netlify y sus vistas previas. A ese permiso se le llama **CORS** ([ficha 0004](../docs/decisiones/0004-api-de-restaurantes-y-cors.md)).
 
@@ -65,7 +112,7 @@ Un **modelo** es una clase de Python que describe una tabla. Django lo convierte
 
 | Archivo o carpeta | Para qué sirve |
 |---|---|
-| `config/` | La configuración de Django. Lee las claves de las variables de entorno |
+| `config/` | La configuración de Django y lo que comparten los módulos: cómo se lee un pedido (`pedidos.py`) y cómo se responde un error (`errores.py`) |
 | `<módulo>/models.py` | Las tablas del módulo y sus reglas |
 | `<módulo>/migrations/` | Las migraciones, en orden |
 | `<módulo>/urls.py` | Las direcciones de la API que atiende el módulo |
