@@ -23,6 +23,15 @@ def clave(nombre):
 SECRET_KEY = clave("DJANGO_SECRET_KEY")
 DEBUG = False
 
+# Django solo atiende a quien llega por esta dirección. Render la escribe sola en su servidor.
+ALLOWED_HOSTS = [os.environ.get("RENDER_EXTERNAL_HOSTNAME", "localhost")]
+
+# Render recibe la visita por HTTPS y se la pasa a Django por dentro, con esta nota.
+SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
+
+ROOT_URLCONF = "config.urls"
+WSGI_APPLICATION = "config.wsgi.application"
+
 # Un módulo por carpeta, como las cajas de la Figura 19.
 INSTALLED_APPS = [
     "django.contrib.contenttypes",
@@ -35,12 +44,26 @@ INSTALLED_APPS = [
     "administracion",
 ]
 
+# Pasos por los que pasa cada pedido antes de llegar a su función.
+MIDDLEWARE = [
+    "django.middleware.security.SecurityMiddleware",
+    "django.middleware.common.CommonMiddleware",
+]
+
 # PostgreSQL con PostGIS. Venga como venga la dirección, se usa el motor geográfico.
 DATABASES = {
     "default": dj_database_url.parse(
-        clave("DATABASE_URL"), engine="django.contrib.gis.db.backends.postgis"
+        clave("DATABASE_URL"),
+        engine="django.contrib.gis.db.backends.postgis",
+        # La conexión se reutiliza un minuto, porque abrir una nueva en cada pedido es lento.
+        conn_max_age=60,
+        conn_health_checks=True,
+        # En la nube, los datos viajan cifrados o no viajan (RNF-06).
+        ssl_require="RENDER" in os.environ,
     )
 }
+# Si la base no contesta en 10 segundos, se avisa en vez de esperar para siempre.
+DATABASES["default"].setdefault("OPTIONS", {})["connect_timeout"] = 10
 
 # Los id son números enteros que aumentan solos, como en las Figuras 22 a 24.
 DEFAULT_AUTO_FIELD = "django.db.models.AutoField"
@@ -51,3 +74,11 @@ AUTH_USER_MODEL = "usuarios.Usuario"
 LANGUAGE_CODE = "es-ve"
 TIME_ZONE = "America/Caracas"
 USE_TZ = True
+
+# Los avisos y errores salen por la consola, que en Render se lee en la pestaña Logs.
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "handlers": {"consola": {"class": "logging.StreamHandler"}},
+    "root": {"handlers": ["consola"], "level": "INFO"},
+}

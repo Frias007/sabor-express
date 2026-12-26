@@ -2,7 +2,7 @@
 
 Es la cocina de Sabor Express. Recibe los pedidos que llegan por la ventanilla (la API REST), aplica las reglas de negocio y busca o guarda los datos en la despensa (PostgreSQL).
 
-**Estado:** están los modelos, las 22 tablas y los datos de la demo (Fase 2, Hilo 4). Falta publicarlo (Hilo 5) y construir la API REST (Fase 3).
+**Estado:** están los modelos, las 22 tablas y los datos de la demo, y todo lo necesario para publicarse en Render (Fase 2). Falta construir la API REST (Fase 3).
 
 **Tecnología:** Python 3.13, Django 5.2 LTS, Django REST Framework y GeoDjango. Se publica en Render con Docker.
 
@@ -38,10 +38,42 @@ Un **modelo** es una clase de Python que describe una tabla. Django lo convierte
 | `<módulo>/migrations/` | Las migraciones, en orden |
 | `<módulo>/tests.py` | Las pruebas del módulo |
 | `administracion/demo/` | Los datos de la demo |
+| `Dockerfile` | La receta para empacar el backend con sus librerías geográficas |
+| `arrancar.sh` | Lo que hace el servidor al encenderse |
+
+## Cómo se publica
+
+**Docker** empaca el programa con todo lo que necesita, como una vianda que llega completa y se abre igual en cualquier mesa. Render sigue la receta del `Dockerfile` y enciende el resultado con `arrancar.sh`, que hace tres cosas:
+
+1. Crea o actualiza las tablas que falten.
+2. Carga la demo, solo si la base está vacía.
+3. Enciende **Gunicorn**, el programa que recibe las visitas y se las pasa a Django.
+
+El plan gratis de Render no trae consola. Por eso las tablas se preparan al encender.
+
+| Campo en Render | Valor | Por qué |
+|---|---|---|
+| Language | Docker | Python solo no trae las librerías geográficas |
+| Branch | `main` | Se publica lo que ya se revisó y se unió |
+| Region | Virginia (US East) | Cerca de la base de datos |
+| Root Directory | `backend` | Los cambios fuera de esta carpeta no publican de nuevo |
+| Instance Type | Free | |
+| Health Check Path | Vacío | Si apuntara a la base, una falla de Supabase haría que Render reiniciara el servidor una y otra vez |
+| Variables | `DATABASE_URL` y `DJANGO_SECRET_KEY` | Están explicadas en [.env.example](../.env.example) |
+
+**La conexión con Supabase** usa el *Session pooler*: un recepcionista que recibe a todos y reparte las conexiones con la base. Hace falta porque la conexión directa usa IPv6, una forma nueva de numerar las direcciones de internet que Render no tiene. En la nube, Django exige que esa conexión vaya cifrada.
+
+**La dirección de prueba** es `/salud`. Consulta la base de verdad y responde así:
+
+```json
+{"django": "funciona", "base_de_datos": "conectada", "postgis": "3.4.2", "restaurantes_activos": 8}
+```
+
+Si la base no responde, dice `"sin conexión"` con el código 503 y el detalle queda en los Logs de Render, no a la vista de todos.
 
 ## Comandos
 
-No hace falta ejecutarlos para revisar un pull request: Claude los corre en la nube y pega el resultado. Necesitan Python 3.13, PostgreSQL con PostGIS, las librerías geográficas de GeoDjango (GDAL, GEOS y PROJ) y las variables `DATABASE_URL` y `DJANGO_SECRET_KEY`.
+No hace falta ejecutarlos para revisar un pull request: Claude los corre en la nube y pega el resultado. Necesitan Python 3.13, PostgreSQL con PostGIS, las librerías geográficas de GeoDjango (GDAL 3.9 o superior, GEOS y PROJ) y las variables `DATABASE_URL` y `DJANGO_SECRET_KEY`.
 
 ```bash
 pip install -r requirements-dev.txt

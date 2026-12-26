@@ -1,0 +1,9 @@
+# Lo que no entra en el paquete de Docker.
+.env
+.env.*
+.venv/
+__pycache__/
+*.pyc
+.ruff_cache/
+README.md
+**/README.md

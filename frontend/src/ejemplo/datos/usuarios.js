@@ -33,8 +33,8 @@ export const CUENTAS_DE_EJEMPLO = [2, 3, 1]
 export const favoritos = [{ usuario_id: 2, restaurante_id: 8 }]
 
 /**
- * Reclamos de locales que ya aparecen en la app (RF-19). La Figura 22 todavía no
- * tiene dónde guardarlos: se decide en la Fase 2 (docs/fases/README.md).
+ * Reclamos de locales que ya aparecen en la app (RF-19). En la base es la tabla
+ * reclamo_restaurante (docs/decisiones/0003-modelo-de-datos.md).
  */
 export const reclamos = [
   { id: 1, restaurante_id: 12, usuario_id: 6, fecha: '2026-12-24', estado: 'PENDIENTE' },
