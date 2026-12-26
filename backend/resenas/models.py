@@ -34,6 +34,16 @@ class EstadoResena(models.TextChoices):
     OCULTA = "OCULTA", "Oculta"
 
 
+# Las que se muestran y cuentan. Una reportada sigue a la vista hasta que alguien la revise.
+ESTADOS_VISIBLES = [estado for estado in EstadoResena if estado != EstadoResena.OCULTA]
+
+
+class ResenaQuerySet(models.QuerySet):
+    def visibles(self):
+        """Todas menos las ocultas (RN-04)."""
+        return self.filter(estado__in=ESTADOS_VISIBLES)
+
+
 class Resena(models.Model):
     """La opinión de una persona sobre un local, de 1 a 5 estrellas (RF-12)."""
 
@@ -48,6 +58,8 @@ class Resena(models.Model):
     fecha = models.DateTimeField(default=timezone.now)
     visita_verificada = models.BooleanField(default=False)
     estado = models.CharField(max_length=20, choices=EstadoResena, default=EstadoResena.PUBLICADA)
+
+    objects = ResenaQuerySet.as_manager()
 
     class Meta:
         db_table = "resena"

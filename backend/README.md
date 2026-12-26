@@ -2,7 +2,7 @@
 
 Es la cocina de Sabor Express. Recibe los pedidos que llegan por la ventanilla (la API REST), aplica las reglas de negocio y busca o guarda los datos en la despensa (PostgreSQL).
 
-**Estado:** están los modelos, las 22 tablas y los datos de la demo, y está publicado en Render, conectado a Supabase (Fase 2). Falta construir la API REST (Fase 3).
+**Estado:** publicado en Render y conectado a Supabase, con las 22 tablas y los datos de la demo. La API REST ya responde lo de restaurantes (RF-01 a RF-09). Faltan la cuenta, las recetas y la gestión (RF-10 a RF-25).
 
 **Tecnología:** Python 3.13, Django 5.2 LTS, Django REST Framework y GeoDjango. Se publica en Render con Docker.
 
@@ -21,13 +21,45 @@ Cada carpeta es una caja de la capa de lógica en la Figura 19 (diagrama de comp
 
 Los 25 requisitos funcionales aparecen una sola vez en esta tabla. Cuando un módulo ayuda a otro, su README lo dice.
 
+## La ventanilla: la API REST
+
+Cada dirección es un pedido que React puede hacer. Todas empiezan por `https://sabor-express-api-gg2f.onrender.com` y responden en **JSON**, un texto ordenado en pares de nombre y valor. Las de esta tabla son públicas y se pueden abrir en el navegador.
+
+| Pedido | Qué responde | Requisitos |
+|---|---|---|
+| `GET /restaurantes` | Los restaurantes que cumplen la búsqueda, ordenados | RF-01 a RF-04, RF-08 |
+| `GET /restaurantes/top` | Los mejor valorados. `cantidad` va de 1 a 20; si falta, son 5 | RF-04 |
+| `GET /restaurantes/{id}` | El perfil, el menú en $ y Bs, la distancia y las coordenadas para la ruta | RF-05, RF-06, RF-08, RF-09 |
+| `GET /restaurantes/{id}/resenas` | Sus reseñas, de la más nueva a la más vieja | RF-07 |
+| `GET /categorias` | Los tipos de comida, para el filtro | RF-02 |
+| `GET /tasa` | Cuántos bolívares vale un dólar, según la última tasa registrada | RF-06 |
+| `GET /salud` | Si Django y la base se están hablando | RNF-05 |
+
+**Lo que acepta `GET /restaurantes`.** Todo es opcional y se combina, por ejemplo `/restaurantes?q=pizza&abierto=1&orden=cercania`:
+
+| Dato | Valores |
+|---|---|
+| `q` | Lo que se busca: nombre, plato o tipo de comida |
+| `categoria` | El `id` de una categoría |
+| `abierto`, `delivery` | `1` para activarlo |
+| `distancia` | Kilómetros como máximo, por ejemplo `2` |
+| `precio` | `hasta-10`, `10-a-15` o `mas-de-15`, según el precio promedio del menú |
+| `orden` | `valoracion` (si falta, es esta) o `cercania` |
+| `lat` y `lng` | Dónde está la persona. Si faltan, se mide desde la Plaza Bolívar |
+
+`lat` y `lng` también sirven en el Top y en el perfil.
+
+**Si algo sale mal**, la respuesta trae un código: `400` si un dato no vale, con el nombre del dato, y `404` si el local no existe o no está activo (RN-06).
+
+**Quién puede usarla desde otra página:** solo la app en Netlify y sus vistas previas. A ese permiso se le llama **CORS** ([ficha 0004](../docs/decisiones/0004-api-de-restaurantes-y-cors.md)).
+
 ## Reglas para todo el backend
 
 - **RNF-06 · Seguridad:** HTTPS, contraseñas guardadas como *hash* (una huella que no se puede devolver a la contraseña original) y permisos según el rol.
 - **RNF-08 · Validez de los datos:** se rechazan datos inválidos, como 6 estrellas o un precio negativo.
 - **RNF-10 · Mantenibilidad:** código organizado por capas y módulos.
 
-## Cómo se crean las tablas
+## Cómo está hecho cada módulo
 
 Un **modelo** es una clase de Python que describe una tabla. Django lo convierte en una **migración**, que es la receta paso a paso para crear o cambiar esa tabla en PostgreSQL. Nadie escribe las tablas a mano.
 
@@ -36,14 +68,17 @@ Un **modelo** es una clase de Python que describe una tabla. Django lo convierte
 | `config/` | La configuración de Django. Lee las claves de las variables de entorno |
 | `<módulo>/models.py` | Las tablas del módulo y sus reglas |
 | `<módulo>/migrations/` | Las migraciones, en orden |
-| `<módulo>/tests.py` | Las pruebas del módulo |
+| `<módulo>/urls.py` | Las direcciones de la API que atiende el módulo |
+| `<módulo>/vistas.py` | Lo que se hace con cada pedido |
+| `<módulo>/serializadores.py` | Los traductores: revisan lo que llega y convierten los datos en JSON |
+| `<módulo>/tests.py` y `test_api.py` | Las pruebas de los datos y las de la API |
 | `administracion/demo/` | Los datos de la demo |
 | `Dockerfile` | La receta para empacar el backend con sus librerías geográficas |
 | `arrancar.sh` | Lo que hace el servidor al encenderse |
 
 ## Cómo se publica
 
-**Dirección:** <https://sabor-express-api-gg2f.onrender.com>. Por ahora solo responde `/salud`; la API llega en la Fase 3.
+**Dirección:** <https://sabor-express-api-gg2f.onrender.com>. Render publica solo cada cambio de `backend/` que se une a `main`.
 
 **Docker** empaca el programa con todo lo que necesita, como una vianda que llega completa y se abre igual en cualquier mesa. Render sigue la receta del `Dockerfile` y enciende el resultado con `arrancar.sh`, que hace tres cosas:
 
