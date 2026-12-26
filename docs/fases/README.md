@@ -14,7 +14,7 @@
 |---|---|---|---|
 | **0 · Preparar el terreno** | Cuentas, tablero, tokens y este repositorio con sus reglas | 25 dic | Terminada |
 | **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | Terminada |
-| **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | En progreso: Hilo 4 en revisión |
+| **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | Terminada |
 | **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 27 al 29 dic | Pendiente |
 | **4 · Frontend PWA** | Pantallas conectadas con la API y app instalable | 29 y 30 dic | Pendiente |
 | **5 · Participación y gestión** | Paneles del dueño y del administrador, y moderación | 31 dic | Pendiente |

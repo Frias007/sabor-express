@@ -11,7 +11,7 @@ Proyecto de la materia Arquitecturas Software, sección FS-01, UNELLEZ (Barinas)
 
 ## Estado
 
-**Fase 2 · Base de datos y modelos.** El backend ya tiene sus 22 tablas, con las reglas de los datos y los locales de la demo; falta publicarlo. El frontend es un prototipo navegable con las 16 pantallas de la Figura 20 y todavía usa sus propios datos de ejemplo: se conecta con el backend en la Fase 4. El avance se sigue en [docs/fases](docs/fases/README.md).
+**Fase 2 · Base de datos y modelos.** El backend ya tiene sus 22 tablas, con las reglas de los datos y los locales de la demo, y está publicado en Render con la base en Supabase ([dirección de prueba](https://sabor-express-api-gg2f.onrender.com/salud)). El frontend es un prototipo navegable con las 16 pantallas de la Figura 20 y todavía usa sus propios datos de ejemplo: se conecta con el backend en la Fase 4. El avance se sigue en [docs/fases](docs/fases/README.md).
 
 ## Cómo está hecho
 

@@ -30,4 +30,4 @@ Aquí irá lo que hace el administrador: aprobar restaurantes, moderar comentari
 | 11 recetas: 9 típicas y 2 de la comunidad | Las mismas del prototipo |
 | 14 cuentas y la tasa del día | Inventadas. Las cuentas no tienen contraseña: nadie puede entrar con ellas |
 
-Las fotos apuntan por ahora a las del frontend publicado en Netlify. En el Hilo 5 pasan a Cloudinary.
+Las fotos de los 5 locales reales están en Cloudinary y son provisionales. Los locales de ejemplo usan dibujos del frontend publicado en Netlify.

@@ -15,7 +15,7 @@ Las pantallas no saben que esto existe: solo hablan con `src/lib/api.js`, la ven
 
 | Locales | Datos | Reseñas |
 |---|---|---|
-| **Reales** (5): El Budare, La Cachamita Dorada, La Cascada, Ahumados Restaurant y El Pollo Dorado | Dirección, teléfono público, horario, menú y precios reales, de diciembre de 2026. Las fotos de `public/locales/` son **provisionales**: se cambian antes del 3 de enero de 2027 | Ninguna. No se inventan opiniones sobre un negocio que existe |
+| **Reales** (5): El Budare, La Cachamita Dorada, La Cascada, Ahumados Restaurant y El Pollo Dorado | Dirección, teléfono público, horario, menú y precios reales, de diciembre de 2026. Las fotos están en Cloudinary y son **provisionales**: se cambian antes del 3 de enero de 2027 | Ninguna. No se inventan opiniones sobre un negocio que existe |
 | **De ejemplo** (3): El Fogón de la Abuela, Pizzas Doña Luna y Pizzería La Llanera | Todo inventado. Llevan la etiqueta «Ejemplo» en pantalla | Inventadas, para mostrar las estrellas y el Top |
 
 Las **personas, sus correos (`@example.com`), las recetas y sus opiniones** también son inventados. Los reportes, las respuestas y los reclamos usan solo los locales de ejemplo.
@@ -24,7 +24,7 @@ La tasa del día también es de ejemplo, y el menú lo dice. El campo `es_ejempl
 
 ## Forma de los datos
 
-Sigue las Figuras 22 a 24, más lo que Jhonny decidió el 25 de diciembre de 2026 (las figuras se actualizan en la Fase 2):
+Sigue las Figuras 22 a 24, más lo que Jhonny decidió el 25 de diciembre de 2026 (las figuras al día están en [docs/diagramas](../../../docs/diagramas/README.md)):
 
 | Dato | Dónde se guarda | Detalle |
 |---|---|---|
@@ -32,6 +32,6 @@ Sigue las Figuras 22 a 24, más lo que Jhonny decidió el 25 de diciembre de 202
 | Fotos | `foto_restaurante` | restaurante, url, orden |
 | Horario | `horario_restaurante` | restaurante, día, abre, cierra. Reemplaza al campo `horario` |
 | Tasa del día | `tasa_cambio` | fecha, valor en Bs, registrada por |
-| Reclamos de locales | `reclamos` | **Por decidir en la Fase 2:** la Figura 22 no tiene dónde guardarlos ([detalle](../../../docs/fases/README.md#por-decidir-en-la-fase-2)) |
+| Reclamos de locales | `reclamos` | En la base es la tabla `reclamo_restaurante`, que además guarda un mensaje y quién lo revisó ([ficha 0003](../../../docs/decisiones/0003-modelo-de-datos.md)) |
 
 **Horario:** `dia` va de 0 (lunes) a 6 (domingo), igual que en Python. Si `cierra` es menor que `abre`, el local cierra al día siguiente: `18:00` a `02:00` termina de madrugada. Si las dos horas son iguales, abre las 24 horas. Un día puede tener dos turnos (dos filas), y un día sin filas está cerrado.

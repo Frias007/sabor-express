@@ -25,7 +25,7 @@ Siguen el mapa de pantallas de la Figura 20. Cada una lleva su color (ver los [t
 ```text
 frontend/
 ├── index.html           La única página; React dibuja todo lo demás
-├── public/              Íconos, datos para instalar la app, fotos provisionales y dibujos
+├── public/              Íconos, datos para instalar la app y dibujos
 └── src/
     ├── App.jsx          Mapa de pantallas: qué dirección muestra cada una
     ├── estilos.css      Los tokens de diseño

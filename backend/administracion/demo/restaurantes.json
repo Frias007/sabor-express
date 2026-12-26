@@ -13,7 +13,7 @@
     "horarios": [
       { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "08:00", "cierra": "23:30" }
     ],
-    "fotos": ["https://sabor-express-barinas.netlify.app/locales/el-budare-1.jpg"],
+    "fotos": ["https://res.cloudinary.com/zyikj1xu/image/upload/v1798286935/el-budare-1.jpg"],
     "menu": [
       { "nombre": "Arepa con 2 rellenos", "precio_usd": "4.50", "disponible": true },
       {
@@ -51,7 +51,7 @@
     "horarios": [
       { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "07:00", "cierra": "22:00" }
     ],
-    "fotos": ["https://sabor-express-barinas.netlify.app/locales/la-cachamita-dorada-1.jpg"],
+    "fotos": ["https://res.cloudinary.com/zyikj1xu/image/upload/v1798286935/la-cachamita-dorada-1.jpg"],
     "menu": [
       { "nombre": "Desayuno criollo (2 arepas, huevo y queso, con carne, pollo o chigüire)", "precio_usd": "8.00", "disponible": true },
       { "nombre": "Empanada grande (carne, pollo, queso o chigüire)", "precio_usd": "7.00", "disponible": true },
@@ -81,7 +81,7 @@
     "horarios": [
       { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "08:00", "cierra": "23:30" }
     ],
-    "fotos": ["https://sabor-express-barinas.netlify.app/locales/la-cascada-1.jpg"],
+    "fotos": ["https://res.cloudinary.com/zyikj1xu/image/upload/v1798286935/la-cascada-1.jpg"],
     "menu": [
       { "nombre": "Pizza margarita mediana", "precio_usd": "12.00", "disponible": true },
       { "nombre": "Pizza La Cascada familiar (pollo, jamón, tocineta y pimentón)", "precio_usd": "25.00", "disponible": true },
@@ -112,7 +112,7 @@
       { "dias": [0, 1, 2, 3, 6], "abre": "11:00", "cierra": "22:00" },
       { "dias": [4, 5], "abre": "11:00", "cierra": "23:00" }
     ],
-    "fotos": ["https://sabor-express-barinas.netlify.app/locales/ahumados-restaurant-1.jpg"],
+    "fotos": ["https://res.cloudinary.com/zyikj1xu/image/upload/v1798286935/ahumados-restaurant-1.jpg"],
     "menu": [
       { "nombre": "Ración de tequeños (10 unidades con salsa rosada)", "precio_usd": "12.00", "disponible": true },
       { "nombre": "Arepa de chicharrón", "precio_usd": "1.50", "disponible": true },
@@ -142,7 +142,7 @@
     "horarios": [
       { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "10:30", "cierra": "23:00" }
     ],
-    "fotos": ["https://sabor-express-barinas.netlify.app/locales/el-pollo-dorado-1.jpg"],
+    "fotos": ["https://res.cloudinary.com/zyikj1xu/image/upload/v1798286935/el-pollo-dorado-1.jpg"],
     "menu": [
       { "nombre": "Pollo entero a la brasa", "precio_usd": "12.00", "disponible": true },
       { "nombre": "Medio pollo a la brasa", "precio_usd": "6.50", "disponible": true },
