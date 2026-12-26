@@ -2,7 +2,7 @@
 
 Es la cocina de Sabor Express. Recibe los pedidos que llegan por la ventanilla (la API REST), aplica las reglas de negocio y busca o guarda los datos en la despensa (PostgreSQL).
 
-**Estado:** están los modelos, las 22 tablas y los datos de la demo, y todo lo necesario para publicarse en Render (Fase 2). Falta construir la API REST (Fase 3).
+**Estado:** están los modelos, las 22 tablas y los datos de la demo, y está publicado en Render, conectado a Supabase (Fase 2). Falta construir la API REST (Fase 3).
 
 **Tecnología:** Python 3.13, Django 5.2 LTS, Django REST Framework y GeoDjango. Se publica en Render con Docker.
 
@@ -43,6 +43,8 @@ Un **modelo** es una clase de Python que describe una tabla. Django lo convierte
 
 ## Cómo se publica
 
+**Dirección:** <https://sabor-express-api-gg2f.onrender.com>. Por ahora solo responde `/salud`; la API llega en la Fase 3.
+
 **Docker** empaca el programa con todo lo que necesita, como una vianda que llega completa y se abre igual en cualquier mesa. Render sigue la receta del `Dockerfile` y enciende el resultado con `arrancar.sh`, que hace tres cosas:
 
 1. Crea o actualiza las tablas que falten.
@@ -57,7 +59,7 @@ El plan gratis de Render no trae consola. Por eso las tablas se preparan al ence
 | Branch | `main` | Se publica lo que ya se revisó y se unió |
 | Region | Virginia (US East) | Cerca de la base de datos |
 | Root Directory | `backend` | Los cambios fuera de esta carpeta no publican de nuevo |
-| Instance Type | Free | |
+| Compute | Free | Es gratis. Se duerme a los 15 minutos sin visitas |
 | Health Check Path | Vacío | Si apuntara a la base, una falla de Supabase haría que Render reiniciara el servidor una y otra vez |
 | Variables | `DATABASE_URL` y `DJANGO_SECRET_KEY` | Están explicadas en [.env.example](../.env.example) |
 
@@ -66,7 +68,7 @@ El plan gratis de Render no trae consola. Por eso las tablas se preparan al ence
 **La dirección de prueba** es `/salud`. Consulta la base de verdad y responde así:
 
 ```json
-{"django": "funciona", "base_de_datos": "conectada", "postgis": "3.4.2", "restaurantes_activos": 8}
+{"django": "funciona", "base_de_datos": "conectada", "postgis": "3.3.7", "restaurantes_activos": 8}
 ```
 
 Si la base no responde, dice `"sin conexión"` con el código 503 y el detalle queda en los Logs de Render, no a la vista de todos.
