@@ -1,4 +1,7 @@
 {
-  "restaurantes": ["Pizzas", "Comida criolla", "Parrilla y carnes", "Pollo", "Pescados y mariscos"],
+  "restaurantes": [
+    "Pizzas", "Comida criolla", "Parrilla y carnes", "Pollo", "Pescados y mariscos",
+    "Desayunos", "Platos fuertes", "Sopas", "Para picar", "Dulces"
+  ],
   "recetas": ["Desayunos", "Platos fuertes", "Sopas", "Para picar", "Dulces"]
 }

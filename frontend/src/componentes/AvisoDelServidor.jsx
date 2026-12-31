@@ -25,7 +25,7 @@ export default function AvisoDelServidor() {
   const { Icono, titulo, texto } = MENSAJES[aviso] ?? {}
   // La caja existe siempre: así el lector de pantalla se entera cuando llega el mensaje.
   return (
-    <div role="status" className="sticky top-0 z-40 md:top-16">
+    <div role="status">
       {aviso && (
         <div className="border-b border-borde bg-destaque">
           <p className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2 text-sm">

@@ -5,7 +5,7 @@ consulta pide cuenta: son las del Visitante (Figura 2). Lo que cambia el dueño 
 «duenos.py».
 """
 
-from django.db.models import Q
+from django.db.models import Count, Q
 from django.utils import timezone
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import NotFound
@@ -18,7 +18,7 @@ from .busqueda import buscar_restaurantes, top_de_lugares
 from .duenos import actualizar, registrar
 from .models import Categoria, EstadoRestaurante, Restaurante, TasaCambio
 from .serializadores import (
-    CategoriaSerializador,
+    CategoriaConLocales,
     PedidoDeBusqueda,
     PedidoDelTop,
     RestauranteCompleto,
@@ -83,8 +83,11 @@ def perfil(request, id):
 
 @api_view(["GET"])
 def categorias(request):
-    """GET /categorias: los tipos de comida, para el filtro (RF-02)."""
-    return Response(CategoriaSerializador(Categoria.objects.order_by("id"), many=True).data)
+    """GET /categorias: los tipos de comida y cuántos locales tiene cada uno (RF-02)."""
+    # Los que esperan aprobación o están suspendidos no cuentan (RN-06).
+    visibles = Count("restaurantes", filter=Q(restaurantes__estado=EstadoRestaurante.ACTIVO))
+    todas = Categoria.objects.annotate(locales=visibles).order_by("id")
+    return Response(CategoriaConLocales(todas, many=True).data)
 
 
 @api_view(["GET"])

@@ -1,24 +1,8 @@
-import {
-  IconCake,
-  IconCheese,
-  IconCircleCheckFilled,
-  IconEggFried,
-  IconMeat,
-  IconShoppingCart,
-  IconSoup,
-  IconToolsKitchen2,
-} from '@tabler/icons-react'
+import { IconCircleCheckFilled, IconShoppingCart } from '@tabler/icons-react'
 import { Link } from 'react-router'
 import { enLista } from '../lib/formatos.js'
 import { EtiquetaTipica, ValoracionDeReceta } from './DatosDeReceta.jsx'
-
-const ICONOS = {
-  Desayunos: IconEggFried,
-  'Platos fuertes': IconMeat,
-  Sopas: IconSoup,
-  'Para picar': IconCheese,
-  Dulces: IconCake,
-}
+import IconoDeComida from './IconoDeComida.jsx'
 
 /** «¡Puedes prepararla!» o «Te falta: leche», como en la Figura 17. */
 function LoQueFalta({ faltan }) {
@@ -44,12 +28,11 @@ function LoQueFalta({ faltan }) {
 /** Tarjeta de una receta. Toda la tarjeta lleva al detalle. */
 export default function TarjetaReceta({ receta, busqueda = '' }) {
   const { id, nombre, autor, categorias, es_tipica, faltan } = receta
-  const Icono = ICONOS[categorias[0]?.nombre] ?? IconToolsKitchen2
 
   return (
     <article className="relative flex h-full gap-4 rounded-tarjeta border border-borde bg-white p-4 shadow-tarjeta hover:border-recetas">
       <span className="grid size-16 shrink-0 place-items-center rounded-campo bg-recetas-suave text-recetas">
-        <Icono size={34} stroke={1.75} aria-hidden />
+        <IconoDeComida nombre={categorias[0]?.nombre} size={34} />
       </span>
       <div className="grid min-w-0 grow content-start gap-1 text-sm">
         <div className="flex items-start justify-between gap-2">

@@ -45,7 +45,7 @@ class PedidoParaResena(serializers.Serializer):
 
 
 class PedidoDeTasa(serializers.Serializer):
-    valor_bs = Precio(aviso="Escribe cuántos bolívares vale un dólar, como 500 o 512.35.")
+    valor_bs = Precio(aviso="Escribe cuántos bolívares vale un dólar, como 500 o 512,35.")
 
 
 def sin_repetir(texto, campo, filas, repetido):

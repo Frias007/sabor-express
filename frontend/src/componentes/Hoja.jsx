@@ -26,7 +26,7 @@ export default function Hoja({ titulo, alCerrar, children }) {
       onClick={(evento) => evento.target === dialogo.current && alCerrar()}
       className="fixed inset-x-0 top-auto bottom-0 m-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-hoja bg-white text-tinta backdrop:bg-tinta/50 sm:inset-0 sm:m-auto sm:h-fit sm:max-w-md sm:rounded-hoja"
     >
-      <div className="p-4 pb-6 sm:p-6">
+      <div className="p-4 pb-[calc(1.5rem+var(--orilla-abajo))] sm:p-6">
         <div className="mb-4 flex items-center justify-between gap-4">
           <h2 id={idTitulo} className="text-xl font-semibold">
             {titulo}

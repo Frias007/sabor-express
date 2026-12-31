@@ -262,7 +262,7 @@ def ordenar_fotos(request, id):
     local = mi_local(request, id)
     nuevo_orden = leer(PedidoDeOrden, request)["fotos"]
     if sorted(nuevo_orden) != sorted(local.fotos.values_list("pk", flat=True)):
-        raise Conflicto("Tus fotos cambiaron. Actualiza la página y ordénalas otra vez.")
+        raise Conflicto("Tus fotos cambiaron. Revisa la lista y ordénalas otra vez.")
     numerar(local, nuevo_orden)
     return ver_fotos(local)
 

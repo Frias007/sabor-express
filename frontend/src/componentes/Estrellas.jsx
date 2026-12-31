@@ -30,7 +30,7 @@ export function ElegirEstrellas({ valor, alCambiar, error: recibido }) {
   const pintadas = encima || valor
   return (
     <fieldset aria-describedby={error ? `${id}-error` : undefined}>
-      <legend className="mb-1 font-medium">Tu calificación</legend>
+      <legend className="mb-1 font-medium">Tu valoración</legend>
       <div className="flex flex-wrap items-center gap-x-3">
         <div className="-ml-1.5 flex" onMouseLeave={() => setEncima(0)}>
           {DE_UNA_A_CINCO.map((estrella) => {

@@ -130,6 +130,12 @@ class FiltrarTest(ConDemo):
         pollo = Categoria.objects.get(nombre="Pollo").pk
         self.assertCountEqual(self.nombres(categoria=pollo), ["El Budare", "El Pollo Dorado"])
 
+    def test_los_tipos_de_comida_de_recetas(self):
+        desayunos = Categoria.objects.get(nombre="Desayunos").pk
+        self.assertCountEqual(
+            self.nombres(categoria=desayunos), ["El Budare", "La Cachamita Dorada"]
+        )
+
     def test_distancia(self):
         cerca = self.buscar(distancia=2)
         self.assertCountEqual(
@@ -297,9 +303,28 @@ class PerfilTest(ConDemo):
 
     def test_las_categorias_para_el_filtro(self):
         self.assertEqual(
-            [categoria["nombre"] for categoria in self.client.get("/categorias").json()],
-            ["Pizzas", "Comida criolla", "Parrilla y carnes", "Pollo", "Pescados y mariscos"],
+            {fila["nombre"]: fila["locales"] for fila in self.client.get("/categorias").json()},
+            {
+                "Pizzas": 5,
+                "Comida criolla": 4,
+                "Parrilla y carnes": 4,
+                "Pollo": 2,
+                "Pescados y mariscos": 3,
+                "Desayunos": 2,
+                "Platos fuertes": 6,
+                "Sopas": 3,
+                "Para picar": 2,
+                "Dulces": 1,
+            },
         )
+
+    def test_un_local_que_no_se_ve_no_cuenta_en_su_categoria(self):
+        """RN-06."""
+        Restaurante.objects.filter(nombre="El Budare").update(estado="SUSPENDIDO")
+        locales = {
+            fila["nombre"]: fila["locales"] for fila in self.client.get("/categorias").json()
+        }
+        self.assertEqual((locales["Desayunos"], locales["Pollo"]), (1, 1))
 
     def test_son_consultas_no_se_puede_escribir(self):
         maria = self.como("maria@example.com")

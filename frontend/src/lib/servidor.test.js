@@ -154,6 +154,13 @@ describe('los errores de Django', () => {
     await expect(api.obtenerRestaurante({ id: 99 })).rejects.toMatchObject({ estado: 404 })
     await expect(api.obtenerCategorias()).rejects.toThrow('Algo falló de nuestro lado')
   })
+
+  it('no ofrece un tipo de comida sin locales, y espera a que la API lo diga', async () => {
+    const sopas = { id: 8, nombre: 'Sopas', locales: 3 }
+    const antigua = { id: 1, nombre: 'Pizzas' }
+    respuestas = [json(200, [sopas, { id: 10, nombre: 'Dulces', locales: 0 }, antigua])]
+    expect(await api.obtenerCategoriasConLocales()).toEqual([sopas, antigua])
+  })
 })
 
 describe('la sesión', () => {
@@ -298,7 +305,7 @@ describe('los paneles de gestión (RF-19 a RF-24)', () => {
   })
 
   it('si falla el servicio de las fotos lo dice, en vez de creer que Render duerme', async () => {
-    const detail = 'Por ahora no se pueden subir fotos. Inténtalo más tarde.'
+    const detail = 'Por ahora no se pueden subir fotos. Inténtalo otra vez en un rato.'
     respuestas = [despierto, json(503, { detail })]
     await expect(api.subirFoto({ restaurante_id: 7, foto: new Blob(['x']) })).rejects.toThrow(detail)
   })

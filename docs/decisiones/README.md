@@ -15,10 +15,11 @@ No cubre funciones de la app. Apoya el orden del proyecto (RNF-10) y explica lo 
 | [0007](0007-api-de-gestion-y-fotos.md) | Los permisos de la gestión y el camino de las fotos | Aceptada al unir el PR del Hilo 8 |
 | [0008](0008-donde-vive-el-token.md) | Dónde guarda la app el token y cómo se protege | Aceptada al unir el PR del Hilo 9 |
 | [0009](0009-esperar-al-servidor-e-instalar.md) | La app espera al servidor dormido y se instala | Aceptada al unir el PR del Hilo 9 |
+| [0010](0010-aviso-de-version-nueva.md) | La app avisa cuando hay una versión nueva | Aceptada al unir el PR del Hilo 11 |
 
 ## Cómo agregar una ficha
 
-1. Crea un archivo con el número siguiente y un nombre corto, por ejemplo `0010-nombre-de-la-decision.md`.
+1. Crea un archivo con el número siguiente y un nombre corto, por ejemplo `0011-nombre-de-la-decision.md`.
 2. Escribe cuatro partes: **contexto** (el problema), **decisión** (qué elegimos), **por qué y qué descartamos**, y **consecuencias** (lo bueno y lo que hay que cuidar).
 3. Agrégala a la tabla de arriba.
 

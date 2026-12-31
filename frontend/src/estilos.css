@@ -33,9 +33,28 @@
   --shadow-tarjeta: 0 2px 8px rgb(31 36 48 / 0.08);
 }
 
+/*
+ * Las orillas que el teléfono usa para lo suyo: arriba la hora, abajo la raya para salir de la
+ * app. Ahí no se ponen botones, porque el toque no llega. index.html pide estas medidas con
+ * viewport-fit=cover.
+ */
+:root {
+  --orilla-arriba: env(safe-area-inset-top, 0px);
+  --orilla-abajo: env(safe-area-inset-bottom, 0px);
+}
+
+/* Solo iPhone y iPad: a veces dicen que la orilla de abajo mide cero, y no es así. */
+@supports (-webkit-touch-callout: none) {
+  :root {
+    --orilla-abajo: max(env(safe-area-inset-bottom, 0px), 1.25rem);
+  }
+}
+
 @layer base {
   body {
     @apply bg-white text-base text-tinta antialiased;
+    /* Con el teléfono acostado, la cámara queda a un lado. */
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
   }
 
   /* Tailwind v4 deja la flecha normal en los botones; la mano se entiende mejor. */

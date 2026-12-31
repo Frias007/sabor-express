@@ -9,7 +9,7 @@
     "ofrece_delivery": true,
     "estado": "ACTIVO",
     "dueno": null,
-    "categorias": ["Pizzas", "Comida criolla", "Pollo"],
+    "categorias": ["Pizzas", "Comida criolla", "Pollo", "Desayunos", "Platos fuertes"],
     "horarios": [
       { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "08:00", "cierra": "23:30" }
     ],
@@ -47,7 +47,7 @@
     "ofrece_delivery": false,
     "estado": "ACTIVO",
     "dueno": null,
-    "categorias": ["Comida criolla", "Pescados y mariscos", "Parrilla y carnes"],
+    "categorias": ["Comida criolla", "Pescados y mariscos", "Parrilla y carnes", "Desayunos", "Platos fuertes", "Sopas"],
     "horarios": [
       { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "07:00", "cierra": "22:00" }
     ],
@@ -77,7 +77,7 @@
     "ofrece_delivery": true,
     "estado": "ACTIVO",
     "dueno": null,
-    "categorias": ["Pizzas", "Parrilla y carnes", "Pescados y mariscos"],
+    "categorias": ["Pizzas", "Parrilla y carnes", "Pescados y mariscos", "Platos fuertes"],
     "horarios": [
       { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "08:00", "cierra": "23:30" }
     ],
@@ -107,7 +107,7 @@
     "ofrece_delivery": false,
     "estado": "ACTIVO",
     "dueno": null,
-    "categorias": ["Parrilla y carnes", "Comida criolla", "Pescados y mariscos"],
+    "categorias": ["Parrilla y carnes", "Comida criolla", "Pescados y mariscos", "Platos fuertes", "Sopas", "Para picar"],
     "horarios": [
       { "dias": [0, 1, 2, 3, 6], "abre": "11:00", "cierra": "22:00" },
       { "dias": [4, 5], "abre": "11:00", "cierra": "23:00" }
@@ -138,7 +138,7 @@
     "ofrece_delivery": false,
     "estado": "ACTIVO",
     "dueno": null,
-    "categorias": ["Pollo", "Pizzas", "Parrilla y carnes"],
+    "categorias": ["Pollo", "Pizzas", "Parrilla y carnes", "Platos fuertes"],
     "horarios": [
       { "dias": [0, 1, 2, 3, 4, 5, 6], "abre": "10:30", "cierra": "23:00" }
     ],
@@ -172,7 +172,7 @@
     "ofrece_delivery": true,
     "estado": "ACTIVO",
     "dueno": "rosa@example.com",
-    "categorias": ["Comida criolla"],
+    "categorias": ["Comida criolla", "Platos fuertes", "Sopas", "Dulces"],
     "horarios": [
       { "dias": [1, 2, 3, 4, 5], "abre": "11:00", "cierra": "15:00" },
       { "dias": [1, 2, 3, 4, 5], "abre": "18:00", "cierra": "21:00" },
@@ -188,7 +188,8 @@
       { "nombre": "Pisillo de chigüire", "precio_usd": "9.00", "disponible": false },
       { "nombre": "Sopa de picadillo", "precio_usd": "5.50", "disponible": true },
       { "nombre": "Pollo guisado con arroz", "precio_usd": "6.00", "disponible": true },
-      { "nombre": "Papelón con limón", "precio_usd": "1.50", "disponible": true }
+      { "nombre": "Papelón con limón", "precio_usd": "1.50", "disponible": true },
+      { "nombre": "Quesillo", "precio_usd": "2.00", "disponible": true }
     ],
     "resenas": [
       {
@@ -283,7 +284,7 @@
     "ofrece_delivery": true,
     "estado": "ACTIVO",
     "dueno": "ramon@example.com",
-    "categorias": ["Pizzas"],
+    "categorias": ["Pizzas", "Para picar"],
     "horarios": [
       { "dias": [0, 1, 2, 3, 6], "abre": "16:00", "cierra": "23:00" },
       { "dias": [4, 5], "abre": "16:00", "cierra": "01:00" }

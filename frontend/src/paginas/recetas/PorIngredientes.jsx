@@ -109,7 +109,7 @@ export default function PorIngredientes() {
             <p className="text-tinta-suave">Ninguna receta usa «{filtro}» todavía.</p>
           )}
 
-          <div className="sticky bottom-16 z-10 -mx-4 grid gap-2 border-t border-borde bg-white px-4 py-3 md:static md:mx-0 md:border-0 md:p-0">
+          <div className="sticky bottom-[calc(4rem+var(--orilla-abajo))] z-10 -mx-4 grid gap-2 border-t border-borde bg-white px-4 py-3 md:static md:mx-0 md:border-0 md:p-0">
             {elegidos.length > 0 && (
               <ul
                 aria-label="Lo que marcaste"

@@ -12,7 +12,7 @@ export class ErrorDeLaApi extends Error {
   }
 }
 
-const ALGO_FALLO = 'Algo falló de nuestro lado. Intenta otra vez en un momento.'
+const ALGO_FALLO = 'Algo falló de nuestro lado. Inténtalo otra vez en un rato.'
 
 const primero = (mensaje) => (Array.isArray(mensaje) ? mensaje[0] : mensaje)
 

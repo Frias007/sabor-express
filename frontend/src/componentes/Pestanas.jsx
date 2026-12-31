@@ -10,7 +10,7 @@ export default function Pestanas({ etiqueta, opciones, area = 'marca', busqueda 
   return (
     <nav
       aria-label={etiqueta}
-      className="sticky top-0 z-20 -mx-4 mt-4 mb-5 border-b border-borde bg-white px-2 md:top-16"
+      className="sticky top-(--orilla-arriba) z-20 -mx-4 mt-4 mb-5 border-b border-borde bg-white px-2 md:top-16"
     >
       <ul className="grid auto-cols-fr grid-flow-col sm:flex">
         {opciones.map(({ ruta, nombre, aviso }) => (

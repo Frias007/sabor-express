@@ -10,7 +10,14 @@ import {
 } from './Datos.jsx'
 import Foto from './Foto.jsx'
 
-const nombres = (categorias) => categorias.map(({ nombre }) => nombre).join(' · ')
+// En la tarjeta caben tres tipos de comida; el perfil los muestra todos. El que la persona
+// eligió va de primero, para que se vea por qué sale el local.
+const nombres = (categorias, elegido) =>
+  categorias
+    .toSorted((a, b) => (b.id === elegido) - (a.id === elegido))
+    .slice(0, 3)
+    .map(({ nombre }) => nombre)
+    .join(' · ')
 
 /**
  * Tarjeta de un restaurante, en lista o en cuadrícula (RF-04).
@@ -18,7 +25,7 @@ const nombres = (categorias) => categorias.map(({ nombre }) => nombre).join(' ·
  * Toda la tarjeta lleva al perfil: el enlace del nombre se estira para cubrirla
  * (after:inset-0). El botón «Ir» queda por encima y conserva su propio toque.
  */
-export default function TarjetaRestaurante({ restaurante, puesto, enCuadricula = false }) {
+export default function TarjetaRestaurante({ restaurante, puesto, tipo, enCuadricula = false }) {
   const { id, nombre, categorias, fotos, horario_ahora, distancia_km } = restaurante
   const { ofrece_delivery, precio_promedio, plato_encontrado, es_ejemplo } = restaurante
 
@@ -57,7 +64,7 @@ export default function TarjetaRestaurante({ restaurante, puesto, enCuadricula =
         {foto}
         <div className="flex grow flex-col gap-1 p-3 text-sm">
           <div className="text-base">{titulo}</div>
-          <p className="text-tinta-suave">{nombres(categorias)}</p>
+          <p className="text-tinta-suave">{nombres(categorias, tipo)}</p>
           <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1 pt-1">
             <Valoracion restaurante={restaurante} corta />
             <Distancia km={distancia_km} corta />
@@ -74,7 +81,7 @@ export default function TarjetaRestaurante({ restaurante, puesto, enCuadricula =
       <div className="flex min-w-0 grow flex-col gap-1.5 p-3 text-sm sm:p-4">
         <div className="text-base">{titulo}</div>
         <p className="text-tinta-suave">
-          {nombres(categorias)}
+          {nombres(categorias, tipo)}
           {precio_promedio !== null && ` · ${enDolares(precio_promedio.toFixed(2))} en promedio`}
         </p>
         <Valoracion restaurante={restaurante} />
