@@ -3,12 +3,12 @@ import { useState } from 'react'
 import Aviso from '../../componentes/Aviso.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import Confirmar from '../../componentes/Confirmar.jsx'
-import { Cargando, EtiquetaEjemplo } from '../../componentes/Datos.jsx'
+import { EtiquetaEjemplo, Esperando } from '../../componentes/Datos.jsx'
 import {
   cambiarEstadoDelLocal,
-  decidirReclamo,
+  cambiarEstadoDelReclamo,
   obtenerRestaurantesPorRevisar,
-} from '../../lib/apiDeGestion.js'
+} from '../../lib/api.js'
 import { enFecha, enTelefono } from '../../lib/formatos.js'
 import { enlaceDePunto } from '../../lib/googleMaps.js'
 import { useConsulta } from '../../lib/useConsulta.js'
@@ -16,7 +16,7 @@ import { useEnvio } from '../../lib/useEnvio.js'
 import EstadoDelRegistro from './EstadoDelRegistro.jsx'
 
 /** Todo lo que hace falta para decidir si un local es real. */
-function LocalPendiente({ local, aprobar, rechazar }) {
+function LocalPendiente({ local, enviando, aprobar, rechazar }) {
   const datos = [
     ['Dueño', local.dueno],
     ['Dirección', local.direccion],
@@ -50,10 +50,10 @@ function LocalPendiente({ local, aprobar, rechazar }) {
         Ver el punto en Google Maps
       </a>
       <div className="mt-2 grid grid-cols-2 gap-3">
-        <Boton variante="peligro" onClick={rechazar}>
+        <Boton variante="peligro" disabled={enviando} onClick={rechazar}>
           Rechazar
         </Boton>
-        <Boton area="gestion" onClick={aprobar}>
+        <Boton area="gestion" disabled={enviando} onClick={aprobar}>
           Aprobar
         </Boton>
       </div>
@@ -61,8 +61,8 @@ function LocalPendiente({ local, aprobar, rechazar }) {
   )
 }
 
-function Reclamo({ reclamo, decidir }) {
-  const { local, persona, correo, fecha } = reclamo
+function Reclamo({ reclamo, enviando, decidir }) {
+  const { local, persona, correo, mensaje, fecha } = reclamo
   return (
     <article className="rounded-tarjeta border border-borde p-4 shadow-tarjeta">
       <h3 className="font-semibold">
@@ -71,14 +71,17 @@ function Reclamo({ reclamo, decidir }) {
       <p className="mt-1 text-sm break-words text-tinta-suave">
         {correo} · {enFecha(fecha)}
       </p>
+      <p className="mt-2 rounded-campo bg-gestion-suave p-3 text-sm break-words whitespace-pre-line">
+        {mensaje}
+      </p>
       <p className="mt-2 text-sm">
         Si lo apruebas, podrá actualizar el local y responder sus reseñas.
       </p>
       <div className="mt-3 grid grid-cols-2 gap-3">
-        <Boton variante="peligro" onClick={() => decidir(false)}>
+        <Boton variante="peligro" disabled={enviando} onClick={() => decidir('RECHAZADO')}>
           Rechazar
         </Boton>
-        <Boton area="gestion" onClick={() => decidir(true)}>
+        <Boton area="gestion" disabled={enviando} onClick={() => decidir('APROBADO')}>
           Aprobar
         </Boton>
       </div>
@@ -87,7 +90,7 @@ function Reclamo({ reclamo, decidir }) {
 }
 
 /** Fila corta para los locales que ya se revisaron. */
-function LocalRevisado({ local, boton, alTocar }) {
+function LocalRevisado({ local, enviando, boton, alTocar }) {
   return (
     <li className="flex items-center justify-between gap-3 py-3">
       <div className="min-w-0">
@@ -103,6 +106,7 @@ function LocalRevisado({ local, boton, alTocar }) {
           area="gestion"
           variante="texto"
           aria-label={`${boton} ${local.nombre}`}
+          disabled={enviando}
           onClick={alTocar}
           className="-mr-2 text-sm"
         >
@@ -128,19 +132,20 @@ const DECISIONES = {
 
 /** Aprobar, rechazar o suspender restaurantes (RF-22, RN-06, Figura 15). */
 export default function AprobarLocales() {
-  const { datos, cargando } = useConsulta(obtenerRestaurantesPorRevisar)
+  const consulta = useConsulta(obtenerRestaurantesPorRevisar)
   const [decision, setDecision] = useState(null)
   const cambio = useEnvio(cambiarEstadoDelLocal)
-  const reclamo = useEnvio(decidirReclamo)
+  const reclamo = useEnvio(cambiarEstadoDelReclamo)
 
-  if (cargando) return <Cargando />
-  if (!datos) return null
+  const { datos } = consulta
+  if (!datos) return <Esperando consulta={consulta} />
 
   const enEstado = (...estados) =>
     datos.restaurantes.filter(({ estado }) => estados.includes(estado))
   const pendientes = enEstado('PENDIENTE')
   const revisados = [...enEstado('SUSPENDIDO', 'RECHAZADO'), ...enEstado('ACTIVO')]
   const error = cambio.error ?? reclamo.error
+  const enviando = cambio.enviando || reclamo.enviando
 
   return (
     <div className="grid items-start gap-8 lg:grid-cols-2">
@@ -161,6 +166,7 @@ export default function AprobarLocales() {
             <LocalPendiente
               key={local.id}
               local={local}
+              enviando={enviando}
               aprobar={() => cambio.enviar({ id: local.id, estado: 'ACTIVO' })}
               rechazar={() => setDecision({ local, estado: 'RECHAZADO' })}
             />
@@ -169,7 +175,8 @@ export default function AprobarLocales() {
             <Reclamo
               key={fila.id}
               reclamo={fila}
-              decidir={(aprobar) => reclamo.enviar({ id: fila.id, aprobar })}
+              enviando={enviando}
+              decidir={(estado) => reclamo.enviar({ id: fila.id, estado })}
             />
           ))}
         </div>
@@ -182,6 +189,7 @@ export default function AprobarLocales() {
             <LocalRevisado
               key={local.id}
               local={local}
+              enviando={enviando}
               {...(local.estado === 'ACTIVO' && {
                 boton: 'Suspender',
                 alTocar: () => setDecision({ local, estado: 'SUSPENDIDO' }),

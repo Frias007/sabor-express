@@ -1,31 +1,14 @@
-import { useNavigate } from 'react-router'
 import { useEnvio } from '../lib/useEnvio.js'
 import Aviso from './Aviso.jsx'
 import Boton from './Boton.jsx'
 import Hoja from './Hoja.jsx'
 
-/**
- * Pregunta antes de un paso delicado. «accion» es una función de api.js; si trae
- * «destino», al terminar lleva a esa pantalla.
- */
-export default function Confirmar({
-  titulo,
-  texto,
-  boton,
-  variante = 'peligro',
-  area = 'gestion',
-  accion,
-  pedido,
-  destino,
-  alCerrar,
-}) {
-  const navegar = useNavigate()
+/** Pregunta antes de un paso delicado. «accion» es una función de api.js. */
+export default function Confirmar({ titulo, texto, boton, accion, pedido, alCerrar }) {
   const envio = useEnvio(accion)
   const aceptar = async () => {
     const { ok } = await envio.enviar(pedido)
-    if (!ok) return
-    if (destino) navegar(destino, { replace: true })
-    else alCerrar()
+    if (ok) alCerrar()
   }
   return (
     <Hoja titulo={titulo} alCerrar={alCerrar}>
@@ -39,7 +22,7 @@ export default function Confirmar({
         <Boton variante="borde" onClick={alCerrar}>
           Cancelar
         </Boton>
-        <Boton variante={variante} area={area} onClick={aceptar} disabled={envio.enviando}>
+        <Boton variante="peligro" onClick={aceptar} disabled={envio.enviando}>
           {boton}
         </Boton>
       </div>

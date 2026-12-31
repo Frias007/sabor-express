@@ -2,10 +2,10 @@ import { useMemo, useState } from 'react'
 import { useOutletContext } from 'react-router'
 import Boton from '../../componentes/Boton.jsx'
 import { AreaDeTexto } from '../../componentes/Campo.jsx'
-import { Cargando, Valoracion } from '../../componentes/Datos.jsx'
+import { Esperando, Valoracion } from '../../componentes/Datos.jsx'
 import Formulario from '../../componentes/Formulario.jsx'
 import Resena from '../../componentes/Resena.jsx'
-import { obtenerResenas, responderResena } from '../../lib/apiDeGestion.js'
+import { obtenerResenas, responderResena } from '../../lib/api.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import { useEnvio } from '../../lib/useEnvio.js'
 
@@ -43,10 +43,11 @@ function Responder({ resena, alCerrar }) {
 export default function ResenasDelLocal() {
   const local = useOutletContext()
   const [abierta, setAbierta] = useState(null)
-  const { datos: resenas, cargando } = useConsulta(
+  const consulta = useConsulta(
     obtenerResenas,
     useMemo(() => ({ id: local.id }), [local.id]),
   )
+  const { datos: resenas } = consulta
 
   return (
     <section className="max-w-2xl">
@@ -57,7 +58,7 @@ export default function ResenasDelLocal() {
       <p className="mt-1 text-sm text-tinta-suave">
         Puedes responder cada reseña una vez. No se pueden borrar: por eso la gente confía en ellas.
       </p>
-      {cargando && <Cargando />}
+      <Esperando consulta={consulta} />
       {resenas?.length === 0 && (
         <p className="mt-4 rounded-tarjeta bg-superficie px-5 py-6 text-center text-tinta-suave">
           Todavía no tienes reseñas.

@@ -3,9 +3,9 @@ import { Outlet, useSearchParams } from 'react-router'
 import Aviso from '../../componentes/Aviso.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import { Lista } from '../../componentes/Campo.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import Pestanas from '../../componentes/Pestanas.jsx'
-import { obtenerMisLocales } from '../../lib/apiDeGestion.js'
+import { obtenerMisLocales } from '../../lib/api.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import EstadoDelRegistro from './EstadoDelRegistro.jsx'
 
@@ -39,12 +39,10 @@ function Reclamos({ reclamos }) {
 /** Panel del dueño: elige el local y muestra sus partes (RF-19 a RF-21, Figura 4). */
 export default function PanelDueno() {
   const [parametros, setParametros] = useSearchParams()
-  const { datos, cargando } = useConsulta(obtenerMisLocales)
+  const consulta = useConsulta(obtenerMisLocales)
+  if (!consulta.datos) return <Esperando consulta={consulta} />
 
-  if (cargando) return <Cargando />
-  if (!datos) return null
-
-  const { locales, reclamos } = datos
+  const { locales, reclamos } = consulta.datos
   const local = locales.find(({ id }) => id === Number(parametros.get('local'))) ?? locales[0]
   const busqueda = locales.length > 1 && local ? `?local=${local.id}` : ''
 

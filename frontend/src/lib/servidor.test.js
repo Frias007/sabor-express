@@ -35,7 +35,9 @@ beforeEach(async () => {
       metodo: opciones.method,
       ruta: url.replace('/api', ''),
       token: opciones.headers.Authorization,
-      cuerpo: opciones.body && JSON.parse(opciones.body),
+      tipo: opciones.headers['Content-Type'],
+      cuerpo:
+        typeof opciones.body === 'string' ? JSON.parse(opciones.body) : opciones.body,
     })
     return respuestas.shift()(opciones)
   })
@@ -246,5 +248,113 @@ describe('cómo se escribe cada pedido', () => {
     expect(locales.map(({ es_ejemplo }) => es_ejemplo)).toEqual([false, true])
     expect((await api.obtenerTasa()).es_ejemplo).toBe(true)
     expect((await api.obtenerTasa()).es_ejemplo).toBe(false)
+  })
+})
+
+describe('los paneles de gestión (RF-19 a RF-24)', () => {
+  // La primera respuesta de cada POST que no se repite es la de /salud: «¿hay alguien?».
+  const despierto = json(200, {})
+
+  it('quien registra un local pasa a ser dueño también en la app', async () => {
+    sesion.guardarSesion({ token: 'abc', usuario: MARIA })
+    respuestas = [despierto, json(201, { id: 30 }), json(200, { ...MARIA, rol: 'DUEÑO' })]
+    expect(await api.registrarLocal({ nombre: 'La Prueba' })).toEqual({ id: 30 })
+    expect(enOrden()).toEqual(['GET /salud', 'POST /restaurantes', 'GET /sesion'])
+    expect(sesion.sesionGuardada()).toEqual({ token: 'abc', usuario: { ...MARIA, rol: 'DUEÑO' } })
+  })
+
+  it('el reclamo lleva el mensaje con el que se comprueba', async () => {
+    sesion.guardarSesion({ token: 'abc', usuario: MARIA })
+    respuestas = [despierto, json(201, { id: 4 }), json(200, MARIA)]
+    await api.reclamarLocal({ restaurante_id: 7, mensaje: 'Soy la encargada.' })
+    expect(pedidos[1]).toMatchObject({
+      metodo: 'POST',
+      ruta: '/restaurantes/7/reclamos',
+      cuerpo: { mensaje: 'Soy la encargada.' },
+    })
+  })
+
+  it('agrega un plato con POST, lo cambia con PUT y envía el precio con punto', async () => {
+    const plato = { restaurante_id: 7, nombre: 'Cachapa', precio_usd: '7,5', disponible: true }
+    respuestas = [despierto, json(201, {}), json(200, {}), json(204)]
+    await api.guardarPlato(plato)
+    await api.guardarPlato({ ...plato, id: 90 })
+    await api.quitarPlato({ id: 90, restaurante_id: 7 })
+    expect(enOrden().slice(1)).toEqual([
+      'POST /restaurantes/7/productos',
+      'PUT /restaurantes/7/productos/90',
+      'DELETE /restaurantes/7/productos/90',
+    ])
+    expect(pedidos[1].cuerpo).toEqual({ nombre: 'Cachapa', precio_usd: '7.50', disponible: true })
+  })
+
+  it('la foto viaja como archivo y el navegador pone la cabecera', async () => {
+    respuestas = [despierto, json(201, [{ id: 1 }])]
+    await api.subirFoto({ restaurante_id: 7, foto: new Blob(['x'], { type: 'image/jpeg' }) })
+    const { metodo, ruta, tipo, cuerpo } = pedidos[1]
+    expect(`${metodo} ${ruta}`).toBe('POST /restaurantes/7/fotos')
+    expect(tipo).toBeUndefined()
+    expect(cuerpo.get('foto').type).toBe('image/jpeg')
+  })
+
+  it('si falla el servicio de las fotos lo dice, en vez de creer que Render duerme', async () => {
+    const detail = 'Por ahora no se pueden subir fotos. Inténtalo más tarde.'
+    respuestas = [despierto, json(503, { detail })]
+    await expect(api.subirFoto({ restaurante_id: 7, foto: new Blob(['x']) })).rejects.toThrow(detail)
+  })
+
+  it('un 503 sin explicación, como el de /salud sin base de datos, sí se reintenta', async () => {
+    respuestas = [json(503, { base_de_datos: 'sin conexión' }), json(200, [])]
+    const consulta = api.obtenerMisLocales()
+    await vi.advanceTimersByTimeAsync(2_000)
+    expect(await consulta).toEqual([])
+  })
+
+  it('aprueba, rechaza y modera diciendo el estado nuevo (Figuras 15 y 16)', async () => {
+    respuestas = [json(200, {}), json(200, {}), json(200, {})]
+    await api.cambiarEstadoDelLocal({ id: 9, estado: 'ACTIVO' })
+    await api.cambiarEstadoDelReclamo({ id: 2, estado: 'APROBADO' })
+    await api.cambiarEstadoDeLaResena({ id: 8, estado: 'EN_REVISION' })
+    expect(pedidos.map(({ metodo, ruta, cuerpo }) => [metodo, ruta, cuerpo.estado])).toEqual([
+      ['PUT', '/administracion/restaurantes/9/estado', 'ACTIVO'],
+      ['PUT', '/administracion/reclamos/2/estado', 'APROBADO'],
+      ['PUT', '/administracion/resenas/8/estado', 'EN_REVISION'],
+    ])
+  })
+
+  it('si otro administrador decidió antes, avisa y pone la pantalla al día', async () => {
+    const { versionActual } = await import('./cambios.js')
+    const antes = versionActual()
+    respuestas = [json(409, { detail: 'Ese reclamo ya fue revisado.' })]
+    await expect(api.cambiarEstadoDelReclamo({ id: 2, estado: 'APROBADO' })).rejects.toThrow(
+      'Ese reclamo ya fue revisado.',
+    )
+    expect(versionActual()).toBe(antes + 1)
+  })
+
+  it('la tasa del día se puede repetir, porque Django guarda una sola', async () => {
+    respuestas = [sinRed, json(201, {})]
+    const envio = api.registrarTasa({ valor_bs: '1.512,35' })
+    await vi.advanceTimersByTimeAsync(2_000)
+    await envio
+    expect(enOrden()).toEqual(['POST /administracion/tasas', 'POST /administracion/tasas'])
+    expect(pedidos[1].cuerpo).toEqual({ valor_bs: '1512.35' })
+  })
+
+  it('las categorías y los saludos se agregan sin id y se cambian con él', async () => {
+    respuestas = [despierto, json(201, {}), json(200, {}), json(204), json(201, {}), json(200, {})]
+    await api.guardarCategoria({ lista: 'recetas', nombre: 'Postres' })
+    await api.guardarCategoria({ lista: 'recetas', id: 4, nombre: 'Dulces', usos: 2 })
+    await api.quitarCategoria({ lista: 'restaurantes', id: 3 })
+    await api.guardarRegion({ estado: 'Apure', saludo: '¡Épale!' })
+    await api.guardarRegion({ id: 5, estado: 'Apure', saludo: '¡Hola!' })
+    expect(enOrden().slice(1)).toEqual([
+      'POST /administracion/categorias/recetas',
+      'PUT /administracion/categorias/recetas/4',
+      'DELETE /administracion/categorias/restaurantes/3',
+      'POST /administracion/regiones',
+      'PUT /administracion/regiones/5',
+    ])
+    expect(pedidos[2].cuerpo).toEqual({ nombre: 'Dulces' })
   })
 })

@@ -5,11 +5,12 @@ import {
   IconPlus,
   IconShieldCheck,
 } from '@tabler/icons-react'
+import { useEffect } from 'react'
 import Acceso from '../../componentes/Acceso.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import { Esperando } from '../../componentes/Datos.jsx'
 import TarjetaReceta from '../../componentes/TarjetaReceta.jsx'
-import { obtenerMisRecetas } from '../../lib/api.js'
+import { actualizarSesion, obtenerMisRecetas } from '../../lib/api.js'
 import { useSesion } from '../../lib/sesion.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 
@@ -38,6 +39,11 @@ const GESTION = {
 export default function MiCuenta() {
   const { usuario } = useSesion()
   const recetas = useConsulta(obtenerMisRecetas)
+
+  // El equipo asigna el rol de administrador por fuera de la app: aquí se pone al día.
+  useEffect(() => {
+    actualizarSesion()
+  }, [])
 
   return (
     <div className="grid gap-6">

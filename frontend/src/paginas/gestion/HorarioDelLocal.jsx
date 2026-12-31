@@ -1,13 +1,13 @@
 import { IconPlus, IconTrash } from '@tabler/icons-react'
 import { useState } from 'react'
 import { useOutletContext } from 'react-router'
-import Aviso from '../../componentes/Aviso.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import { MensajeDeError } from '../../componentes/Campo.jsx'
 import Formulario from '../../componentes/Formulario.jsx'
-import { guardarHorario } from '../../lib/apiDeGestion.js'
+import { guardarHorario } from '../../lib/api.js'
 import { nombreDelDia } from '../../lib/formatos.js'
 import { useEnvio } from '../../lib/useEnvio.js'
+import { useGuardado } from '../../lib/useGuardado.js'
 
 const DIAS = [0, 1, 2, 3, 4, 5, 6]
 
@@ -22,13 +22,17 @@ function Hora({ etiqueta, valor, alCambiar }) {
   return (
     <label className="min-w-0">
       <span className="mb-1 block text-sm">{etiqueta}</span>
-      <input
-        type="time"
-        value={valor}
-        onChange={(evento) => alCambiar(evento.target.value)}
-        // En 360 px el reloj del navegador tapa la hora; se quita y se toca la hora misma.
-        className="h-12 w-full rounded-campo border border-borde-campo bg-white px-2 max-sm:[&::-webkit-calendar-picker-indicator]:hidden"
-      />
+      {/* El borde va en esta caja y no en el campo. El iPhone le da a la hora un ancho propio, y
+          así, aunque no quepa, no se monta sobre la de al lado. */}
+      <span className="flex h-12 overflow-hidden rounded-campo border border-borde-campo bg-white has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-cuenta">
+        <input
+          type="time"
+          value={valor}
+          onChange={(evento) => alCambiar(evento.target.value)}
+          // En 360 px el reloj del navegador tapa la hora; se quita y se toca la hora misma.
+          className="h-full w-full min-w-0 appearance-none bg-transparent px-2 outline-none max-sm:[&::-webkit-calendar-picker-indicator]:hidden"
+        />
+      </span>
     </label>
   )
 }
@@ -37,7 +41,6 @@ function Hora({ etiqueta, valor, alCambiar }) {
 export default function HorarioDelLocal() {
   const local = useOutletContext()
   const envio = useEnvio(guardarHorario)
-  const [guardado, setGuardado] = useState(false)
   // Una lista de turnos por cada día, de lunes a domingo.
   const [semana, setSemana] = useState(() =>
     DIAS.map((dia) =>
@@ -48,15 +51,15 @@ export default function HorarioDelLocal() {
     ),
   )
 
-  const cambiarDia = (dia, turnos) => {
-    setGuardado(false)
-    setSemana(semana.with(dia, turnos))
-  }
+  // Un local recién registrado no tiene horario: ahí el botón no puede decir «Guardado».
+  const { comparar, anotar } = useGuardado(semana, local.horarios.length > 0)
+
+  const cambiarDia = (dia, turnos) => setSemana(semana.with(dia, turnos))
 
   const guardar = async () => {
     const horarios = semana.flatMap((turnos, dia) => turnos.map((turno) => ({ dia, ...turno })))
     const { ok } = await envio.enviar({ restaurante_id: local.id, horarios })
-    setGuardado(ok)
+    if (ok) anotar(semana)
   }
 
   return (
@@ -65,7 +68,13 @@ export default function HorarioDelLocal() {
       <p className="mt-1 mb-4 text-sm text-tinta-suave">
         Si cierras después de medianoche, escribe la hora tal cual: de 6:00 p. m. a 2:00 a. m.
       </p>
-      <Formulario envio={envio} alEnviar={guardar} boton="Guardar horario" area="gestion">
+      <Formulario
+        envio={envio}
+        alEnviar={guardar}
+        boton="Guardar horario"
+        area="gestion"
+        guardado={comparar(semana)}
+      >
         <ul className="grid gap-3">
           {semana.map((turnos, dia) => (
             <li key={dia} className="rounded-tarjeta border border-borde p-4">
@@ -88,7 +97,7 @@ export default function HorarioDelLocal() {
                   cambiarDia(dia, turnos.with(posicion, { ...turno, ...cambio }))
                 return (
                   <div key={posicion} className="mt-2">
-                    <div className="grid grid-cols-[1fr_1fr_auto] items-end gap-2">
+                    <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] items-end gap-3">
                       <Hora
                         etiqueta="Abre"
                         valor={turno.abre}
@@ -103,7 +112,7 @@ export default function HorarioDelLocal() {
                         type="button"
                         aria-label={`Quitar el turno ${posicion + 1} del ${nombreDelDia(dia)}`}
                         onClick={() => cambiarDia(dia, turnos.toSpliced(posicion, 1))}
-                        className="grid h-12 w-11 place-items-center rounded-campo text-tinta-suave hover:text-error"
+                        className="-mr-2 grid h-12 w-11 place-items-center rounded-campo text-tinta-suave hover:text-error"
                       >
                         <IconTrash size={20} aria-hidden />
                       </button>
@@ -118,10 +127,7 @@ export default function HorarioDelLocal() {
                 <Boton
                   variante="texto"
                   area="gestion"
-                  onClick={() => {
-                    setGuardado(false)
-                    setSemana(DIAS.map(() => turnos))
-                  }}
+                  onClick={() => setSemana(DIAS.map(() => turnos))}
                   className="-mb-2 -ml-2 text-sm"
                 >
                   Usar este horario todos los días
@@ -132,7 +138,6 @@ export default function HorarioDelLocal() {
         </ul>
         <MensajeDeError>{envio.errores.horarios}</MensajeDeError>
       </Formulario>
-      {guardado && <Aviso className="mt-4">Listo, tu horario quedó actualizado.</Aviso>}
     </section>
   )
 }

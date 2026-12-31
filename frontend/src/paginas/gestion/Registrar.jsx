@@ -3,21 +3,63 @@ import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import Aviso from '../../componentes/Aviso.jsx'
 import Boton from '../../componentes/Boton.jsx'
-import { Campo } from '../../componentes/Campo.jsx'
-import Confirmar from '../../componentes/Confirmar.jsx'
+import { AreaDeTexto, Campo } from '../../componentes/Campo.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
+import Formulario from '../../componentes/Formulario.jsx'
+import Hoja from '../../componentes/Hoja.jsx'
 import Volver from '../../componentes/Volver.jsx'
-import { obtenerLocalesSinDueno, reclamarLocal, registrarLocal } from '../../lib/apiDeGestion.js'
+import { obtenerLocalesSinDueno, reclamarLocal, registrarLocal } from '../../lib/api.js'
 import { useSesion } from '../../lib/sesion.js'
 import { sinAcentos } from '../../lib/textos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import { useEnvio } from '../../lib/useEnvio.js'
 import FormularioDelLocal from './FormularioDelLocal.jsx'
 
+/** Quien reclama explica cómo comprobarlo. Solo lo lee el administrador. */
+function HojaDeReclamo({ local, alCerrar }) {
+  const navegar = useNavigate()
+  const envio = useEnvio(reclamarLocal)
+  const [mensaje, setMensaje] = useState('')
+
+  const enviar = async () => {
+    const { ok } = await envio.enviar({ restaurante_id: local.id, mensaje })
+    if (ok) navegar('/gestion/dueno', { replace: true })
+  }
+
+  return (
+    <Hoja titulo={`¿${local.nombre} es tuyo?`} alCerrar={alCerrar}>
+      <Formulario
+        envio={envio}
+        alEnviar={enviar}
+        alCancelar={alCerrar}
+        boton="Sí, es mío"
+        area="gestion"
+      >
+        <p>
+          El equipo va a revisar tu reclamo. Cuando lo apruebe, podrás actualizar el local desde tu
+          panel.
+        </p>
+        <AreaDeTexto
+          etiqueta="¿Cómo podemos comprobarlo?"
+          ayuda="Solo lo lee el administrador. No escribas tu cédula."
+          placeholder="Soy el encargado. Pueden llamar al teléfono del local y preguntar por mí."
+          rows={3}
+          maxLength={500}
+          valor={mensaje}
+          alCambiar={setMensaje}
+          error={envio.errores.mensaje}
+        />
+      </Formulario>
+    </Hoja>
+  )
+}
+
 /** Primero se busca si el local ya aparece: así no se registra dos veces. */
 function Reclamar({ registrarNuevo }) {
   const [texto, setTexto] = useState('')
   const [elegido, setElegido] = useState(null)
-  const { datos: locales = [] } = useConsulta(obtenerLocalesSinDueno)
+  const consulta = useConsulta(obtenerLocalesSinDueno)
+  const locales = consulta.datos ?? []
   const encontrados = locales.filter(({ nombre }) =>
     sinAcentos(nombre).includes(sinAcentos(texto.trim())),
   )
@@ -30,6 +72,7 @@ function Reclamar({ registrarNuevo }) {
         valor={texto}
         alCambiar={setTexto}
       />
+      <Esperando consulta={consulta} />
       <ul className="grid gap-2">
         {encontrados.map(({ id, nombre, direccion }) => (
           <li
@@ -62,18 +105,7 @@ function Reclamar({ registrarNuevo }) {
         </Boton>
       </div>
 
-      {elegido && (
-        <Confirmar
-          titulo={`¿${elegido.nombre} es tuyo?`}
-          texto="El equipo va a revisar tu reclamo. Cuando lo apruebe, podrás actualizar el local desde tu panel."
-          boton="Sí, es mío"
-          variante="lleno"
-          accion={reclamarLocal}
-          pedido={{ restaurante_id: elegido.id }}
-          destino="/gestion/dueno"
-          alCerrar={() => setElegido(null)}
-        />
-      )}
+      {elegido && <HojaDeReclamo local={elegido} alCerrar={() => setElegido(null)} />}
     </div>
   )
 }
@@ -88,6 +120,7 @@ export default function Registrar() {
   const registrar = async (datos) => {
     const { ok, datos: creado } = await envio.enviar(datos)
     if (ok) navegar(`/gestion/dueno?local=${creado.id}`, { replace: true })
+    return ok
   }
 
   return (

@@ -21,7 +21,8 @@ const primero = (mensaje) => (Array.isArray(mensaje) ? mensaje[0] : mensaje)
  * o { correo: ['…'], clave: ['…'] }, un aviso por cada dato que no vale.
  */
 export function leerError(estado, cuerpo) {
-  if (estado >= 500 || cuerpo === null || typeof cuerpo !== 'object') {
+  const explicado = estado === 503 && cuerpo?.detail
+  if ((estado >= 500 && !explicado) || cuerpo === null || typeof cuerpo !== 'object') {
     return new ErrorDeLaApi(estado === 404 ? 'No lo conseguimos.' : ALGO_FALLO, { estado })
   }
   if (cuerpo.detail) return new ErrorDeLaApi(primero(cuerpo.detail), { estado })

@@ -22,13 +22,6 @@ export function enDolares(precio) {
   return `$${(Number.isInteger(valor) ? ENTERO : CON_DOS).format(valor)}`
 }
 
-/** Precio en bolívares según la tasa. Se cuenta en céntimos para no perder exactitud. */
-export function precioBs(precioUsd, tasa) {
-  const centavos = Math.round(Number(precioUsd) * 100)
-  const centimosPorDolar = Math.round(Number(tasa) * 100)
-  return Math.round((centavos * centimosPorDolar) / 100) / 100
-}
-
 /** 4000 → «Bs 4.000,00». */
 export const enBolivares = (monto) => `Bs${NBSP}${CON_DOS.format(monto)}`
 
@@ -47,6 +40,10 @@ export function enFecha(fecha) {
     new Date(`${fecha.slice(0, 10)}T00:00:00Z`),
   )
 }
+
+/** La fecha de hoy en Venezuela, «2026-12-31», como la guarda Django. */
+export const hoyEnVenezuela = () =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas' }).format(new Date())
 
 /** «+58 273-5526335» → «0273-5526335», como se marca dentro del país. */
 export const enTelefono = (telefono) => telefono.replace(/^\+58\s*/, '0')

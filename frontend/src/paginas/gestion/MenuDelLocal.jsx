@@ -6,10 +6,10 @@ import { Campo, Casilla } from '../../componentes/Campo.jsx'
 import Confirmar from '../../componentes/Confirmar.jsx'
 import Formulario from '../../componentes/Formulario.jsx'
 import Hoja from '../../componentes/Hoja.jsx'
-import { guardarPlato, obtenerTasa, quitarPlato } from '../../lib/apiDeGestion.js'
-import { enBolivares, enDolares, precioBs } from '../../lib/formatos.js'
-import { useConsulta } from '../../lib/useConsulta.js'
+import { guardarPlato, quitarPlato } from '../../lib/api.js'
+import { enBolivares, enDolares } from '../../lib/formatos.js'
 import { useEnvio } from '../../lib/useEnvio.js'
+import { useGuardado } from '../../lib/useGuardado.js'
 
 const PLATO_NUEVO = { nombre: '', precio_usd: '', disponible: true }
 
@@ -18,6 +18,8 @@ function FormularioDePlato({ plato, restaurante_id, alCerrar, alQuitar }) {
   const [nombre, setNombre] = useState(plato.nombre)
   const [precio, setPrecio] = useState(plato.precio_usd.replace('.', ','))
   const [disponible, setDisponible] = useState(plato.disponible)
+
+  const { comparar } = useGuardado([nombre, precio, disponible], Boolean(plato.id))
 
   const guardar = async () => {
     const { ok } = await envio.enviar({
@@ -32,7 +34,13 @@ function FormularioDePlato({ plato, restaurante_id, alCerrar, alQuitar }) {
 
   return (
     <Hoja titulo={plato.id ? 'Editar plato' : 'Agregar plato'} alCerrar={alCerrar}>
-      <Formulario envio={envio} alEnviar={guardar} boton="Guardar plato" area="gestion">
+      <Formulario
+        envio={envio}
+        alEnviar={guardar}
+        boton="Guardar plato"
+        area="gestion"
+        guardado={comparar([nombre, precio, disponible])}
+      >
         <Campo
           etiqueta="Nombre del plato"
           maxLength={120}
@@ -63,7 +71,6 @@ function FormularioDePlato({ plato, restaurante_id, alCerrar, alQuitar }) {
 /** Menú y precios del local (RF-20). */
 export default function MenuDelLocal() {
   const local = useOutletContext()
-  const { datos: tasa } = useConsulta(obtenerTasa)
   const [editado, setEditado] = useState(null)
   const [porQuitar, setPorQuitar] = useState(null)
 
@@ -94,10 +101,8 @@ export default function MenuDelLocal() {
             </span>
             <span className="shrink-0 text-right">
               <strong className="block font-semibold">{enDolares(plato.precio_usd)}</strong>
-              {tasa && (
-                <span className="text-sm text-tinta-suave">
-                  {enBolivares(precioBs(plato.precio_usd, tasa.valor_bs))}
-                </span>
+              {plato.precio_bs && (
+                <span className="text-sm text-tinta-suave">{enBolivares(plato.precio_bs)}</span>
               )}
             </span>
             <button

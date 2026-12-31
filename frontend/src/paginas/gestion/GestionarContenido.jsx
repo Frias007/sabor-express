@@ -3,7 +3,7 @@ import { useState } from 'react'
 import Aviso from '../../componentes/Aviso.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import { Campo, Casilla } from '../../componentes/Campo.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import Formulario from '../../componentes/Formulario.jsx'
 import Hoja from '../../componentes/Hoja.jsx'
 import {
@@ -16,10 +16,11 @@ import {
   obtenerTasas,
   quitarCategoria,
   registrarTasa,
-} from '../../lib/apiDeGestion.js'
-import { contar, enBolivares, enFecha } from '../../lib/formatos.js'
+} from '../../lib/api.js'
+import { contar, enBolivares, enFecha, hoyEnVenezuela } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import { useEnvio } from '../../lib/useEnvio.js'
+import { useGuardado } from '../../lib/useGuardado.js'
 
 function Tarjeta({ titulo, texto, boton, children }) {
   return (
@@ -66,13 +67,20 @@ function BotonEditar({ nombre, onClick }) {
 function HojaDeCampos({ titulo, campos, inicial, accion, alCerrar, children }) {
   const envio = useEnvio(accion)
   const [datos, setDatos] = useState(inicial)
+  const { comparar } = useGuardado(inicial, Boolean(inicial.id))
   const guardar = async () => {
     const { ok } = await envio.enviar(datos)
     if (ok) alCerrar()
   }
   return (
     <Hoja titulo={titulo} alCerrar={alCerrar}>
-      <Formulario envio={envio} alEnviar={guardar} boton="Guardar" area="gestion">
+      <Formulario
+        envio={envio}
+        alEnviar={guardar}
+        boton="Guardar"
+        area="gestion"
+        guardado={comparar(datos)}
+      >
         {campos.map(({ nombre, ...campo }) => (
           <Campo
             key={nombre}
@@ -93,9 +101,9 @@ function TasaDelDia() {
   const envio = useEnvio(registrarTasa)
   const [valor, setValor] = useState('')
   const [guardada, setGuardada] = useState(false)
-  const { datos: tasas } = useConsulta(obtenerTasas)
-  if (!tasas) return null
+  const consulta = useConsulta(obtenerTasas)
 
+  const tasas = consulta.datos ?? []
   const registrar = async () => {
     setGuardada(false)
     const { ok } = await envio.enviar({ valor_bs: valor })
@@ -108,11 +116,21 @@ function TasaDelDia() {
       titulo="Tasa del día"
       texto="Todos los precios en bolívares se calculan con la última tasa."
     >
-      <p className="mb-4 rounded-campo bg-gestion-suave px-4 py-3">
-        Vigente: <strong className="font-semibold">{enBolivares(Number(tasas[0].valor_bs))}</strong>{' '}
-        por dólar
-      </p>
-      <Formulario envio={envio} alEnviar={registrar} boton="Registrar tasa de hoy" area="gestion">
+      <Esperando consulta={consulta} />
+      {tasas.length > 0 && (
+        <p className="mb-4 rounded-campo bg-gestion-suave px-4 py-3">
+          Vigente: <strong className="font-semibold">{enBolivares(tasas[0].valor_bs)}</strong> por
+          dólar
+        </p>
+      )}
+      <Formulario
+        envio={envio}
+        alEnviar={registrar}
+        boton="Registrar tasa de hoy"
+        area="gestion"
+        // El campo empieza vacío: escribir algo es el cambio. «Guardado» es si la de hoy ya está.
+        guardado={{ hayCambios: valor.trim() !== '', existe: tasas[0]?.fecha === hoyEnVenezuela() }}
+      >
         <Campo
           etiqueta="Bolívares por un dólar"
           inputMode="decimal"
@@ -122,16 +140,16 @@ function TasaDelDia() {
           error={envio.errores.valor_bs}
         />
       </Formulario>
-      {guardada && <Aviso className="mt-3">Listo, los precios en bolívares ya cambiaron.</Aviso>}
+      {guardada && valor === '' && <Aviso className="mt-3">Listo, los precios en bolívares ya cambiaron.</Aviso>}
       <h3 className="mt-5 mb-1 font-semibold">Últimas tasas</h3>
       <ul className="divide-y divide-borde text-sm">
         {tasas.slice(0, 5).map((tasa) => (
-          <li key={tasa.id} className="flex justify-between gap-4 py-2">
+          <li key={tasa.fecha} className="flex justify-between gap-4 py-2">
             <span>
               {enFecha(tasa.fecha)}
               <span className="block text-tinta-suave">{tasa.persona}</span>
             </span>
-            <span className="shrink-0 font-medium">{enBolivares(Number(tasa.valor_bs))}</span>
+            <span className="shrink-0 font-medium">{enBolivares(tasa.valor_bs)}</span>
           </li>
         ))}
       </ul>
@@ -177,9 +195,14 @@ function Categorias({ lista, titulo, uso, categorias }) {
         >
           {editada.id && (
             <div className="mt-3">
+              {quitar.error && (
+                <Aviso tipo="error" className="mb-3">
+                  {quitar.error}
+                </Aviso>
+              )}
               <Boton
                 variante="peligro"
-                disabled={editada.usos > 0}
+                disabled={editada.usos > 0 || quitar.enviando}
                 onClick={async () => {
                   const { ok } = await quitar.enviar({ lista, id: editada.id })
                   if (ok) setEditada(null)
@@ -201,8 +224,17 @@ function Categorias({ lista, titulo, uso, categorias }) {
 }
 
 function RecetasTipicas() {
-  const { datos: recetas = [] } = useConsulta(obtenerRecetasParaMarcar)
-  const { enviar } = useEnvio(marcarTipica)
+  const consulta = useConsulta(obtenerRecetasParaMarcar)
+  const { enviar, error } = useEnvio(marcarTipica)
+  // Lo que se acaba de marcar se ve enseguida, sin esperar la respuesta de Django.
+  const [marcadas, setMarcadas] = useState({})
+
+  const marcar = async (id, es_tipica) => {
+    setMarcadas((antes) => ({ ...antes, [id]: es_tipica }))
+    const { ok } = await enviar({ id, es_tipica })
+    if (!ok) setMarcadas((antes) => ({ ...antes, [id]: !es_tipica }))
+  }
+
   return (
     <Tarjeta
       titulo="Recetas típicas"
@@ -219,8 +251,10 @@ function RecetasTipicas() {
         </Boton>
       }
     >
+      <Esperando consulta={consulta} />
+      {error && <Aviso tipo="error">{error}</Aviso>}
       <ul>
-        {recetas.map(({ id, nombre, autor, es_tipica }) => (
+        {consulta.datos?.map(({ id, nombre, autor, es_tipica }) => (
           <li key={id}>
             <Casilla
               etiqueta={
@@ -228,8 +262,8 @@ function RecetasTipicas() {
                   {nombre} <span className="text-sm text-tinta-suave">· de {autor}</span>
                 </span>
               }
-              marcada={es_tipica}
-              alCambiar={(marcada) => enviar({ id, es_tipica: marcada })}
+              marcada={marcadas[id] ?? es_tipica}
+              alCambiar={(marcada) => marcar(id, marcada)}
             />
           </li>
         ))}
@@ -239,7 +273,7 @@ function RecetasTipicas() {
 }
 
 function Saludos() {
-  const { datos: regiones = [] } = useConsulta(obtenerRegiones)
+  const consulta = useConsulta(obtenerRegiones)
   const [editada, setEditada] = useState(null)
   return (
     <Tarjeta
@@ -252,8 +286,9 @@ function Saludos() {
         />
       }
     >
+      <Esperando consulta={consulta} />
       <ul className="divide-y divide-borde">
-        {regiones.map((region) => (
+        {consulta.datos?.map((region) => (
           <li key={region.id} className="flex items-center justify-between gap-3 py-1">
             <span>
               <strong className="font-semibold">{region.estado}</strong>
@@ -289,9 +324,9 @@ function Saludos() {
 
 /** Gestionar contenido: tasa, categorías, recetas típicas y saludos (RF-24). */
 export default function GestionarContenido() {
-  const { datos: categorias, cargando } = useConsulta(obtenerCategoriasConUso)
-  if (cargando) return <Cargando />
-  if (!categorias) return null
+  const consulta = useConsulta(obtenerCategoriasConUso)
+  const { datos: categorias } = consulta
+  if (!categorias) return <Esperando consulta={consulta} />
 
   return (
     <div className="grid items-start gap-4 lg:grid-cols-2">
