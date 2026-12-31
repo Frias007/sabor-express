@@ -5,6 +5,7 @@ from django.utils import timezone
 from resenas.models import EstadoResena, Reporte, Resena, Visita
 from restaurantes.models import EstadoRestaurante, Restaurante
 from restaurantes.test_api import ConDemo
+from usuarios.models import Usuario
 
 
 class VerResenasTest(ConDemo):
@@ -116,6 +117,33 @@ class DejarResenaTest(ConMaria):
         publicada = self.client.get(f"/restaurantes/{self.budare.pk}/resenas").json()[0]
         self.assertEqual(publicada["autor"], "María Pérez")
         self.assertEqual(publicada["comentario"], "¡Buenísimo todo!\nVolveré.")
+
+    def test_el_dueno_no_resena_su_propio_local(self):
+        """Ficha 0006. En otro local opina como cualquiera."""
+        ramon = Usuario.objects.get(correo="ramon@example.com")
+        suyo = ramon.restaurantes.filter(estado=EstadoRestaurante.ACTIVO).first()
+        antes = suyo.resenas.count()
+        dueno = self.como(ramon.correo)
+        respuesta = self.enviar(
+            f"/restaurantes/{suyo.pk}/resenas", dueno, estrellas=5, comentario="¡El mejor!"
+        )
+        self.assertEqual(respuesta.status_code, 403)
+        self.assertEqual(respuesta.json(), {"detail": "No puedes reseñar tu propio local."})
+        self.assertEqual(suyo.resenas.count(), antes)
+        self.assertEqual(self.opinar(dueno).status_code, 201)
+        self.assertTrue(dueno.get(f"/restaurantes/{suyo.pk}").json()["es_mio"])
+        self.assertFalse(self.perfil_para(dueno)["es_mio"])
+
+    def test_si_despues_pasa_a_ser_el_dueno_su_resena_deja_de_contar(self):
+        """Ficha 0006: nadie se pone cinco estrellas y luego reclama el local."""
+        self.opinar()
+        self.opinar(self.como("rafael@example.com"), estrellas=3)
+        self.budare.dueno = Usuario.objects.get(correo="maria@example.com")
+        self.budare.save()
+        local = self.perfil_para(self.client)
+        self.assertEqual((local["total_resenas"], local["conteo_estrellas"]["3"]), (1, 1))
+        resenas = self.client.get(f"/restaurantes/{self.budare.pk}/resenas").json()
+        self.assertEqual([resena["autor"] for resena in resenas], ["Rafael O."])
 
     def test_sin_visita_no_lleva_el_sello_aunque_lo_pida(self):
         """RN-02: lo decide Django, no lo que envíe la app."""
@@ -231,3 +259,52 @@ class ReportarTest(ConMaria):
 
         self.assertEqual(marcas(self.maria), [(True, False), (False, True)])
         self.assertEqual(marcas(self.client), [(False, False), (False, False)])
+
+
+class ResponderTest(ConMaria):
+    """RF-21 y RN-03."""
+
+    def setUp(self):
+        super().setUp()
+        self.ramon = Usuario.objects.get(correo="ramon@example.com")
+        self.budare.dueno = self.ramon
+        self.budare.save()
+        self.dueno = self.como(self.ramon.correo)
+        self.opinar()
+        self.resena = self.budare.resenas.get()
+
+    def responder(self, quien=None, texto="¡Gracias,  María!"):
+        return self.enviar(f"/resenas/{self.resena.pk}/respuesta", quien or self.dueno, texto=texto)
+
+    def test_la_respuesta_se_ve_y_la_resena_sigue_publicada(self):
+        self.assertEqual(self.responder().status_code, 201)
+        publicada = self.client.get(f"/restaurantes/{self.budare.pk}/resenas").json()[0]
+        self.assertEqual(publicada["respuesta"]["texto"], "¡Gracias, María!")
+        self.resena.refresh_from_db()
+        self.assertEqual(self.resena.estado, EstadoResena.PUBLICADA)
+
+    def test_una_sola_por_resena(self):
+        self.responder()
+        respuesta = self.responder(texto="Otra")
+        self.assertEqual(respuesta.status_code, 409)
+        self.assertEqual(respuesta.json(), {"detail": "Ya respondiste esta reseña."})
+
+    def test_solo_el_dueno_de_ese_local(self):
+        """RNF-06."""
+        self.assertEqual(self.responder(self.client).status_code, 401)
+        for correo in ("maria@example.com", "equipo@example.com", "rosa@example.com"):
+            with self.subTest(correo=correo):
+                self.assertEqual(self.responder(self.como(correo)).status_code, 403)
+        self.assertFalse(hasattr(self.budare.resenas.get(), "respuesta"))
+
+    def test_vacia_o_a_una_oculta_no_se_puede(self):
+        self.assertEqual(self.responder(texto=" ").json(), {"texto": ["Escribe tu respuesta."]})
+        self.budare.resenas.update(estado=EstadoResena.OCULTA)
+        self.assertEqual(self.responder().status_code, 404)
+
+    def test_con_el_local_suspendido_solo_el_dueno_ve_sus_resenas(self):
+        Restaurante.objects.filter(pk=self.budare.pk).update(estado=EstadoRestaurante.SUSPENDIDO)
+        direccion = f"/restaurantes/{self.budare.pk}/resenas"
+        self.assertEqual(len(self.dueno.get(direccion).json()), 1)
+        self.assertEqual(self.maria.get(direccion).status_code, 404)
+        self.assertEqual(self.client.get(direccion).status_code, 404)

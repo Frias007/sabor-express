@@ -303,7 +303,7 @@ class PerfilTest(ConDemo):
 
     def test_son_consultas_no_se_puede_escribir(self):
         maria = self.como("maria@example.com")
-        for direccion in ("", "/top", "/1"):
+        for direccion in ("/top", "/1"):
             with self.subTest(direccion=direccion):
                 self.assertEqual(self.client.post(f"/restaurantes{direccion}").status_code, 401)
                 self.assertEqual(maria.post(f"/restaurantes{direccion}").status_code, 405)

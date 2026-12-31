@@ -1,6 +1,6 @@
 # administracion · Administración
 
-Aquí irá lo que hace el administrador: aprobar restaurantes, moderar comentarios y mantener el contenido de la app.
+Aquí está lo que hace el administrador: aprobar restaurantes y moderar comentarios (`vistas.py`), y mantener el contenido de la app (`contenido.py`). Las direcciones están en el [README del backend](../README.md#el-panel-del-administrador).
 
 ## Requisitos que cubre
 
@@ -10,6 +10,13 @@ Aquí irá lo que hace el administrador: aprobar restaurantes, moderar comentari
 | RF-23 | Revisar los reportes y ocultar reseñas falsas u ofensivas | Must |
 | RF-24 | Gestionar categorías, recetas típicas y saludos regionales | Should |
 | RF-24 | Registrar la tasa del día, que RF-06 necesita | Must |
+
+## Cómo decide
+
+- **Los estados** solo avanzan por las flechas de las Figuras 15 y 16. Lo demás se rechaza.
+- **Un reclamo aprobado** entrega el local y rechaza los otros reclamos que esperaban: un local tiene un solo dueño. Queda anotado quién lo revisó.
+- **Una categoría en uso** no se quita, y dos no pueden llamarse igual, aunque cambien los acentos o el plural.
+- **La tasa** es una por día. Si se registra otra vez, se corrige.
 
 ## Reglas y figuras
 

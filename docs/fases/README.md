@@ -15,7 +15,7 @@
 | **0 · Preparar el terreno** | Cuentas, tablero, tokens y este repositorio con sus reglas | 25 dic | Terminada |
 | **1 · Diseño de pantallas** | Prototipo en React con datos de ejemplo y vista previa en Netlify | 25 y 26 dic | Terminada |
 | **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | Terminada |
-| **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 26 al 29 dic | En progreso |
+| **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 26 al 31 dic | En revisión |
 | **4 · Frontend PWA** | Pantallas conectadas con la API y app instalable | 29 y 30 dic | Pendiente |
 | **5 · Participación y gestión** | Paneles del dueño y del administrador, y moderación | 31 dic | Pendiente |
 | **6 · Pruebas** | Pruebas, matriz de trazabilidad y correcciones | 2 ene | Pendiente |
@@ -84,8 +84,8 @@ Empezó el 26 de diciembre, un día antes de lo previsto. Cada hilo espera a que
 | Hilo | Qué deja listo | Requisitos | Estado |
 |---|---|---|---|
 | **6 · API de restaurantes** | Buscar, filtrar, Top, perfil, menú en $ y Bs, reseñas y distancia. Permiso para Netlify (CORS) | RF-01 a RF-09 | Terminado |
-| **7 · API de cuenta, reseñas y recetas** | Registro, inicio de sesión con token, visitas, reseñas, reportes, favoritos y recetas | RF-10 a RF-18 | En revisión |
-| **8 · API de gestión** | Lo del dueño y el administrador, y el saludo regional | RF-19 a RF-25 | Pendiente |
+| **7 · API de cuenta, reseñas y recetas** | Registro, inicio de sesión con token, visitas, reseñas, reportes, favoritos y recetas | RF-10 a RF-18 | Terminado |
+| **8 · API de gestión** | Lo del dueño y el administrador, y el saludo regional | RF-19 a RF-25 | En revisión |
 
 Las direcciones de la API están en el [README del backend](../../backend/README.md#la-ventanilla-la-api-rest).
 

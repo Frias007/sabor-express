@@ -1,4 +1,4 @@
-"""La cuenta, la sesión y los favoritos (RF-10 y RF-14)."""
+"""La cuenta, la sesión, los favoritos y el saludo (RF-10, RF-14 y RF-25)."""
 
 from django.contrib.auth import authenticate
 from django.utils import timezone
@@ -7,7 +7,7 @@ from rest_framework.decorators import (
     authentication_classes,
     permission_classes,
 )
-from rest_framework.exceptions import ValidationError
+from rest_framework.exceptions import NotFound, ValidationError
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -30,6 +30,9 @@ from .serializadores import (
 )
 from .sesion import abrir_sesion, cerrar_sesion
 
+# Donde comienza Sabor Express: es el saludo de quien todavía no tiene cuenta.
+REGION_DEL_VISITANTE = "Barinas"
+
 
 def con_token(usuario):
     """Lo que recibe la app al entrar: el token para guardar y quién es la persona."""
@@ -40,6 +43,19 @@ def con_token(usuario):
 def regiones(request):
     """GET /regiones: los estados que se pueden elegir al registrarse."""
     return Response(RegionSerializador(Region.objects.order_by("id"), many=True).data)
+
+
+@api_view(["GET"])
+def saludo(request):
+    """GET /saludo: el de la región de la persona o, sin cuenta, el de Barinas (RF-25)."""
+    if request.user.is_authenticated:
+        region = request.user.region
+    else:
+        todas = Region.objects.order_by("id")
+        region = todas.filter(estado=REGION_DEL_VISITANTE).first() or todas.first()
+    if region is None:
+        raise NotFound("Todavía no hay saludos.")
+    return Response(RegionSerializador(region).data)
 
 
 @api_view(["POST"])

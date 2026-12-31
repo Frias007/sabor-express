@@ -13,10 +13,14 @@ def crear_punto(latitud, longitud):
     return Point(float(longitud), float(latitud), srid=4326)
 
 
-def coordenada(limite):
+def coordenada(limite, required=False):
     # Se lee como decimal porque así se rechazan «nan» e «infinito», que no son un lugar.
     return serializers.DecimalField(
-        max_digits=None, decimal_places=None, min_value=-limite, max_value=limite, required=False
+        max_digits=None,
+        decimal_places=None,
+        min_value=-limite,
+        max_value=limite,
+        required=required,
     )
 
 
@@ -33,3 +37,22 @@ class PedidoConPunto(serializers.Serializer):
         if latitud is None:
             latitud, longitud = LATITUD_PLAZA_BOLIVAR, LONGITUD_PLAZA_BOLIVAR
         return {**datos, "punto": crear_punto(latitud, longitud)}
+
+
+class DosCoordenadas(serializers.Serializer):
+    lat = coordenada(90, required=True)
+    lng = coordenada(180, required=True)
+
+
+class PuntoEnElMapa(serializers.Field):
+    """Dónde queda un local: {"lat": 8.62, "lng": -70.21}. Este sí se guarda (RF-19, RF-20)."""
+
+    default_error_messages = dict.fromkeys(
+        ("required", "null", "invalid"), "Toca el mapa para marcar dónde queda."
+    )
+
+    def to_internal_value(self, dato):
+        coordenadas = DosCoordenadas(data=dato)
+        if not coordenadas.is_valid():
+            self.fail("invalid")
+        return crear_punto(coordenadas.validated_data["lat"], coordenadas.validated_data["lng"])

@@ -1,6 +1,6 @@
 # usuarios · Usuarios y sesiones
 
-Aquí está lo que tiene que ver con la cuenta de cada persona: registrarse, iniciar y cerrar sesión, y sus favoritos (RF-10 y RF-14). Falta el saludo regional (RF-25). Las direcciones están en el [README del backend](../README.md#la-cuenta-y-la-sesión).
+Aquí está lo que tiene que ver con la cuenta de cada persona: registrarse, iniciar y cerrar sesión, sus favoritos y el saludo de su región (RF-10, RF-14 y RF-25). Las direcciones están en el [README del backend](../README.md#la-cuenta-y-la-sesión).
 
 ## Requisitos que cubre
 
@@ -14,7 +14,8 @@ Aquí está lo que tiene que ver con la cuenta de cada persona: registrarse, ini
 
 - **La sesión (`sesion.py`):** al entrar se entrega un token y al salir se borra. Hay uno por cuenta.
 - **El límite (`intentos.py`):** 5 fallos con un correo, o 30 desde una conexión, y hay que esperar 15 minutos.
-- **El rol:** toda cuenta nueva es de USUARIO, aunque el pedido diga otra cosa.
+- **El rol (`permisos.py`):** toda cuenta nueva es de USUARIO, aunque el pedido diga otra cosa. Pasa a DUEÑO al registrar o reclamar un local. El de ADMINISTRADOR lo [asigna el equipo](../README.md#la-cuenta-de-administrador).
+- **El saludo:** el de la región de la persona. Sin cuenta, el de Barinas, donde comienza la app.
 - **Las cuentas de la demo** no tienen contraseña: nadie puede entrar con ellas.
 
 El porqué está en la [ficha 0005](../../docs/decisiones/0005-sesion-con-token.md).

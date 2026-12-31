@@ -8,7 +8,7 @@ from django.contrib.gis.db.models.functions import Distance
 from django.db.models import Count, Prefetch, Q
 from django.utils import timezone
 
-from resenas.models import ESTADOS_VISIBLES
+from resenas.models import que_cuentan
 from resenas.valoracion import promedio_bayesiano
 
 from .horario import estado_del_horario, le_queda, minuto_de_la_semana
@@ -44,19 +44,20 @@ class RestauranteQuerySet(models.QuerySet):
         """Solo los activos: un restaurante Pendiente no aparece (RN-06)."""
         return self.filter(estado=EstadoRestaurante.ACTIVO)
 
-    def con_resumen(self, punto):
+    def con_resumen(self, punto=None):
         """Trae de una vez la distancia, las estrellas y lo que está en otras tablas.
 
-        Son cinco consultas en total, haya un restaurante o cien.
+        Son cinco consultas en total, haya un restaurante o cien. En los paneles no hace
+        falta la distancia: sin punto, no se mide.
         """
         estrellas = {
             f"con_{cuantas}": Count(
-                "resenas",
-                filter=Q(resenas__estrellas=cuantas, resenas__estado__in=ESTADOS_VISIBLES),
+                "resenas", filter=Q(resenas__estrellas=cuantas) & que_cuentan(desde="resenas")
             )
             for cuantas in ESTRELLAS
         }
-        return self.annotate(distancia=Distance("ubicacion", punto), **estrellas).prefetch_related(
+        distancia = {"distancia": Distance("ubicacion", punto)} if punto else {}
+        return self.annotate(**distancia, **estrellas).prefetch_related(
             "fotos",
             "horarios",
             Prefetch("categorias", Categoria.objects.order_by("id")),
