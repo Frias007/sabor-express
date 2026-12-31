@@ -7,6 +7,7 @@ from django.http import JsonResponse
 from django.views.decorators.cache import never_cache
 from django.views.decorators.http import require_safe
 
+from restaurantes.fotos import clave_lista
 from restaurantes.models import EstadoRestaurante, Restaurante
 
 registro = logging.getLogger(__name__)
@@ -31,6 +32,7 @@ def salud(request):
             "base_de_datos": "conectada",
             "postgis": version,
             "restaurantes_activos": activos,
+            "fotos": "clave lista" if clave_lista() else "falta CLOUDINARY_URL o está mal escrita",
         }
     )
 

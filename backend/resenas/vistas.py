@@ -1,4 +1,4 @@
-"""Las visitas, las reseñas y los reportes (RF-07 y RF-11 a RF-13)."""
+"""Las visitas, las reseñas, los reportes y las respuestas (RF-07, RF-11 a RF-13 y RF-21)."""
 
 from django.db import transaction
 from django.utils import timezone
@@ -10,15 +10,18 @@ from config.errores import una_sola_vez
 from config.pedidos import leer
 from restaurantes.models import EstadoRestaurante, Restaurante
 from restaurantes.vistas import el_restaurante
+from usuarios.permisos import exigir_dueno
 
-from .models import EstadoResena, Reporte, Resena, Visita
+from .models import EstadoResena, Reporte, Resena, Respuesta, Visita
 from .serializadores import (
     MiResenaSerializador,
     PedidoDeReporte,
     PedidoDeResena,
+    PedidoDeRespuesta,
     PedidoDeVisita,
     ReporteSerializador,
     ResenaSerializador,
+    RespuestaSerializador,
     VisitaSerializador,
 )
 
@@ -42,10 +45,10 @@ def visitas(request):
 @api_view(["GET", "POST"])
 def resenas_del_restaurante(request, id):
     """/restaurantes/15/resenas: ver las reseñas (RF-07) o dejar la propia (RF-12)."""
-    restaurante = el_restaurante(Restaurante.objects, id)
     if request.method == "POST":
-        return dejar_resena(request, restaurante)
-    return ver_resenas(request, restaurante)
+        return dejar_resena(request, el_restaurante(Restaurante.objects, id))
+    # El dueño ve las de su local aunque esté suspendido, para poder responderlas.
+    return ver_resenas(request, el_restaurante(Restaurante.objects, id, dueno=request.user))
 
 
 def ver_resenas(request, restaurante):
@@ -66,6 +69,8 @@ def ver_resenas(request, restaurante):
 
 def dejar_resena(request, restaurante):
     """Se publica enseguida y ya cuenta para la nota, que se calcula al consultar (Figura 8)."""
+    if restaurante.dueno_id == request.user.pk:  # Ficha 0006.
+        raise PermissionDenied("No puedes reseñar tu propio local.")
     datos = leer(PedidoDeResena, request)
     # RN-02: el sello lo decide Django mirando las visitas, no lo que diga la app.
     verificada = Visita.objects.filter(
@@ -101,3 +106,21 @@ def reportar(request, id):
             resena.estado = EstadoResena.REPORTADA
             resena.save(update_fields=["estado"])
     return Response(ReporteSerializador(reporte).data, status=201)
+
+
+@api_view(["POST"])
+def responder(request, id):
+    """POST /resenas/8/respuesta: contesta el dueño, una sola vez (RF-21).
+
+    La reseña sigue publicada, y no hay ninguna dirección para borrarla (RN-03).
+    """
+    exigir_dueno(request.user)
+    resena = Resena.objects.visibles().select_related("restaurante").filter(pk=id).first()
+    if resena is None:
+        raise NotFound("Esa reseña ya no está publicada.")
+    if resena.restaurante.dueno_id != request.user.pk:
+        raise PermissionDenied("Este local no es tuyo.")
+    datos = leer(PedidoDeRespuesta, request)
+    with una_sola_vez("Ya respondiste esta reseña."):
+        respuesta = Respuesta.objects.create(resena=resena, **datos)
+    return Response(RespuestaSerializador(respuesta).data, status=201)

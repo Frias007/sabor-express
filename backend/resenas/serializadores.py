@@ -41,6 +41,10 @@ class PedidoDeReporte(serializers.Serializer):
         return {"motivo": ": ".join(filter(None, partes))}
 
 
+class PedidoDeRespuesta(serializers.Serializer):
+    texto = Texto(max_length=1000, si_falta="Escribe tu respuesta.")
+
+
 # --- Lo que se responde ---
 
 

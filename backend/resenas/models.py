@@ -2,7 +2,7 @@
 
 from django.conf import settings
 from django.db import models
-from django.db.models import Q
+from django.db.models import F, Q
 from django.utils import timezone
 
 
@@ -38,10 +38,22 @@ class EstadoResena(models.TextChoices):
 ESTADOS_VISIBLES = [estado for estado in EstadoResena if estado != EstadoResena.OCULTA]
 
 
+def que_cuentan(desde=""):
+    """El filtro de las reseñas que se muestran y suman en la nota.
+
+    Quedan fuera las ocultas (RN-04) y la del propio dueño, si la escribió antes de serlo
+    (ficha 0006). «desde» es el camino hasta la reseña cuando se pregunta por el restaurante.
+    """
+    resena = f"{desde}__" if desde else ""
+    dueno = "dueno" if desde else "restaurante__dueno"
+    return Q(**{f"{resena}estado__in": ESTADOS_VISIBLES}) & (
+        Q(**{f"{dueno}__isnull": True}) | ~Q(**{f"{resena}usuario": F(dueno)})
+    )
+
+
 class ResenaQuerySet(models.QuerySet):
     def visibles(self):
-        """Todas menos las ocultas (RN-04)."""
-        return self.filter(estado__in=ESTADOS_VISIBLES)
+        return self.filter(que_cuentan())
 
 
 class Resena(models.Model):

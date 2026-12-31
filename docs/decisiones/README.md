@@ -11,10 +11,12 @@ No cubre funciones de la app. Apoya el orden del proyecto (RNF-10) y explica lo 
 | [0003](0003-modelo-de-datos.md) | Los datos que faltaban y cómo quedó el modelo | Aceptada al unir el PR del Hilo 4 |
 | [0004](0004-api-de-restaurantes-y-cors.md) | Cómo responde la API y qué páginas pueden usarla (CORS) | Aceptada al unir el PR del Hilo 6 |
 | [0005](0005-sesion-con-token.md) | La sesión con token, por qué no cookies y el límite de intentos | Aceptada al unir el PR del Hilo 7 |
+| [0006](0006-un-dueno-no-resena-su-local.md) | Un dueño no puede reseñar su propio local | Aceptada al unir el PR del Hilo 8 |
+| [0007](0007-api-de-gestion-y-fotos.md) | Los permisos de la gestión y el camino de las fotos | Aceptada al unir el PR del Hilo 8 |
 
 ## Cómo agregar una ficha
 
-1. Crea un archivo con el número siguiente y un nombre corto, por ejemplo `0006-nombre-de-la-decision.md`.
+1. Crea un archivo con el número siguiente y un nombre corto, por ejemplo `0008-nombre-de-la-decision.md`.
 2. Escribe cuatro partes: **contexto** (el problema), **decisión** (qué elegimos), **por qué y qué descartamos**, y **consecuencias** (lo bueno y lo que hay que cuidar).
 3. Agrégala a la tabla de arriba.
 

@@ -2,7 +2,7 @@
 
 Es la cocina de Sabor Express. Recibe los pedidos que llegan por la ventanilla (la API REST), aplica las reglas de negocio y busca o guarda los datos en la despensa (PostgreSQL).
 
-**Estado:** publicado en Render y conectado a Supabase, con las 22 tablas y los datos de la demo. La API REST ya responde lo de restaurantes, la cuenta, las reseñas y las recetas (RF-01 a RF-18). Falta la gestión (RF-19 a RF-25).
+**Estado:** publicado en Render y conectado a Supabase, con las 22 tablas y los datos de la demo. La API REST responde los 25 requisitos funcionales. Las pantallas se conectan con ella en la Fase 4.
 
 **Tecnología:** Python 3.13, Django 5.2 LTS, Django REST Framework y GeoDjango. Se publica en Render con Docker.
 
@@ -37,12 +37,14 @@ No piden cuenta y se pueden abrir en el navegador.
 | `GET /restaurantes/{id}/resenas` | Sus reseñas, de la más nueva a la más vieja | RF-07 |
 | `GET /categorias` | Los tipos de comida, para el filtro | RF-02 |
 | `GET /tasa` | Cuántos bolívares vale un dólar, según la última tasa registrada | RF-06 |
+| `GET /restaurantes/sin-dueno` | Los publicados que su dueño todavía puede reclamar | RF-19 |
 | `GET /regiones` | Los estados que se eligen al registrarse, con su saludo | RF-10 |
+| `GET /saludo` | El saludo de quien pregunta: el de su región o, sin cuenta, el de Barinas | RF-25 |
 | `GET /recetas` | Recetas por nombre (`q`) y categoría (`categoria`), primero las mejor valoradas | RF-15 |
 | `GET /recetas/por-ingredientes?tengo=4,7` | Qué se puede cocinar y qué falta. `tengo` lleva los `id` de lo que hay en casa | RF-16, RN-07 |
 | `GET /recetas/{id}` | Ingredientes, preparación, opiniones, de cuál viene y sus versiones | RF-15, RF-18 |
 | `GET /recetas/categorias` y `GET /ingredientes` | Las listas para filtrar y para marcar | RF-15, RF-16 |
-| `GET /salud` | Si Django y la base se están hablando | RNF-05 |
+| `GET /salud` | Si Django y la base se están hablando, y si está puesta la clave de las fotos | RNF-05 |
 
 **Lo que acepta `GET /restaurantes`.** Todo es opcional y se combina, por ejemplo `/restaurantes?q=pizza&abierto=1&orden=cercania`:
 
@@ -74,7 +76,7 @@ Al registrarse o iniciar sesión, la API entrega un **token**: una ficha de guar
 | Pedido | Qué hace | Requisitos |
 |---|---|---|
 | `POST /visitas` | Confirmar la visita a `restaurante_id`. Dos veces el mismo día es una sola | RF-11, RN-01 |
-| `POST /restaurantes/{id}/resenas` | Dejar una reseña: `estrellas` y `comentario`. Django decide si lleva el sello | RF-12, RN-02 |
+| `POST /restaurantes/{id}/resenas` | Dejar una reseña: `estrellas` y `comentario`. Django decide si lleva el sello. El dueño no puede en su propio local ([ficha 0006](../docs/decisiones/0006-un-dueno-no-resena-su-local.md)) | RF-12, RN-02 |
 | `POST /resenas/{id}/reportes` | Reportarla: `motivo` (`falsa` u `ofensiva`) y `detalle`, si quiere | RF-13 |
 | `GET /favoritos` | Mis restaurantes guardados. Acepta `lat` y `lng` | RF-14 |
 | `PUT` o `DELETE /favoritos/{id}` | Guardar o quitar un restaurante | RF-14 |
@@ -85,6 +87,42 @@ Al registrarse o iniciar sesión, la API entrega un **token**: una ficha de guar
 
 Con la sesión iniciada, algunas consultas públicas traen datos propios: el perfil dice si es favorito, la última visita y mi reseña; cada reseña dice si es mía o ya la reporté; y cada receta, si es mía o la guardé.
 
+### El panel del dueño
+
+Cada pedido comprueba que el local sea de quien lo pide ([ficha 0007](../docs/decisiones/0007-api-de-gestion-y-fotos.md)). Registrar y reclamar puede hacerlo cualquier cuenta, menos la de administrador, y desde ese momento la cuenta es de DUEÑO.
+
+| Pedido | Qué hace | Requisitos |
+|---|---|---|
+| `POST /restaurantes` | Registrar un local: `nombre`, `descripcion`, `direccion`, `ubicacion` (`lat` y `lng`), `telefono`, `categorias` (sus `id`) y `ofrece_delivery`. Queda Pendiente | RF-19, RN-06 |
+| `POST /restaurantes/{id}/reclamos` | Reclamar uno publicado, con un `mensaje`. No cambia nada hasta que lo aprueben | RF-19 |
+| `GET /restaurantes/mios` | Mis `locales`, en cualquier estado, y mis `reclamos` sin aprobar | RF-19 |
+| `PUT /restaurantes/{id}` | Actualizar los datos. El nombre ya aprobado no cambia. Si estaba Rechazado, vuelve a Pendiente | RF-20 |
+| `PUT /restaurantes/{id}/horario` | La semana completa: `horarios`, cada uno con `dia` (0 es lunes), `abre` y `cierra` | RF-20 |
+| `POST /restaurantes/{id}/productos` | Agregar un plato: `nombre`, `precio_usd` y `disponible` | RF-20 |
+| `PUT` o `DELETE /restaurantes/{id}/productos/{plato}` | Cambiarlo o quitarlo | RF-20 |
+| `POST /restaurantes/{id}/fotos` | Subir una `foto`. Es el único pedido que no va en JSON, sino como formulario con archivo | RF-20 |
+| `PUT /restaurantes/{id}/fotos` | Ordenarlas: `fotos` lleva todos los `id`. La primera es la principal | RF-20 |
+| `DELETE /restaurantes/{id}/fotos/{foto}` | Quitar una | RF-20 |
+| `POST /resenas/{id}/respuesta` | Responder una reseña con un `texto`, una sola vez | RF-21, RN-03 |
+
+### El panel del administrador
+
+Todas piden el rol ADMINISTRADOR (RNF-06).
+
+| Pedido | Qué hace | Requisitos |
+|---|---|---|
+| `GET /administracion/restaurantes` | Todos los `restaurantes`, en cualquier estado, y los `reclamos` por revisar | RF-22 |
+| `PUT /administracion/restaurantes/{id}/estado` | `estado`: `ACTIVO`, `RECHAZADO` o `SUSPENDIDO`, según la Figura 15 | RF-22, RN-06 |
+| `PUT /administracion/reclamos/{id}/estado` | `estado`: `APROBADO` o `RECHAZADO`. Al aprobarlo, el local cambia de dueño | RF-19, RF-22 |
+| `GET /administracion/resenas` | Las reportadas y las que están en revisión, con sus reportes | RF-23 |
+| `PUT /administracion/resenas/{id}/estado` | `estado`: `EN_REVISION` y después `PUBLICADA` u `OCULTA`, según la Figura 16 | RF-23, RN-04 |
+| `GET` o `POST /administracion/tasas` | El historial, o registrar la de hoy con `valor_bs`. Repetirla la corrige | RF-24, RF-06 |
+| `GET /administracion/categorias` | Las dos listas, con cuántos usan cada categoría | RF-24 |
+| `POST /administracion/categorias/{lista}` | Agregar una. La lista es `restaurantes` o `recetas` | RF-24 |
+| `PUT` o `DELETE /administracion/categorias/{lista}/{id}` | Cambiarle el nombre o quitarla, si nadie la usa | RF-24 |
+| `GET /administracion/recetas` y `PUT /administracion/recetas/{id}` | Ver todas y marcar las típicas con `es_tipica` | RF-24 |
+| `POST /administracion/regiones` y `PUT /administracion/regiones/{id}` | Agregar un `estado` con su `saludo`, o cambiarlos | RF-24, RF-25 |
+
 **Los verbos:** `GET` consulta, `POST` crea, `PUT` deja algo guardado y `DELETE` lo quita. Repetir un `PUT` o un `DELETE` no cambia nada más.
 
 ### Si algo sale mal
@@ -93,10 +131,11 @@ Con la sesión iniciada, algunas consultas públicas traen datos propios: el per
 |---|---|
 | `400` | Un dato no vale. La respuesta trae el nombre del dato y qué corregir (RNF-08) |
 | `401` | Falta iniciar sesión, o el token ya se borró |
-| `403` | Esa persona no puede hacerlo, como reportar su propia reseña |
+| `403` | Esa persona no puede hacerlo, como cambiar el local de otro |
 | `404` | No existe, o el local no está activo (RN-06) |
-| `409` | Ya estaba hecho, como una segunda reseña al mismo local |
+| `409` | Ya estaba hecho, como una segunda reseña al mismo local, o ese cambio de estado no es posible |
 | `429` | Demasiados intentos de iniciar sesión |
+| `503` | Falla un servicio de afuera, como el de las fotos |
 
 **Quién puede usarla desde otra página:** solo la app en Netlify y sus vistas previas. A ese permiso se le llama **CORS** ([ficha 0004](../docs/decisiones/0004-api-de-restaurantes-y-cors.md)).
 
@@ -143,17 +182,29 @@ El plan gratis de Render no trae consola. Por eso las tablas se preparan al ence
 | Root Directory | `backend` | Los cambios fuera de esta carpeta no publican de nuevo |
 | Compute | Free | Es gratis. Se duerme a los 15 minutos sin visitas |
 | Health Check Path | Vacío | Si apuntara a la base, una falla de Supabase haría que Render reiniciara el servidor una y otra vez |
-| Variables | `DATABASE_URL` y `DJANGO_SECRET_KEY` | Están explicadas en [.env.example](../.env.example) |
+| Variables | `DATABASE_URL`, `DJANGO_SECRET_KEY` y `CLOUDINARY_URL` | Están explicadas en [.env.example](../.env.example) |
 
 **La conexión con Supabase** usa el *Session pooler*: un recepcionista que recibe a todos y reparte las conexiones con la base. Hace falta porque la conexión directa usa IPv6, una forma nueva de numerar las direcciones de internet que Render no tiene. En la nube, Django exige que esa conexión vaya cifrada.
 
 **La dirección de prueba** es `/salud`. Consulta la base de verdad y responde así:
 
 ```json
-{"django": "funciona", "base_de_datos": "conectada", "postgis": "3.3.7", "restaurantes_activos": 8}
+{"django": "funciona", "base_de_datos": "conectada", "postgis": "3.3.7", "restaurantes_activos": 8, "fotos": "clave lista"}
 ```
 
+Si en `fotos` dice que falta `CLOUDINARY_URL`, todo lo demás funciona, pero nadie puede subir fotos.
+
 Si la base no responde, dice `"sin conexión"` con el código 503 y el detalle queda en los Logs de Render, no a la vista de todos.
+
+## La cuenta de administrador
+
+La ERS dice que ese rol lo asigna el equipo. Por eso no hay ninguna dirección de la API que lo dé: así nadie puede dárselo solo. La persona se registra en la app y después, en Supabase, se abre **SQL Editor** y se ejecuta esto con su correo:
+
+```sql
+UPDATE usuario SET rol = 'ADMINISTRADOR' WHERE correo = 'correo@ejemplo.com';
+```
+
+Debe ser una cuenta sin locales.
 
 ## Comandos
 

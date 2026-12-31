@@ -6,6 +6,11 @@
   base = "frontend"
   command = "npm run build"
   publish = "dist"
+  # Cada publicación gasta créditos. Este comando corre dentro de "frontend" y compara el
+  # último cambio publicado con el nuevo: si nada de esta carpeta cambió, responde 0 y
+  # Netlify no publica. Ante la duda (sin un cambio anterior con qué comparar, al repetir
+  # una publicación a mano o si git falla) responde 1 y sí publica, para no perder nada.
+  ignore = '[ "$CACHED_COMMIT_REF" != "$COMMIT_REF" ] && git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- . || exit 1'
 
 [build.environment]
   NODE_VERSION = "22"

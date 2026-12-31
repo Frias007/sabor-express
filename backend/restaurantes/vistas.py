@@ -1,9 +1,11 @@
 """Las consultas públicas de restaurantes (RF-01 a RF-06, RF-08 y RF-09).
 
 Cada función recibe el pedido, lo revisa, llama a la lógica y responde en JSON. Ninguna
-pide cuenta: son las del Visitante (Figura 2).
+consulta pide cuenta: son las del Visitante (Figura 2). Lo que cambia el dueño está en
+«duenos.py».
 """
 
+from django.db.models import Q
 from django.utils import timezone
 from rest_framework.decorators import api_view
 from rest_framework.exceptions import NotFound
@@ -13,7 +15,8 @@ from config.pedidos import leer
 from ubicacion.punto import PedidoConPunto
 
 from .busqueda import buscar_restaurantes, top_de_lugares
-from .models import Categoria, Restaurante, TasaCambio
+from .duenos import actualizar, registrar
+from .models import Categoria, EstadoRestaurante, Restaurante, TasaCambio
 from .serializadores import (
     CategoriaSerializador,
     PedidoDeBusqueda,
@@ -25,15 +28,32 @@ from .serializadores import (
 )
 
 
-def el_restaurante(consulta, id):
-    """Lo busca entre los que se ven. Uno Pendiente no aparece ni con el enlace (RN-06)."""
-    restaurante = consulta.visibles().filter(pk=id).first()
+def el_restaurante(consulta, id, dueno=None):
+    """Lo busca entre los que se ven. Uno Pendiente no aparece ni con el enlace (RN-06).
+
+    Con «dueno», esa persona también consigue los suyos, estén como estén.
+    """
+    se_ve = Q(estado=EstadoRestaurante.ACTIVO)
+    if dueno and dueno.is_authenticated:
+        se_ve |= Q(dueno=dueno)
+    restaurante = consulta.filter(se_ve, pk=id).first()
     if restaurante is None:
         raise NotFound("No conseguimos este local.")
     return restaurante
 
 
-@api_view(["GET"])
+@api_view(["GET", "POST"])
+def restaurantes(request):
+    """/restaurantes: buscar (RF-01 a RF-03) o registrar uno nuevo (RF-19)."""
+    return registrar(request) if request.method == "POST" else buscar(request)
+
+
+@api_view(["GET", "PUT"])
+def restaurante(request, id):
+    """/restaurantes/15: ver el perfil (RF-05) o actualizar los datos del local (RF-20)."""
+    return actualizar(request, id) if request.method == "PUT" else perfil(request, id)
+
+
 def buscar(request):
     """GET /restaurantes: buscar, filtrar y ordenar (RF-01 a RF-03)."""
     ahora = timezone.now()
@@ -49,7 +69,6 @@ def top(request):
     return Response(RestauranteResumido(mejores, many=True, context=contexto).data)
 
 
-@api_view(["GET"])
 def perfil(request, id):
     """GET /restaurantes/15: perfil, menú y distancia (RF-05, RF-06 y RF-08, Figura 18)."""
     punto = leer(PedidoConPunto, request)["punto"]

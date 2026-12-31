@@ -43,6 +43,22 @@ class ConCuenta(ConDemo):
         return Client(headers={"authorization": f"Token {respuesta.json()['token']}"})
 
 
+class SaludoTest(ConDemo):
+    """RF-25."""
+
+    def test_sin_cuenta_es_el_de_barinas(self):
+        saludo = self.client.get("/saludo").json()
+        self.assertEqual((saludo["estado"], saludo["saludo"]), ("Barinas", "¡Épale, llanero!"))
+
+    def test_con_la_sesion_es_el_de_su_region(self):
+        saludo = self.como("daniela@example.com").get("/saludo").json()
+        self.assertEqual((saludo["estado"], saludo["saludo"]), ("Lara", "¡Hola, guaro!"))
+
+    def test_no_se_rompe_si_no_esta_barinas(self):
+        Region.objects.filter(estado="Barinas").update(estado="Otro")
+        self.assertEqual(self.client.get("/saludo").json()["estado"], "Otro")
+
+
 class RegistrarseTest(ConCuenta):
     """RF-10."""
 

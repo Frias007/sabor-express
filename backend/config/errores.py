@@ -20,6 +20,12 @@ class Conflicto(APIException):
     status_code = 409
 
 
+class NoDisponible(APIException):
+    """503: falla un servicio de afuera, como el de las fotos. No es culpa de la persona."""
+
+    status_code = 503
+
+
 @contextmanager
 def una_sola_vez(mensaje):
     """Guarda algo que no se puede repetir. Si ya estaba, responde 409 con ese mensaje.

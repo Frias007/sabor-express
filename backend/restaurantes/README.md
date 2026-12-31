@@ -1,6 +1,6 @@
 # restaurantes · Restaurantes y menú
 
-Aquí está la búsqueda de restaurantes, su perfil y su menú con precios (RF-01 a RF-06). Falta lo que el dueño puede actualizar de su local (RF-19 y RF-20). Las direcciones están en el [README del backend](../README.md#la-ventanilla-la-api-rest).
+Aquí está la búsqueda de restaurantes, su perfil y su menú con precios (RF-01 a RF-06), y lo que el dueño hace con su local (RF-19 y RF-20). Las direcciones están en el [README del backend](../README.md#la-ventanilla-la-api-rest).
 
 ## Requisitos que cubre
 
@@ -22,6 +22,9 @@ El **promedio bayesiano** es un promedio que toma en cuenta cuántas opiniones h
 - **Buscar (`busqueda.py`):** no importan los acentos, las mayúsculas ni la «s» final. Cada palabra escrita debe comenzar alguna palabra del plato, o del nombre y el tipo de comida juntos. Un plato no disponible no cuenta.
 - **Ordenar:** primero la mejor nota, con un decimal, que es la que se ve en pantalla. Si empatan, va primero el más cercano. Un local sin reseñas se ordena como si tuviera 4,0, pero su nota se responde vacía y no entra al Top.
 - **Abierto o cerrado (`horario.py`):** la semana se ve como un reloj de 10.080 minutos. Así, un turno que cruza la medianoche no necesita un caso especial. También dice a qué hora cierra o vuelve a abrir.
+- **Horario del dueño:** se guarda la semana completa y se rechazan los turnos que se cruzan, también entre el domingo y el lunes.
+- **El dueño (`duenos.py`):** antes de cada cambio se comprueba que el local sea suyo. El nombre ya aprobado no cambia, para que nadie apruebe un local y termine viendo otro.
+- **Fotos (`fotos.py`):** Django revisa la foto, la guarda en Cloudinary y anota su enlace. Hasta 10 por local y 5 MB cada una ([ficha 0007](../../docs/decisiones/0007-api-de-gestion-y-fotos.md)).
 - **Precio en Bs:** precio en $ por la última tasa registrada, redondeado al céntimo.
 
 Para RF-02 y RF-03, la distancia la calcula [ubicacion](../ubicacion/README.md) y las estrellas vienen de [resenas](../resenas/README.md).

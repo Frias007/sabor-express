@@ -29,6 +29,13 @@ def le_queda(turno, minuto):
     return duracion - (minuto - inicio_del(turno)) % SEMANA
 
 
+def se_cruzan(turnos):
+    """Si algún turno empieza antes de que termine otro. Pegados sí pueden estar."""
+    return any(
+        uno is not otro and le_queda(uno, inicio_del(otro)) > 0 for uno in turnos for otro in turnos
+    )
+
+
 def estado_del_horario(turnos, momento):
     """Dice si el local está abierto y cuándo cambia.
 
