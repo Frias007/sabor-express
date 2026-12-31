@@ -1,6 +1,6 @@
 import { Outlet } from 'react-router'
 import Pestanas from '../../componentes/Pestanas.jsx'
-import { obtenerResenasReportadas, obtenerRestaurantesPorRevisar } from '../../lib/api.js'
+import { obtenerResenasReportadas, obtenerRestaurantesPorRevisar } from '../../lib/apiDeGestion.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 
 /** Panel del administrador, con sus tres tareas de la Figura 5 (RF-22 a RF-24). */

@@ -19,6 +19,9 @@ const OPCIONES_DE_UNIDAD = UNIDADES.map((unidad) => ({ valor: unidad, nombre: un
 
 const FILA_VACIA = { nombre: '', cantidad: '', unidad: 'unidades' }
 
+// Lo que acepta la API: más ingredientes que esto no es una receta.
+const MAXIMO_DE_INGREDIENTES = 100
+
 /** «2.00» → «2» y «0.50» → «0,5», como se escribe en Venezuela. */
 const comoSeEscribe = (cantidad) => String(Number(cantidad)).replace('.', ',')
 
@@ -100,6 +103,7 @@ function Ingredientes({ filas, cambiar, error }) {
         variante="texto"
         Icono={IconPlus}
         onClick={() => cambiar([...filas, FILA_VACIA])}
+        disabled={filas.length >= MAXIMO_DE_INGREDIENTES}
         className="-ml-2"
       >
         Agregar ingrediente
@@ -168,6 +172,7 @@ export default function FormularioDeReceta({ original }) {
         etiqueta="Preparación"
         ayuda="Escribe un paso en cada línea."
         rows={8}
+        maxLength={10_000}
         valor={receta.preparacion}
         alCambiar={cambiar('preparacion')}
         error={envio.errores.preparacion}

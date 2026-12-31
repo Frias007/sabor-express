@@ -31,6 +31,7 @@ export default function Buscador({
           id={id}
           type="text"
           enterKeyHint="search"
+          maxLength={100}
           autoComplete="off"
           value={texto}
           onChange={(evento) => setTexto(evento.target.value)}

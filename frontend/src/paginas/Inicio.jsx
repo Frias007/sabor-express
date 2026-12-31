@@ -3,16 +3,16 @@ import { useMemo } from 'react'
 import { Link, useNavigate } from 'react-router'
 import Acceso from '../componentes/Acceso.jsx'
 import Buscador from '../componentes/Buscador.jsx'
-import { Cargando } from '../componentes/Datos.jsx'
+import { Esperando } from '../componentes/Datos.jsx'
 import TarjetaRestaurante from '../componentes/TarjetaRestaurante.jsx'
-import { obtenerCategorias, obtenerRegion, obtenerTop } from '../lib/api.js'
+import { obtenerCategorias, obtenerSaludo, obtenerTop } from '../lib/api.js'
 import { espacioDe, useSesion } from '../lib/sesion.js'
 import { useUbicacion } from '../lib/ubicacion.js'
 import { useConsulta } from '../lib/useConsulta.js'
 
-// Sin cuenta no sabemos de dónde es la persona: la saludamos como en Barinas,
-// donde comienza Sabor Express.
-const REGION_DEL_VISITANTE = { estado: 'Barinas' }
+// Sin cuenta no sabemos de dónde es la persona: Django la saluda como en Barinas, donde
+// comienza Sabor Express. Mientras contesta, el saludo es este.
+const SALUDO_DE_BARINAS = '¡Épale, llanero!'
 
 const TEXTO_POR_ROL = {
   USUARIO: 'Tus favoritos, tus recetas y tus datos.',
@@ -24,11 +24,11 @@ const TEXTO_POR_ROL = {
 export default function Inicio() {
   const navegar = useNavigate()
   const { punto } = useUbicacion()
-  const { usuario, cargando: cargandoSesion } = useSesion()
-  const { datos: regionDelVisitante } = useConsulta(obtenerRegion, REGION_DEL_VISITANTE)
-  const region = usuario?.region ?? regionDelVisitante
+  const { usuario } = useSesion()
+  const { datos: region } = useConsulta(obtenerSaludo)
+  const saludo = (usuario?.region ?? region)?.saludo ?? SALUDO_DE_BARINAS
   const { datos: categorias = [] } = useConsulta(obtenerCategorias)
-  const { datos: top, cargando } = useConsulta(
+  const consulta = useConsulta(
     obtenerTop,
     useMemo(() => ({ punto, cantidad: 3 }), [punto]),
   )
@@ -41,7 +41,7 @@ export default function Inicio() {
       <title>Sabor Express · Dónde comer en Barinas</title>
 
       <section className="rounded-hoja bg-marca-suave p-5 md:p-10">
-        <h1 className="min-h-9 text-3xl font-bold">{!cargandoSesion && region?.saludo}</h1>
+        <h1 className="min-h-9 text-3xl font-bold">{saludo}</h1>
         <p className="mt-1 mb-5">¿Qué se te antoja hoy en Barinas?</p>
         <div className="max-w-2xl">
           <Buscador alBuscar={buscar} />
@@ -73,9 +73,9 @@ export default function Inicio() {
             Ver el Top
           </Link>
         </div>
-        {cargando && <Cargando />}
+        <Esperando consulta={consulta} />
         <ol className="grid gap-3 lg:grid-cols-3">
-          {top?.map((restaurante, posicion) => (
+          {consulta.datos?.map((restaurante, posicion) => (
             <li key={restaurante.id}>
               <TarjetaRestaurante restaurante={restaurante} puesto={posicion + 1} />
             </li>

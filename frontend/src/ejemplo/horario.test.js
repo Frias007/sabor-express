@@ -20,15 +20,15 @@ describe('horario normal', () => {
     expect(estadoDelHorario(filas, el('viernes', '12:00')).cambio).toEqual({
       hora: '15:00',
       dia: 4,
-      enDias: 0,
+      en_dias: 0,
     })
     expect(estadoDelHorario(filas, el('jueves', '20:00')).cambio).toEqual({
       hora: '11:00',
       dia: 4,
-      enDias: 1,
+      en_dias: 1,
     })
     // Recién cerró: el próximo turno es el del viernes siguiente.
-    expect(estadoDelHorario(filas, el('viernes', '15:00')).cambio.enDias).toBe(7)
+    expect(estadoDelHorario(filas, el('viernes', '15:00')).cambio.en_dias).toBe(7)
   })
 })
 
@@ -64,7 +64,7 @@ describe('casos especiales', () => {
     const filas = [turno(4, '11:00', '15:00'), turno(4, '18:00', '21:00')]
     const enLaTarde = estadoDelHorario(filas, el('viernes', '16:00'))
     expect(enLaTarde.abierto).toBe(false)
-    expect(enLaTarde.cambio).toEqual({ hora: '18:00', dia: 4, enDias: 0 })
+    expect(enLaTarde.cambio).toEqual({ hora: '18:00', dia: 4, en_dias: 0 })
     expect(estadoDelHorario(filas, el('viernes', '19:00')).abierto).toBe(true)
   })
 
@@ -81,7 +81,7 @@ describe('casos especiales', () => {
     expect(estadoDelHorario(filas, el('sabado', '10:00'))).toMatchObject({
       abierto: true,
       siempre: false,
-      cambio: { hora: '00:00', dia: 6, enDias: 1 },
+      cambio: { hora: '00:00', dia: 6, en_dias: 1 },
     })
   })
 

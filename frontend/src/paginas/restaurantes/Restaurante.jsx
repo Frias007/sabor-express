@@ -3,8 +3,8 @@ import { Outlet, useMatch, useParams } from 'react-router'
 import BotonGuardar from '../../componentes/BotonGuardar.jsx'
 import BotonIr from '../../componentes/BotonIr.jsx'
 import {
-  Cargando,
   Distancia,
+  Esperando,
   EstadoDelLocal,
   Etiqueta,
   EtiquetaEjemplo,
@@ -31,14 +31,13 @@ const PANTALLAS = [
 export default function Restaurante() {
   const id = Number(useParams().id)
   const { punto } = useUbicacion()
-  const { datos: restaurante, cargando } = useConsulta(
+  const consulta = useConsulta(
     obtenerRestaurante,
     useMemo(() => ({ id, punto }), [id, punto]),
   )
   const enComoLlegar = useMatch('/restaurantes/:id/como-llegar')
 
-  if (cargando) return <Cargando />
-  if (!restaurante) {
+  if (consulta.error?.estado === 404) {
     return (
       <NoEncontrada
         titulo="No conseguimos este local"
@@ -46,6 +45,10 @@ export default function Restaurante() {
       />
     )
   }
+
+  // Al pasar de un local a otro, no se muestra el anterior mientras llega el nuevo.
+  const restaurante = consulta.datos?.id === id ? consulta.datos : null
+  if (!restaurante) return <Esperando consulta={{ ...consulta, cargando: !consulta.error }} />
 
   const { nombre, categorias, horario_ahora, distancia_km, ofrece_delivery, es_ejemplo } =
     restaurante

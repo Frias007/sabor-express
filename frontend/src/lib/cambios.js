@@ -16,5 +16,7 @@ function escuchar(avisar) {
   return () => oyentes.delete(avisar)
 }
 
+export const versionActual = () => version
+
 /** Número que aumenta con cada cambio guardado. */
-export const useVersion = () => useSyncExternalStore(escuchar, () => version)
+export const useVersion = () => useSyncExternalStore(escuchar, versionActual)

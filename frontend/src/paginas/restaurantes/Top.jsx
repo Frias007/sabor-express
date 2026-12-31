@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import AvisoUbicacion from '../../componentes/AvisoUbicacion.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import TarjetaRestaurante from '../../componentes/TarjetaRestaurante.jsx'
 import Volver from '../../componentes/Volver.jsx'
 import { obtenerTop } from '../../lib/api.js'
@@ -10,7 +10,7 @@ import { useConsulta } from '../../lib/useConsulta.js'
 /** Top de lugares mejor valorados (RF-04). */
 export default function Top() {
   const { punto } = useUbicacion()
-  const { datos: top, cargando } = useConsulta(
+  const consulta = useConsulta(
     obtenerTop,
     useMemo(() => ({ punto, cantidad: 5 }), [punto]),
   )
@@ -26,9 +26,9 @@ export default function Top() {
       </p>
       <AvisoUbicacion />
       <h2 className="sr-only">Lista del Top</h2>
-      {cargando && <Cargando />}
+      <Esperando consulta={consulta} />
       <ol className="mt-4 grid gap-3 lg:grid-cols-2">
-        {top?.map((restaurante, posicion) => (
+        {consulta.datos?.map((restaurante, posicion) => (
           <li key={restaurante.id}>
             <TarjetaRestaurante restaurante={restaurante} puesto={posicion + 1} />
           </li>

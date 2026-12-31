@@ -60,7 +60,7 @@ export function momentoEnBarinas(fecha) {
  * Dice si el local está abierto y cuándo cambia.
  *
  * Responde { hoy, abierto, siempre, cambio }. "cambio" es la próxima hora de
- * cierre (si está abierto) o de apertura (si está cerrado): { hora, dia, enDias }.
+ * cierre (si está abierto) o de apertura (si está cerrado): { hora, dia, en_dias }.
  */
 export function estadoDelHorario(filas, fecha = new Date()) {
   const ahora = momentoEnBarinas(fecha)
@@ -78,7 +78,7 @@ export function estadoDelHorario(filas, fecha = new Date()) {
     const enDias = Math.floor((ahora.minutos + faltan) / DIA)
     const horas = String(Math.floor((minuto % DIA) / 60)).padStart(2, '0')
     const minutos = String(minuto % 60).padStart(2, '0')
-    return { hora: `${horas}:${minutos}`, dia: Math.floor(minuto / DIA), enDias }
+    return { hora: `${horas}:${minutos}`, dia: Math.floor(minuto / DIA), en_dias: enDias }
   }
 
   // Minutos que le quedan abierto, contando desde el momento "desde".

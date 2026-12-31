@@ -8,7 +8,7 @@ import {
   cambiarEstadoDelLocal,
   decidirReclamo,
   obtenerRestaurantesPorRevisar,
-} from '../../lib/api.js'
+} from '../../lib/apiDeGestion.js'
 import { enFecha, enTelefono } from '../../lib/formatos.js'
 import { enlaceDePunto } from '../../lib/googleMaps.js'
 import { useConsulta } from '../../lib/useConsulta.js'

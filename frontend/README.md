@@ -2,7 +2,7 @@
 
 Es el mesonero de Sabor Express: lo que la persona ve y toca. Muestra las pantallas, toma el pedido y lo lleva a la ventanilla (la API REST). No guarda datos ni decide reglas; eso lo hace la cocina, en `backend/`.
 
-**Estado:** prototipo navegable con las 16 pantallas de la Figura 20. Usa cinco locales reales de Barinas y datos de ejemplo. Lo que alguien haga en él se queda en su pestaña y se borra al cerrarla. En la Fase 4 este mismo prototipo se conecta con la API ([por qué se hizo así](../docs/decisiones/0002-pantallas-en-react.md)).
+**Estado:** las 16 pantallas de la Figura 20. Inicio, Restaurantes, Recetas y Mi cuenta trabajan con la API: lo que alguien publica se guarda en la base de datos y lo ven los demás. Los paneles de Gestión son una **vista de muestra** con datos de ejemplo hasta que se conecten en el Hilo 10. Las pantallas nacieron como prototipo en React ([por qué se hizo así](../docs/decisiones/0002-pantallas-en-react.md)).
 
 **Sitio en Netlify:** <https://sabor-express-barinas.netlify.app>. Cada pull request tiene además su propia vista previa: `https://deploy-preview-NÚMERO--sabor-express-barinas.netlify.app`.
 
@@ -32,8 +32,30 @@ frontend/
     ├── paginas/         Una pantalla por archivo: restaurantes/, recetas/, cuenta/ y gestion/
     ├── componentes/     Piezas que se repiten (tarjeta, buscador, botón, formulario)
     ├── lib/             La ventanilla (api.js), la sesión y los formatos de precios, horas y textos
-    └── ejemplo/         Cocina de mentira: datos y reglas hasta que exista Django
+    ├── sw.js            El ayudante que deja la app instalada y la abre sin internet
+    └── ejemplo/         Cocina de mentira. Solo la usan los paneles, hasta el Hilo 10
 ```
+
+## Cómo habla con Django
+
+Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con nombre, como `buscarRestaurantes`.
+
+| Archivo de `lib/` | Qué hace |
+|---|---|
+| `api.js` | La ventanilla: una función por cada pedido de la [API REST](../backend/README.md#la-ventanilla-la-api-rest) |
+| `servidor.js` | El camino: envía el pedido con el token, espera y, si el servidor duerme, insiste ([ficha 0009](../docs/decisiones/0009-esperar-al-servidor-e-instalar.md)) |
+| `errores.js` | Traduce los errores de Django: un aviso general o uno por cada campo |
+| `sesionGuardada.js` | Guarda el token en el teléfono ([ficha 0008](../docs/decisiones/0008-donde-vive-el-token.md)) |
+| `useConsulta.js` y `useEnvio.js` | Lo que usa cada pantalla para pedir datos y para guardarlos |
+| `demo.js` | Dice qué locales y qué tasas son inventados. La base de datos no lo sabe |
+
+**Buscar «pizza», paso a paso:** la pantalla llama a `buscarRestaurantes`. `api.js` arma la dirección `/restaurantes?q=pizza` y `servidor.js` la envía. Django busca en PostgreSQL y responde en JSON. React dibuja una tarjeta por cada local.
+
+## Cómo se instala (RNF-03)
+
+- **Android (Chrome):** menú de los tres puntos y «Instalar app» o «Agregar a la pantalla principal».
+- **iPhone (Safari):** botón Compartir y «Agregar a inicio».
+- **Computadora (Chrome o Edge):** el ícono de instalar, a la derecha de la dirección.
 
 ## Direcciones de las pantallas
 
@@ -61,7 +83,7 @@ frontend/
 ## Cómo se comporta en los casos que la ERS no detalla
 
 - **Orden:** gana la mejor nota, redondeada a un decimal. Si empatan, va primero el más cercano. También se puede ordenar por cercanía.
-- **Sin permiso de ubicación:** la distancia se mide desde la Plaza Bolívar de Barinas, y la pantalla dice «del centro». La ubicación solo se pide al tocar el botón y no sale del navegador (RNF-07).
+- **Sin permiso de ubicación:** la distancia se mide desde la Plaza Bolívar de Barinas, y la pantalla dice «del centro». La ubicación solo se pide al tocar el botón. A Django le llega redondeada a una cuadra, solo para medir: no se guarda ni se comparte con nadie (RNF-07).
 - **Local sin reseñas:** dice «Aún sin reseñas» en lugar de mostrar una nota, y no entra al Top. En los resultados cuenta como un 4,0, el punto de partida del promedio bayesiano.
 - **Rango de precio:** usa el precio promedio de los productos disponibles: hasta $10, de $10 a $15 y más de $15.
 - **Moto:** Google Maps no ofrece rutas de moto en Venezuela, así que se abre la ruta de carro.
@@ -76,12 +98,12 @@ frontend/
 - **Tasa del día:** si se registra dos veces el mismo día, se corrige la de hoy en lugar de duplicarla.
 - **Categoría en uso:** no se puede quitar mientras un local o una receta la tenga.
 
-## Cuentas y permisos en el prototipo
+## Cuentas y permisos
 
-- En «Iniciar sesión» hay tres cuentas de ejemplo para entrar de un toque: una usuaria, un dueño y el administrador. Cada una llega a su espacio.
-- **La contraseña no se comprueba ni se guarda.** La pantalla lo avisa. La sesión de verdad la hará Django en la Fase 3.
+- La persona se registra o inicia sesión y Django le entrega un token. La sesión sigue abierta al cerrar la app.
 - Quien no tiene cuenta puede mirar todo. Al tocar algo que la necesita (guardar, reseñar, confirmar visita), la app le invita a entrar y después lo devuelve a donde estaba.
-- Cada panel revisa el rol dos veces: en la pantalla (`SoloPara.jsx`) y en la cocina. La que protege de verdad es la de la cocina, porque lo que está en el navegador se puede cambiar.
+- La pantalla revisa la sesión y el rol (`SoloPara.jsx`), pero la que protege de verdad es la API: lo que está en el navegador se puede cambiar.
+- Las vistas previas de Netlify usan **la misma base de datos** que la app publicada. Para probar reseñas, mejor en un local marcado «Ejemplo».
 
 ## Comandos
 
@@ -90,7 +112,7 @@ Los ejecuta Claude en la nube y Netlify al publicar. No hace falta instalar nada
 | Comando | Para qué |
 |---|---|
 | `npm install` | Descarga las librerías |
-| `npm run dev` | Abre la app mientras se programa |
+| `npm run dev` | Abre la app mientras se programa. Necesita el Django de `backend/` encendido en el puerto 8000 |
 | `npm test` | Ejecuta las pruebas |
 | `npm run lint` | Revisa el código, como un corrector ortográfico |
 | `npm run build` | Prepara los archivos que se publican, en `dist/` |

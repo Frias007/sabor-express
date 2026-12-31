@@ -7,6 +7,7 @@ import {
 } from '@tabler/icons-react'
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
+import AvisoDelServidor from './AvisoDelServidor.jsx'
 
 // Cada sección con el color de su área (docs/diseno/tokens.md).
 const SECCIONES = [
@@ -111,6 +112,7 @@ export default function Marco() {
           />
         </div>
       </header>
+      <AvisoDelServidor />
 
       <main id="contenido" className="mx-auto w-full max-w-6xl grow px-4 pt-4 pb-8 md:pt-8">
         <Outlet />
@@ -118,9 +120,10 @@ export default function Marco() {
 
       <footer className="border-t border-borde bg-superficie">
         <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-tinta-suave">
-          Esto es un prototipo. Los locales marcados «Ejemplo», las reseñas, las personas, las
-          opiniones de las recetas y la tasa del día son inventados. Las fotos de los demás locales
-          son provisionales. Lo que hagas aquí se queda en esta pestaña y se borra al cerrarla.
+          Esto es un prototipo. Los locales marcados «Ejemplo», sus reseñas y la tasa «de ejemplo»
+          son inventados, igual que las primeras opiniones de las recetas y quienes las firman. Las
+          fotos de los demás locales son provisionales. Lo que publiques con tu cuenta sí se guarda
+          y lo puede ver cualquiera.
         </p>
       </footer>
 

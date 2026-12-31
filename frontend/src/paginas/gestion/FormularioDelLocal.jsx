@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { AreaDeTexto, Campo, Casilla, Pildoras } from '../../componentes/Campo.jsx'
 import Formulario from '../../componentes/Formulario.jsx'
-import { obtenerCategorias } from '../../lib/api.js'
+import { obtenerCategorias } from '../../lib/apiDeGestion.js'
 import { enTelefono } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import ElegirPunto from './ElegirPunto.jsx'

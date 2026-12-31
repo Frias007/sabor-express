@@ -1,7 +1,7 @@
 import { IconArrowDown, IconArrowUp, IconCamera, IconTrash } from '@tabler/icons-react'
 import { useState } from 'react'
 import Aviso from '../../componentes/Aviso.jsx'
-import { guardarFotos } from '../../lib/api.js'
+import { guardarFotos } from '../../lib/apiDeGestion.js'
 import { prepararFoto } from '../../lib/fotos.js'
 import { useEnvio } from '../../lib/useEnvio.js'
 

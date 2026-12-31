@@ -13,7 +13,7 @@ import { useSesion } from '../../lib/sesion.js'
  * dirección (?valorar=1): así, quien tuvo que iniciar sesión vuelve directo a él.
  */
 export default function Valorar({ restaurante }) {
-  const { id, nombre, mi_resena, mi_ultima_visita } = restaurante
+  const { id, nombre, es_mio, mi_resena, mi_ultima_visita } = restaurante
   const { usuario } = useSesion()
   const { pathname } = useLocation()
   const [parametros, setParametros] = useSearchParams()
@@ -29,10 +29,19 @@ export default function Valorar({ restaurante }) {
       </Aviso>
     )
   }
-  if (mi_resena) {
+  if (mi_resena || publicada) {
     return (
       <Aviso>
         {publicada ? '¡Gracias! Tu reseña ya está publicada.' : 'Ya dejaste tu reseña de este local.'}
+      </Aviso>
+    )
+  }
+
+  // Así nadie infla su propia nota (ficha 0006). Django también lo rechaza.
+  if (es_mio) {
+    return (
+      <Aviso tipo="nota">
+        Este local es tuyo: puedes responder las reseñas, pero no dejar una.
       </Aviso>
     )
   }

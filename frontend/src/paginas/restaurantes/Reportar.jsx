@@ -11,14 +11,16 @@ const MOTIVOS = [
 ]
 
 /** Reportar una reseña falsa u ofensiva (RF-13). La decide un administrador. */
-export default function Reportar({ resena, alCerrar }) {
+export default function Reportar({ resena, alCerrar, alTerminar }) {
   const envio = useEnvio(reportarResena)
   const [motivo, setMotivo] = useState(null)
   const [detalle, setDetalle] = useState('')
 
   const enviar = async () => {
     const { ok } = await envio.enviar({ resena_id: resena.id, motivo, detalle })
-    if (ok) alCerrar()
+    if (!ok) return
+    alTerminar()
+    alCerrar()
   }
 
   return (

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import { useParams } from 'react-router'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import Volver from '../../componentes/Volver.jsx'
 import { obtenerReceta } from '../../lib/api.js'
 import { useConsulta } from '../../lib/useConsulta.js'
@@ -22,13 +22,12 @@ export function CrearReceta() {
 /** Crear mi versión: una copia editable de otra receta (RF-18, RN-05, Figura 10). */
 export function CrearMiVersion() {
   const id = Number(useParams().id)
-  const { datos: original, cargando } = useConsulta(
+  const consulta = useConsulta(
     obtenerReceta,
     useMemo(() => ({ id }), [id]),
   )
 
-  if (cargando) return <Cargando />
-  if (!original) {
+  if (consulta.error?.estado === 404) {
     return (
       <NoEncontrada
         titulo="No conseguimos esta receta"
@@ -38,6 +37,9 @@ export function CrearMiVersion() {
       />
     )
   }
+  const original = consulta.datos?.id === id ? consulta.datos : null
+  if (!original) return <Esperando consulta={{ ...consulta, cargando: !consulta.error }} />
+
   return (
     <>
       <title>Crear mi versión · Sabor Express</title>

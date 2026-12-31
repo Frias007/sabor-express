@@ -2,7 +2,7 @@ import { createContext, use } from 'react'
 
 export const ContextoSesion = createContext(null)
 
-/** { usuario, cargando }: «usuario» es null cuando navega un visitante. */
+/** { usuario }: «usuario» es null cuando navega un visitante. */
 export const useSesion = () => use(ContextoSesion)
 
 const ESPACIOS = { DUEÑO: '/gestion/dueno', ADMINISTRADOR: '/gestion/administrador' }
