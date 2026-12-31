@@ -8,6 +8,9 @@ const A_LA_VISTA = 7000
 /**
  * «Sabor Express se actualizó», una sola vez por versión (ficha 0010). Va por encima, sin
  * empujar la pantalla: sale y se quita solo, y nadie debe fallar un toque por eso.
+ *
+ * En el teléfono y la tableta va abajo, porque arriba está el buscador fijo, y no toca las
+ * secciones. En la computadora va debajo del encabezado.
  */
 export default function AvisoDeActualizada() {
   const [visible, setVisible] = useState(false)
@@ -29,7 +32,7 @@ export default function AvisoDeActualizada() {
   return (
     <div
       role="status"
-      className="pointer-events-none fixed inset-x-4 top-[calc(var(--orilla-arriba)+0.375rem)] z-50 flex justify-center md:top-18"
+      className="pointer-events-none fixed inset-x-4 bottom-[calc(4.75rem+var(--orilla-abajo))] z-50 flex justify-center md:bottom-6 lg:top-18 lg:bottom-auto"
     >
       {visible && (
         <div

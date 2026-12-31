@@ -101,6 +101,7 @@ Todas las filas tienen además pruebas automáticas de la API, en `backend/`.
 | En el Inicio solo se veían tres locales, y sus tipos de comida no se parecían a los de Recetas (lo pidió Jhonny) | Se ven todos al entrar, con «Todos», «Top» y los tipos de comida en los mismos botones que Recetas ([ficha 0011](../decisiones/0011-restaurantes-en-el-inicio.md)) |
 | Para cambiar de tipo de comida había que subir hasta arriba (lo pidió Jhonny) | El buscador y los tipos de comida se quedan fijos al bajar, en Inicio, Restaurantes y Recetas ([ficha 0013](../decisiones/0013-barra-fija-al-bajar.md)) |
 | Después de «Actualizar», nada decía si había funcionado (lo pidió Jhonny) | Sale «Sabor Express se actualizó ✓». Se probó con el botón, con la app cerrada de fondo, en la primera visita y sin internet |
+| En el teléfono, ese aviso tapaba parte del buscador fijo al bajar (lo vio Jhonny) | Sale abajo, encima de la barra de secciones. Se midió a 360 px y con la orilla de un iPhone: no toca el buscador ni los botones |
 | Sin internet, la app podía abrir la versión anterior | Abre la última que se guardó |
 | Los paneles no tenían cómo volver a «Mi cuenta» (lo vio Jhonny) | Tienen «← Volver» |
 | El texto de ayuda del buscador se cortaba a 360 px | Es más corto y cabe |
