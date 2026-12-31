@@ -6,9 +6,9 @@ import Boton from '../../componentes/Boton.jsx'
 import BotonConCuenta from '../../componentes/BotonConCuenta.jsx'
 import Buscador from '../../componentes/Buscador.jsx'
 import { Esperando } from '../../componentes/Datos.jsx'
+import Pildoras from '../../componentes/Pildoras.jsx'
 import TarjetaReceta from '../../componentes/TarjetaReceta.jsx'
 import { buscarRecetas, obtenerCategoriasDeReceta } from '../../lib/api.js'
-import { AREAS } from '../../lib/areas.js'
 import { conCambio } from '../../lib/filtros.js'
 import { contar } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
@@ -68,27 +68,16 @@ export default function Recetas() {
           titulo="¿Qué tienes en casa?"
           texto="Marca tus ingredientes y te decimos qué puedes preparar."
         />
-        <div
-          role="group"
-          aria-label="Categorías"
-          className="sin-barra -mx-4 flex gap-2 overflow-x-auto px-4 py-1"
-        >
-          {[{ id: null, nombre: 'Todas' }, ...categorias].map(({ id, nombre }) => (
-            <button
-              key={nombre}
-              type="button"
-              aria-pressed={categoria === id}
-              onClick={() => cambiar('categoria', id)}
-              className={`min-h-11 shrink-0 rounded-full border px-4 text-sm font-medium ${
-                categoria === id
-                  ? `${AREAS.recetas.borde} ${AREAS.recetas.fuerte}`
-                  : 'border-borde-campo bg-white'
-              }`}
-            >
-              {nombre}
-            </button>
-          ))}
-        </div>
+        <Pildoras
+          etiqueta="Categorías"
+          area="recetas"
+          opciones={[
+            { valor: null, nombre: 'Todas' },
+            ...categorias.map(({ id, nombre }) => ({ valor: id, nombre })),
+          ]}
+          elegida={categoria}
+          alElegir={(id) => cambiar('categoria', id)}
+        />
 
         <p role="status" className="font-semibold">
           {atrasados ? 'Buscando…' : recetas && contar(recetas.length, 'receta')}

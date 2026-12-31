@@ -5,6 +5,7 @@ import AvisoUbicacion from '../../componentes/AvisoUbicacion.jsx'
 import Buscador from '../../componentes/Buscador.jsx'
 import { Esperando } from '../../componentes/Datos.jsx'
 import Hoja from '../../componentes/Hoja.jsx'
+import { Pildora } from '../../componentes/Pildoras.jsx'
 import TarjetaRestaurante from '../../componentes/TarjetaRestaurante.jsx'
 import { buscarRestaurantes, obtenerCategoriasConLocales } from '../../lib/api.js'
 import {
@@ -18,21 +19,6 @@ import { contar } from '../../lib/formatos.js'
 import { useUbicacion } from '../../lib/ubicacion.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import PanelDeFiltros from './PanelDeFiltros.jsx'
-
-function Chip({ activo, onClick, children }) {
-  return (
-    <button
-      type="button"
-      aria-pressed={activo}
-      onClick={onClick}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full border px-4 text-sm font-medium ${
-        activo ? 'border-marca bg-marca text-white' : 'border-borde-campo bg-white'
-      }`}
-    >
-      {children}
-    </button>
-  )
-}
 
 function Vista({ enCuadricula, cambiar }) {
   const boton = (activa) =>
@@ -141,23 +127,23 @@ export default function Resultados() {
           />
 
           <div className="sin-barra -mx-4 flex gap-2 overflow-x-auto px-4 py-1 lg:hidden">
-            <Chip activo={activos > 0} onClick={() => setHojaAbierta(true)}>
+            <Pildora activa={activos > 0} onClick={() => setHojaAbierta(true)}>
               <IconAdjustmentsHorizontal size={18} aria-hidden />
               Filtros{activos > 0 && ` (${activos})`}
-            </Chip>
+            </Pildora>
             {tipo && (
-              <Chip activo onClick={() => cambiar('categoria', null)}>
+              <Pildora activa onClick={() => cambiar('categoria', null)}>
                 {tipo.nombre}
                 <IconX size={16} aria-hidden />
                 <span className="sr-only">, quitar este filtro</span>
-              </Chip>
+              </Pildora>
             )}
-            <Chip activo={filtros.abierto} onClick={() => cambiar('abierto', !filtros.abierto)}>
+            <Pildora activa={filtros.abierto} onClick={() => cambiar('abierto', !filtros.abierto)}>
               Abierto ahora
-            </Chip>
-            <Chip activo={filtros.delivery} onClick={() => cambiar('delivery', !filtros.delivery)}>
+            </Pildora>
+            <Pildora activa={filtros.delivery} onClick={() => cambiar('delivery', !filtros.delivery)}>
               Delivery
-            </Chip>
+            </Pildora>
           </div>
 
           <AvisoUbicacion />
