@@ -9,6 +9,7 @@ from rest_framework.decorators import api_view
 from rest_framework.exceptions import NotFound
 from rest_framework.response import Response
 
+from config.pedidos import leer
 from ubicacion.punto import PedidoConPunto
 
 from .busqueda import buscar_restaurantes, top_de_lugares
@@ -22,13 +23,6 @@ from .serializadores import (
     RestauranteResumido,
     TasaSerializador,
 )
-
-
-def leer(Pedido, request):
-    """Revisa los datos de la dirección. Si algo no vale, responde 400 y dice qué (RNF-08)."""
-    pedido = Pedido(data=request.query_params)
-    pedido.is_valid(raise_exception=True)
-    return pedido.validated_data
 
 
 def el_restaurante(consulta, id):
@@ -60,7 +54,11 @@ def perfil(request, id):
     """GET /restaurantes/15: perfil, menú y distancia (RF-05, RF-06 y RF-08, Figura 18)."""
     punto = leer(PedidoConPunto, request)["punto"]
     restaurante = el_restaurante(Restaurante.objects.con_resumen(punto), id)
-    contexto = {"ahora": timezone.now(), "tasa": TasaCambio.objects.vigente()}
+    contexto = {
+        "ahora": timezone.now(),
+        "tasa": TasaCambio.objects.vigente(),
+        "usuario": request.user,
+    }
     return Response(RestauranteCompleto(restaurante, context=contexto).data)
 
 

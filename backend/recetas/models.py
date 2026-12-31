@@ -2,9 +2,9 @@
 
 from django.conf import settings
 from django.db import models
-from django.db.models import Q
+from django.db.models import Count, Exists, OuterRef, Prefetch, Q, Sum, Value
 
-from resenas.valoracion import PROMEDIO_DE_PARTIDA
+from resenas.valoracion import PROMEDIO_DE_PARTIDA, promedio_bayesiano
 
 
 class CategoriaReceta(models.Model):
@@ -33,6 +33,26 @@ class Ingrediente(models.Model):
         return self.nombre
 
 
+class RecetaQuerySet(models.QuerySet):
+    def con_resumen(self, usuario):
+        """Trae de una vez el autor, las categorías, cuántas opiniones hay y si la guardó."""
+        guardada = Value(False)
+        if usuario.is_authenticated:
+            guardada = Exists(RecetaGuardada.objects.filter(usuario=usuario, receta=OuterRef("pk")))
+        return (
+            self.select_related("autor")
+            .annotate(total_valoraciones=Count("valoraciones"), guardada=guardada)
+            .prefetch_related(Prefetch("categorias", CategoriaReceta.objects.order_by("id")))
+        )
+
+    def con_ingredientes(self):
+        """Trae también los ingredientes, con la sal, el agua y el aceite al final."""
+        filas = RecetaIngrediente.objects.select_related("ingrediente")
+        return self.prefetch_related(
+            Prefetch("ingredientes", filas.order_by("ingrediente__es_basico", "ingrediente_id"))
+        )
+
+
 class Receta(models.Model):
     """Una receta. Cada paso de la preparación va en su propia línea."""
 
@@ -58,6 +78,8 @@ class Receta(models.Model):
         settings.AUTH_USER_MODEL, through="RecetaGuardada", related_name="recetas_guardadas"
     )
 
+    objects = RecetaQuerySet.as_manager()
+
     class Meta:
         db_table = "receta"
         constraints = [
@@ -69,6 +91,12 @@ class Receta(models.Model):
 
     def __str__(self):
         return self.nombre
+
+    def recalcular_valoracion(self):
+        """Guarda la nota justa con todas sus opiniones (RF-15 y RF-17)."""
+        total = self.valoraciones.aggregate(suma=Sum("estrellas", default=0), cuantas=Count("pk"))
+        self.valoracion = promedio_bayesiano(total["suma"], total["cuantas"])
+        self.save(update_fields=["valoracion"])
 
 
 class Unidad(models.TextChoices):

@@ -9,10 +9,11 @@ from io import StringIO
 from unittest.mock import patch
 
 from django.core.management import call_command
-from django.test import SimpleTestCase, TestCase
+from django.test import Client, SimpleTestCase, TestCase
 
 from resenas.models import EstadoResena, Resena
 from usuarios.models import Region, Usuario
+from usuarios.sesion import abrir_sesion
 
 from .busqueda import palabras
 from .horario import estado_del_horario
@@ -36,6 +37,11 @@ class ConDemo(TestCase):
     @classmethod
     def setUpTestData(cls):
         call_command("cargar_demo", stdout=StringIO())
+
+    def como(self, correo):
+        """El navegador de una persona de la demo, con su sesión ya iniciada."""
+        token = abrir_sesion(Usuario.objects.get(correo=correo))
+        return Client(headers={"authorization": f"Token {token}"})
 
     def pedir(self, direccion, ahora=VIERNES_7PM, **datos):
         with patch("restaurantes.vistas.timezone.now", return_value=ahora):
@@ -296,9 +302,11 @@ class PerfilTest(ConDemo):
         )
 
     def test_son_consultas_no_se_puede_escribir(self):
-        for direccion in ("", "/top", "/1", "/1/resenas"):
+        maria = self.como("maria@example.com")
+        for direccion in ("", "/top", "/1"):
             with self.subTest(direccion=direccion):
-                self.assertEqual(self.client.post(f"/restaurantes{direccion}").status_code, 405)
+                self.assertEqual(self.client.post(f"/restaurantes{direccion}").status_code, 401)
+                self.assertEqual(maria.post(f"/restaurantes{direccion}").status_code, 405)
 
 
 class PrecioEnBolivaresTest(SimpleTestCase):

@@ -10,10 +10,11 @@ No cubre funciones de la app. Apoya el orden del proyecto (RNF-10) y explica lo 
 | [0002](0002-pantallas-en-react.md) | Las pantallas se construyen primero en React y después se pasan a Figma | Aceptada al unir el PR del Hilo 2 |
 | [0003](0003-modelo-de-datos.md) | Los datos que faltaban y cómo quedó el modelo | Aceptada al unir el PR del Hilo 4 |
 | [0004](0004-api-de-restaurantes-y-cors.md) | Cómo responde la API y qué páginas pueden usarla (CORS) | Aceptada al unir el PR del Hilo 6 |
+| [0005](0005-sesion-con-token.md) | La sesión con token, por qué no cookies y el límite de intentos | Aceptada al unir el PR del Hilo 7 |
 
 ## Cómo agregar una ficha
 
-1. Crea un archivo con el número siguiente y un nombre corto, por ejemplo `0005-nombre-de-la-decision.md`.
+1. Crea un archivo con el número siguiente y un nombre corto, por ejemplo `0006-nombre-de-la-decision.md`.
 2. Escribe cuatro partes: **contexto** (el problema), **decisión** (qué elegimos), **por qué y qué descartamos**, y **consecuencias** (lo bueno y lo que hay que cuidar).
 3. Agrégala a la tabla de arriba.
 

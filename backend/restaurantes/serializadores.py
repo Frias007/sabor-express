@@ -2,7 +2,10 @@
 
 from rest_framework import serializers
 
+from resenas.models import Resena, Visita
+from resenas.serializadores import MiResenaSerializador, VisitaSerializador
 from ubicacion.punto import PedidoConPunto
+from usuarios.models import Favorito
 
 from .busqueda import RANGOS_DE_PRECIO
 from .models import (
@@ -140,11 +143,17 @@ class RestauranteEncontrado(RestauranteResumido):
 
 
 class RestauranteCompleto(RestauranteResumido):
-    """El perfil: la tarjeta más la descripción, el contacto, el horario y el menú (RF-05)."""
+    """El perfil: la tarjeta más la descripción, el contacto, el horario y el menú (RF-05).
+
+    Los tres últimos datos dependen de quién pregunta. Para un visitante van vacíos.
+    """
 
     horarios = HorarioSerializador(many=True)
     productos = PlatoConBolivaresSerializador(many=True)
     conteo_estrellas = serializers.DictField()
+    es_favorito = serializers.SerializerMethodField()
+    mi_ultima_visita = serializers.SerializerMethodField()
+    mi_resena = serializers.SerializerMethodField()
 
     class Meta(RestauranteResumido.Meta):
         fields = [
@@ -155,4 +164,26 @@ class RestauranteCompleto(RestauranteResumido):
             "horarios",
             "conteo_estrellas",
             "productos",
+            "es_favorito",
+            "mi_ultima_visita",
+            "mi_resena",
         ]
+
+    def mias(self, modelo, restaurante):
+        """Las filas de esa tabla que unen a la persona con este local."""
+        usuario = self.context["usuario"]
+        if not usuario.is_authenticated:
+            return modelo.objects.none()
+        return modelo.objects.filter(usuario=usuario, restaurante=restaurante)
+
+    def get_es_favorito(self, restaurante):
+        return self.mias(Favorito, restaurante).exists()
+
+    def get_mi_ultima_visita(self, restaurante):
+        visita = self.mias(Visita, restaurante).filter(confirmada=True).order_by("-fecha").first()
+        return VisitaSerializador(visita).data["fecha"] if visita else None
+
+    def get_mi_resena(self, restaurante):
+        # También si está oculta: su autor debe saber por qué ya no la ve en la lista.
+        resena = self.mias(Resena, restaurante).first()
+        return MiResenaSerializador(resena).data if resena else None

@@ -1,6 +1,6 @@
 # recetas · Recetas e ingredientes
 
-Aquí irán las recetas para cocinar en casa y la búsqueda por los ingredientes que la persona tiene. No son las recetas de los restaurantes.
+Aquí están las recetas para cocinar en casa y la búsqueda por los ingredientes que la persona tiene (RF-15 a RF-18). No son las recetas de los restaurantes. Las direcciones están en el [README del backend](../README.md#la-ventanilla-la-api-rest).
 
 ## Requisitos que cubre
 
@@ -10,6 +10,14 @@ Aquí irán las recetas para cocinar en casa y la búsqueda por los ingredientes
 | RF-16 | Buscar por ingredientes: con 2 faltantes o menos, primero las completas, y decir qué falta | Must |
 | RF-17 | Crear, publicar, guardar, valorar y comentar recetas | Should |
 | RF-18 | Crear una versión propia de otra receta, sin tocar la original | Could |
+
+## Cómo decide
+
+- **Buscar por nombre (`busqueda.py`):** igual que en los restaurantes, no importan los acentos, las mayúsculas ni la «s» final. Si dos recetas empatan en nota, va primero la que tiene más opiniones.
+- **Buscar por ingredientes:** primero las que tienen menos faltantes. Si empatan, la que usa más de lo que la persona marcó, y después la mejor valorada.
+- **Publicar (`publicar.py`):** se guarda la receta con todas sus filas, o nada. «Huevos» y «huevo» son el mismo ingrediente; uno nuevo se agrega a la lista.
+- **La nota:** se recalcula cada vez que alguien valora y se guarda en `receta.valoracion`.
+- **«Típica»** solo la marca el administrador (RF-24).
 
 ## Reglas y figuras
 
