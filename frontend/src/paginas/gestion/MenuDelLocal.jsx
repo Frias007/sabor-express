@@ -9,6 +9,7 @@ import Hoja from '../../componentes/Hoja.jsx'
 import { guardarPlato, quitarPlato } from '../../lib/api.js'
 import { enBolivares, enDolares } from '../../lib/formatos.js'
 import { useEnvio } from '../../lib/useEnvio.js'
+import { useGuardado } from '../../lib/useGuardado.js'
 
 const PLATO_NUEVO = { nombre: '', precio_usd: '', disponible: true }
 
@@ -17,6 +18,8 @@ function FormularioDePlato({ plato, restaurante_id, alCerrar, alQuitar }) {
   const [nombre, setNombre] = useState(plato.nombre)
   const [precio, setPrecio] = useState(plato.precio_usd.replace('.', ','))
   const [disponible, setDisponible] = useState(plato.disponible)
+
+  const { comparar } = useGuardado([nombre, precio, disponible], Boolean(plato.id))
 
   const guardar = async () => {
     const { ok } = await envio.enviar({
@@ -31,7 +34,13 @@ function FormularioDePlato({ plato, restaurante_id, alCerrar, alQuitar }) {
 
   return (
     <Hoja titulo={plato.id ? 'Editar plato' : 'Agregar plato'} alCerrar={alCerrar}>
-      <Formulario envio={envio} alEnviar={guardar} boton="Guardar plato" area="gestion">
+      <Formulario
+        envio={envio}
+        alEnviar={guardar}
+        boton="Guardar plato"
+        area="gestion"
+        guardado={comparar([nombre, precio, disponible])}
+      >
         <Campo
           etiqueta="Nombre del plato"
           maxLength={120}

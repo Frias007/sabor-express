@@ -41,6 +41,10 @@ export function enFecha(fecha) {
   )
 }
 
+/** La fecha de hoy en Venezuela, «2026-12-31», como la guarda Django. */
+export const hoyEnVenezuela = () =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas' }).format(new Date())
+
 /** «+58 273-5526335» → «0273-5526335», como se marca dentro del país. */
 export const enTelefono = (telefono) => telefono.replace(/^\+58\s*/, '0')
 

@@ -4,6 +4,7 @@ import Formulario from '../../componentes/Formulario.jsx'
 import { obtenerCategorias } from '../../lib/api.js'
 import { enTelefono } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
+import { useGuardado } from '../../lib/useGuardado.js'
 import ElegirPunto from './ElegirPunto.jsx'
 
 const EN_BLANCO = {
@@ -29,19 +30,35 @@ function desdeElLocal(local) {
   }
 }
 
-/** Datos de un local: sirve para registrarlo (RF-19) y para actualizarlo (RF-20). */
+// Desmarcar y volver a marcar un tipo de comida cambia el orden, pero no es un cambio.
+const enOrden = (datos) => ({ ...datos, categorias: datos.categorias.toSorted((a, b) => a - b) })
+
+/**
+ * Datos de un local: sirve para registrarlo (RF-19) y para actualizarlo (RF-20). «alEnviar»
+ * responde si se guardó.
+ */
 export default function FormularioDelLocal({ local, envio, alEnviar, boton }) {
   const [datos, setDatos] = useState(() => (local ? desdeElLocal(local) : EN_BLANCO))
+  const { comparar, anotar } = useGuardado(enOrden(datos))
   const { datos: categorias = [] } = useConsulta(obtenerCategorias)
   const cambiar = (campo) => (valor) => setDatos((actuales) => ({ ...actuales, [campo]: valor }))
   const { errores } = envio
   const nombreFijo = local?.estado === 'ACTIVO' || local?.estado === 'SUSPENDIDO'
 
+  // Uno nuevo se envía una sola vez. Y uno rechazado se puede enviar otra vez a revisión sin
+  // tocar estos datos, porque quizás lo que faltaba era una foto o el menú.
+  const conEstado = local && local.estado !== 'RECHAZADO'
+
+  const enviar = async () => {
+    if (await alEnviar(datos)) anotar(enOrden(datos))
+  }
+
   return (
     <Formulario
       envio={envio}
-      alEnviar={() => alEnviar(datos)}
+      alEnviar={enviar}
       boton={boton}
+      guardado={conEstado ? comparar(enOrden(datos)) : undefined}
       area="gestion"
       className="grid max-w-2xl gap-5"
     >

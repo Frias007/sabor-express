@@ -47,6 +47,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 | `sesionGuardada.js` | Guarda el token en el teléfono ([ficha 0008](../docs/decisiones/0008-donde-vive-el-token.md)) |
 | `useConsulta.js` y `useEnvio.js` | Lo que usa cada pantalla para pedir datos y para guardarlos |
 | `fotos.js` | Achica la foto antes de enviarla y le quita los datos escondidos, como el lugar donde se tomó |
+| `useGuardado.js` | Sabe si un formulario tiene cambios y qué debe decir su botón |
 | `demo.js` | Dice qué locales y qué tasas son inventados. La base de datos no lo sabe |
 
 **Buscar «pizza», paso a paso:** la pantalla llama a `buscarRestaurantes`. `api.js` arma la dirección `/restaurantes?q=pizza` y `servidor.js` la envía. Django busca en PostgreSQL y responde en JSON. React dibuja una tarjeta por cada local.
@@ -95,6 +96,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - **Recetas sin foto:** la tabla `receta` de la Figura 24 no tiene ese campo. Cada categoría se muestra con un ícono.
 - **Ingrediente que no está en la lista:** quien publica una receta lo escribe y se suma. Si ya existe con otro acento o en plural, se usa el que había.
 - **Quién pasa a ser dueño:** la cuenta cambia a dueño al enviar el registro o el reclamo. El local no se publica hasta que el administrador lo aprueba. Si lo que reclama ya está publicado, sigue visible mientras tanto.
+- **Botón de guardar en los paneles:** dice «Guardado ✓» y está apagado si no hay cambios, se activa al cambiar algo y dice «Guardando…» mientras guarda. En algo nuevo, como un plato por agregar, espera apagado con su propio nombre. Un local rechazado siempre se puede enviar otra vez a revisión.
 - **Reclamar un local:** la persona escribe cómo se puede comprobar que es suyo. Ese mensaje y su correo los ve solo el administrador.
 - **Quitar una foto o un plato:** la app pregunta antes, porque no se puede deshacer.
 - **Dos administradores a la vez:** si otro decidió primero, la app lo dice y pone la lista al día.

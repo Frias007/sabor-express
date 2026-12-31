@@ -17,9 +17,10 @@ import {
   quitarCategoria,
   registrarTasa,
 } from '../../lib/api.js'
-import { contar, enBolivares, enFecha } from '../../lib/formatos.js'
+import { contar, enBolivares, enFecha, hoyEnVenezuela } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import { useEnvio } from '../../lib/useEnvio.js'
+import { useGuardado } from '../../lib/useGuardado.js'
 
 function Tarjeta({ titulo, texto, boton, children }) {
   return (
@@ -66,13 +67,20 @@ function BotonEditar({ nombre, onClick }) {
 function HojaDeCampos({ titulo, campos, inicial, accion, alCerrar, children }) {
   const envio = useEnvio(accion)
   const [datos, setDatos] = useState(inicial)
+  const { comparar } = useGuardado(inicial, Boolean(inicial.id))
   const guardar = async () => {
     const { ok } = await envio.enviar(datos)
     if (ok) alCerrar()
   }
   return (
     <Hoja titulo={titulo} alCerrar={alCerrar}>
-      <Formulario envio={envio} alEnviar={guardar} boton="Guardar" area="gestion">
+      <Formulario
+        envio={envio}
+        alEnviar={guardar}
+        boton="Guardar"
+        area="gestion"
+        guardado={comparar(datos)}
+      >
         {campos.map(({ nombre, ...campo }) => (
           <Campo
             key={nombre}
@@ -115,7 +123,14 @@ function TasaDelDia() {
           dólar
         </p>
       )}
-      <Formulario envio={envio} alEnviar={registrar} boton="Registrar tasa de hoy" area="gestion">
+      <Formulario
+        envio={envio}
+        alEnviar={registrar}
+        boton="Registrar tasa de hoy"
+        area="gestion"
+        // El campo empieza vacío: escribir algo es el cambio. «Guardado» es si la de hoy ya está.
+        guardado={{ hayCambios: valor.trim() !== '', existe: tasas[0]?.fecha === hoyEnVenezuela() }}
+      >
         <Campo
           etiqueta="Bolívares por un dólar"
           inputMode="decimal"
@@ -125,7 +140,7 @@ function TasaDelDia() {
           error={envio.errores.valor_bs}
         />
       </Formulario>
-      {guardada && <Aviso className="mt-3">Listo, los precios en bolívares ya cambiaron.</Aviso>}
+      {guardada && valor === '' && <Aviso className="mt-3">Listo, los precios en bolívares ya cambiaron.</Aviso>}
       <h3 className="mt-5 mb-1 font-semibold">Últimas tasas</h3>
       <ul className="divide-y divide-borde text-sm">
         {tasas.slice(0, 5).map((tasa) => (

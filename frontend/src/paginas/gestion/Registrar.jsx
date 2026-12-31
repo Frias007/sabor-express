@@ -120,6 +120,7 @@ export default function Registrar() {
   const registrar = async (datos) => {
     const { ok, datos: creado } = await envio.enviar(datos)
     if (ok) navegar(`/gestion/dueno?local=${creado.id}`, { replace: true })
+    return ok
   }
 
   return (
