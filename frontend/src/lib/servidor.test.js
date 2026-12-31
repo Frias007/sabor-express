@@ -298,7 +298,7 @@ describe('los paneles de gestión (RF-19 a RF-24)', () => {
   })
 
   it('si falla el servicio de las fotos lo dice, en vez de creer que Render duerme', async () => {
-    const detail = 'Por ahora no se pueden subir fotos. Inténtalo más tarde.'
+    const detail = 'Por ahora no se pueden subir fotos. Inténtalo otra vez en un rato.'
     respuestas = [despierto, json(503, { detail })]
     await expect(api.subirFoto({ restaurante_id: 7, foto: new Blob(['x']) })).rejects.toThrow(detail)
   })

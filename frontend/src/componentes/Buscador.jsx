@@ -9,7 +9,7 @@ export default function Buscador({
   alBorrar,
   area = 'marca',
   etiqueta = 'Busca un plato, un local o un tipo de comida',
-  ejemplo = 'Pizza, pabellón, arepas…',
+  ejemplo = 'Pizza, pabellón…',
 }) {
   const [texto, setTexto] = useState(inicial)
   const id = useId()

@@ -3,6 +3,7 @@
 Aquí están las decisiones sobre cómo se ve Sabor Express.
 
 - [tokens.md](tokens.md): colores, letra, esquinas, espacios y sombra.
+- [textos.md](textos.md): el tono, las palabras de cada cosa, los botones y los errores.
 
 En la Fase 1 las pantallas se construyen con estos tokens, siguiendo el mapa de navegación de la Figura 20.
 

@@ -1,5 +1,6 @@
 import { Outlet } from 'react-router'
 import Pestanas from '../../componentes/Pestanas.jsx'
+import Volver from '../../componentes/Volver.jsx'
 import { obtenerResenasReportadas, obtenerRestaurantesPorRevisar } from '../../lib/api.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 
@@ -16,7 +17,8 @@ export default function PanelAdministrador() {
   return (
     <>
       <title>Panel del administrador · Sabor Express</title>
-      <h1 className="text-2xl font-semibold">Panel del administrador</h1>
+      <Volver destino="/cuenta" siempre />
+      <h1 className="mt-1 text-2xl font-semibold">Panel del administrador</h1>
       <Pestanas
         etiqueta="Partes del panel"
         area="gestion"

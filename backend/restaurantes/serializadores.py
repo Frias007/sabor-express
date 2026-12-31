@@ -124,7 +124,7 @@ class PedidoDeHorario(serializers.Serializer):
 
 class PedidoDePlato(serializers.Serializer):
     nombre = Texto(max_length=120, si_falta="Escribe el nombre del plato.")
-    precio_usd = Precio(aviso="Escribe un precio mayor que cero, como 8 o 7.50.")
+    precio_usd = Precio(aviso="Escribe un precio mayor que cero, como 8 o 7,50.")
     disponible = serializers.BooleanField(default=True)
 
 

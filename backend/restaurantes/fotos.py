@@ -43,7 +43,7 @@ def subir_foto(restaurante_id, archivo):
     """Guarda la foto en Cloudinary y responde su dirección."""
     if not clave_lista():
         registro.error("Falta CLOUDINARY_URL o está mal escrita. Está explicada en .env.example.")
-        raise NoDisponible("Por ahora no se pueden subir fotos. Inténtalo más tarde.")
+        raise NoDisponible("Por ahora no se pueden subir fotos. Inténtalo otra vez en un rato.")
     # Se importa aquí porque la librería lee la clave al cargarse y, si está mal escrita, falla:
     # así no tumba el resto de la API.
     from cloudinary import exceptions, uploader
@@ -62,7 +62,7 @@ def subir_foto(restaurante_id, archivo):
         raise Rechazado("No pudimos abrir esa foto. Prueba con otra, en JPG o PNG.") from None
     except exceptions.Error as error:
         registro.error("Cloudinary no guardó una foto: %s", error)
-        raise NoDisponible("No pudimos guardar la foto. Inténtalo en un rato.") from None
+        raise NoDisponible("No pudimos guardar la foto. Inténtalo otra vez en un rato.") from None
     return guardada["secure_url"]
 
 

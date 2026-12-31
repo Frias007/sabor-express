@@ -8,6 +8,7 @@ import {
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import AvisoDelServidor from './AvisoDelServidor.jsx'
+import AvisoDeVersion from './AvisoDeVersion.jsx'
 
 // Cada sección con el color de su área (docs/diseno/tokens.md).
 const SECCIONES = [
@@ -112,7 +113,11 @@ export default function Marco() {
           />
         </div>
       </header>
-      <AvisoDelServidor />
+      {/* Los avisos se quedan a la vista aunque se baje por la pantalla. */}
+      <div className="sticky top-0 z-40 md:top-16">
+        <AvisoDeVersion />
+        <AvisoDelServidor />
+      </div>
 
       <main id="contenido" className="mx-auto w-full max-w-6xl grow px-4 pt-4 pb-8 md:pt-8">
         <Outlet />

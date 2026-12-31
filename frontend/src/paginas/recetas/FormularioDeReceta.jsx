@@ -62,7 +62,7 @@ function Ingredientes({ filas, cambiar, error }) {
         {filas.map((fila, posicion) => (
           <li
             key={posicion}
-            className="grid grid-cols-[5rem_1fr_auto] gap-2 rounded-campo bg-superficie p-3 sm:grid-cols-[2fr_1fr_1fr_auto]"
+            className="grid grid-cols-[5rem_1fr_auto] gap-2 rounded-campo bg-superficie p-3 sm:grid-cols-[2fr_1fr_9.5rem_auto]"
           >
             <Campo
               etiqueta={<>Ingrediente<span className="sr-only"> {posicion + 1}</span></>}

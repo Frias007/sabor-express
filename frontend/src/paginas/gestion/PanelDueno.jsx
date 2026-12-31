@@ -5,6 +5,7 @@ import Boton from '../../componentes/Boton.jsx'
 import { Lista } from '../../componentes/Campo.jsx'
 import { Esperando } from '../../componentes/Datos.jsx'
 import Pestanas from '../../componentes/Pestanas.jsx'
+import Volver from '../../componentes/Volver.jsx'
 import { obtenerMisLocales } from '../../lib/api.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import EstadoDelRegistro from './EstadoDelRegistro.jsx'
@@ -49,7 +50,8 @@ export default function PanelDueno() {
   return (
     <>
       <title>Panel del dueño · Sabor Express</title>
-      <div className="flex flex-wrap items-center justify-between gap-x-4">
+      <Volver destino="/cuenta" siempre />
+      <div className="mt-1 flex flex-wrap items-center justify-between gap-x-4">
         <h1 className="text-2xl font-semibold">Panel del dueño</h1>
         <Boton
           area="gestion"
@@ -58,7 +60,7 @@ export default function PanelDueno() {
           a="/gestion/registrar"
           className="-mx-2"
         >
-          Sumar otro local
+          Agregar otro local
         </Boton>
       </div>
 

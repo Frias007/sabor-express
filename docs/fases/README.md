@@ -17,12 +17,12 @@
 | **2 · Base de datos y modelos** | Tablas de las Figuras 22 a 24 en Supabase y backend publicado en Render | 26 y 27 dic | Terminada |
 | **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 26 al 31 dic | Terminada |
 | **4 · Frontend PWA** | Pantallas conectadas con la API y app instalable | 31 dic | Terminada |
-| **5 · Participación y gestión** | Paneles del dueño y del administrador, y moderación | 31 dic | En revisión |
-| **6 · Pruebas** | Pruebas, matriz de trazabilidad y correcciones | 2 ene | Pendiente |
-| **7 · Publicación** | Publicación final con datos reales y código QR | 2 y 3 ene | Pendiente |
+| **5 · Participación y gestión** | Paneles del dueño y del administrador, y moderación | 31 dic | Terminada |
+| **6 · Pruebas** | Pruebas, matriz de trazabilidad y correcciones | 31 dic | En revisión |
+| **7 · Publicación** | Publicación final con datos reales y código QR | 31 dic al 3 ene | En revisión |
 | **8 · Presentación final** | Entregas 4 y 5, guía de defensa, ensayo y presentación | 4 al 7 ene | Pendiente |
 
-La **matriz de trazabilidad** es una tabla que une cada requisito con la figura de donde viene y la prueba que lo comprueba.
+La **matriz de trazabilidad** es una tabla que une cada requisito con la figura de donde viene y la prueba que lo comprueba. Está en [docs/pruebas](../pruebas/README.md).
 
 ## Requisitos por fase
 
@@ -44,9 +44,9 @@ La **matriz de trazabilidad** es una tabla que une cada requisito con la figura 
 | Vie 25 dic | Fase 0: estructura del repositorio. Arranque de la Fase 1 |
 | Sáb 26 | Fase 1: revisión y ajustes, con vista previa en Netlify. Arranque de la Fase 2 (reanudar Supabase) |
 | Dom 27 | Fase 2: modelos y tablas, backend publicado en Render. Fase 3: RF-01 a RF-09 |
-| Jue 31 | Fase 3: RF-10 a RF-25. Fase 4: restaurantes, cuenta, reseñas y recetas conectadas; app instalable. Fase 5, adelantada: paneles y moderación |
+| Jue 31 | Fase 3: RF-10 a RF-25. Fase 4: restaurantes, cuenta, reseñas y recetas conectadas; app instalable. Fases 5 y 6, adelantadas: paneles, moderación y recorridos completos |
 | Vie 1 ene | Descanso |
-| Sáb 2 | Fases 6 y 7: recorridos completos, correcciones, publicación y QR |
+| Sáb 2 | Lo que falta comprobar: probar con personas e instalar en Android y en computadora |
 | Dom 3 | Fotos propias, revisión de las recetas y últimas correcciones |
 | Lun 4 | App lista. Pantallas en Figma y documento de la Entrega 4 |
 | Mar 5 | Entrega 4. Documento de la Entrega 5 |
@@ -88,13 +88,13 @@ Las direcciones de la API están en el [README del backend](../../backend/README
 
 ## Hilos de las Fases 4 a 7
 
-Jhonny aprobó los tres en cadena y su calendario el 31 de diciembre de 2026. El Hilo 10 estaba previsto para el 2 de enero y se adelantó.
+Jhonny aprobó los tres en cadena y su calendario el 31 de diciembre de 2026. Los hilos 10 y 11 estaban previstos para el 2 de enero y se adelantaron.
 
 | Hilo | Qué deja listo | Requisitos | Fecha | Estado |
 |---|---|---|---|---|
 | **9 · Conectar la app con la API** | Restaurantes, cuenta, reseñas y recetas con datos de verdad. App instalable y aviso «Despertando el servidor…» | RF-01 a RF-18 y RF-25; RNF-03 y RNF-07 | 31 dic | Terminado |
-| **10 · Conectar los paneles de gestión** | Paneles del dueño y del administrador, con fotos y moderación | RF-19 a RF-24; RNF-06 | 31 dic | En revisión |
-| **11 · Probar y publicar** | Recorridos completos, tabla de requisitos y pruebas, capturas para la Entrega 4 y QR | Los 25 RF y los 12 RNF | 2 ene | Pendiente |
+| **10 · Conectar los paneles de gestión** | Paneles del dueño y del administrador, con fotos y moderación | RF-19 a RF-24; RNF-06 | 31 dic | Terminado |
+| **11 · Probar y publicar** | Recorridos completos, tabla de requisitos y pruebas, aviso «Actualizar», repaso de textos, capturas para la Entrega 4 y QR | Los 25 RF y los 12 RNF | 31 dic | En revisión |
 
 ## Fase futura (no se programa ahora)
 

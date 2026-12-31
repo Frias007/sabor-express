@@ -132,7 +132,7 @@ export default function Registrar() {
       </h1>
       <p className="mt-1 mb-5 max-w-2xl text-tinta-suave">
         {nuevo
-          ? 'Lo revisamos antes de publicarlo, para que solo aparezcan negocios reales. Luego podrás cargar fotos, horario y menú.'
+          ? 'Lo revisamos antes de publicarlo, para que solo aparezcan locales reales. Luego podrás cargar fotos, horario y menú.'
           : 'Si ya está en Sabor Express, reclámalo. Si no, regístralo.'}
       </p>
       {usuario.rol === 'ADMINISTRADOR' ? (

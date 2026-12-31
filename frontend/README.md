@@ -48,6 +48,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 | `useConsulta.js` y `useEnvio.js` | Lo que usa cada pantalla para pedir datos y para guardarlos |
 | `fotos.js` | Achica la foto antes de enviarla y le quita los datos escondidos, como el lugar donde se tomó |
 | `useGuardado.js` | Sabe si un formulario tiene cambios y qué debe decir su botón |
+| `version.js` | Avisa si se publicó una versión nueva con la app abierta ([ficha 0010](../docs/decisiones/0010-aviso-de-version-nueva.md)) |
 | `demo.js` | Dice qué locales y qué tasas son inventados. La base de datos no lo sabe |
 
 **Buscar «pizza», paso a paso:** la pantalla llama a `buscarRestaurantes`. `api.js` arma la dirección `/restaurantes?q=pizza` y `servidor.js` la envía. Django busca en PostgreSQL y responde en JSON. React dibuja una tarjeta por cada local.
@@ -98,6 +99,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - **Quién pasa a ser dueño:** la cuenta cambia a dueño al enviar el registro o el reclamo. El local no se publica hasta que el administrador lo aprueba. Si lo que reclama ya está publicado, sigue visible mientras tanto.
 - **Botón de guardar en los paneles:** dice «Guardado ✓» y está apagado si no hay cambios, se activa al cambiar algo y dice «Guardando…» mientras guarda. En algo nuevo, como un plato por agregar, espera apagado con su propio nombre. Un local rechazado siempre se puede enviar otra vez a revisión.
 - **Reclamar un local:** la persona escribe cómo se puede comprobar que es suyo. Ese mensaje y su correo los ve solo el administrador.
+- **«← Volver»:** regresa a la pantalla anterior. Con un enlace directo no hay anterior, así que lleva a la sección. Desde los paneles va siempre a Mi cuenta, donde está «Cerrar sesión».
 - **Quitar una foto o un plato:** la app pregunta antes, porque no se puede deshacer.
 - **Dos administradores a la vez:** si otro decidió primero, la app lo dice y pone la lista al día.
 - **Nombre del local:** el dueño edita sus datos, menos el nombre que el administrador aprobó.
@@ -139,6 +141,6 @@ Los ejecuta Claude en la nube y Netlify al publicar. No hace falta instalar nada
 - **RNF-02:** se ven bien desde 360 px de ancho y en computadora.
 - **RNF-03:** se puede instalar en Android, iPhone y computadora.
 - **RNF-09:** funcionan en Chrome, Edge, Firefox y Safari.
-- **RNF-12:** textos en español de Venezuela, con tono cercano.
+- **RNF-12:** textos en español de Venezuela, con tono cercano ([guía de textos](../docs/diseno/textos.md)).
 
 > **Ojo con las claves.** Todo lo que está en el frontend llega al navegador y cualquiera lo puede leer. Por eso aquí nunca va una clave secreta, ni siquiera en una variable de entorno: Vite publica las que empiezan por `VITE_`.

@@ -11,7 +11,7 @@ Proyecto de la materia Arquitecturas Software, sección FS-01, UNELLEZ (Barinas)
 
 ## Estado
 
-**Fase 5 · Participación y gestión.** Las 16 pantallas trabajan con datos de verdad: React le pide todo a Django, que lo busca en Supabase. El dueño ya maneja su local desde su panel, y el administrador aprueba, modera y cuida el contenido. La app se puede instalar en el teléfono y en la computadora. Falta la prueba completa y la publicación final. El avance se sigue en [docs/fases](docs/fases/README.md).
+**Fases 6 y 7 · Pruebas y publicación.** La app está en <https://sabor-express-barinas.netlify.app>. Las 16 pantallas trabajan con datos de verdad: React le pide todo a Django, que lo busca en Supabase. El dueño ya maneja su local desde su panel, y el administrador aprueba, modera y cuida el contenido. La app se puede instalar en el teléfono y en la computadora. Los 25 requisitos funcionales están probados, y la [tabla de pruebas](docs/pruebas/README.md) dice cómo y qué falta comprobar. El avance se sigue en [docs/fases](docs/fases/README.md).
 
 ## Cómo está hecho
 
@@ -52,8 +52,10 @@ sabor-express/
     ├── REGLAS_DEL_EQUIPO.md
     ├── decisiones/      Por qué elegimos cada tecnología
     ├── diagramas/       Figuras que cambiaron con la base de datos
-    ├── diseno/          Tokens de diseño
-    └── fases/           Plan y avance de las fases 0 a 8
+    ├── diseno/          Tokens de diseño y guía de textos
+    ├── fases/           Plan y avance de las fases 0 a 8
+    ├── pruebas/         Cada requisito, cómo se probó y su resultado
+    └── qr/              Código QR de la app
 ```
 
 Las carpetas de `backend/` son las cajas del diagrama de componentes (Figura 19): lo que se señala en el diagrama se encuentra en el código con el mismo nombre.

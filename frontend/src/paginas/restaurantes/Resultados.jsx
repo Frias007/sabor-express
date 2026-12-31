@@ -124,7 +124,7 @@ export default function Resultados() {
                 onClick={quitarFiltros}
                 className="min-h-11 text-sm font-medium text-marca hover:underline"
               >
-                Quitar todos
+                Quitar filtros
               </button>
             )}
           </div>
@@ -209,7 +209,7 @@ export default function Resultados() {
               disabled={activos === 0}
               className="min-h-12 rounded-campo border border-borde-campo px-4 font-medium disabled:border-borde disabled:text-tinta-suave"
             >
-              Quitar
+              Quitar filtros
             </button>
             <button
               type="button"

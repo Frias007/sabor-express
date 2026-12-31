@@ -8,6 +8,7 @@ import { BrowserRouter } from 'react-router'
 import App from './App.jsx'
 import ProveedorSesion from './componentes/ProveedorSesion.jsx'
 import ProveedorUbicacion from './componentes/ProveedorUbicacion.jsx'
+import { vigilarVersion } from './lib/version.js'
 import './estilos.css'
 
 createRoot(document.getElementById('root')).render(
@@ -30,3 +31,6 @@ if (import.meta.env.PROD && 'serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {})
   })
 }
+
+// Si se publica una versión nueva con la app abierta, aparece el botón «Actualizar».
+if (import.meta.env.PROD) vigilarVersion()
