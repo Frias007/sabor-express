@@ -49,6 +49,7 @@ Jhonny la pidió el 31 de diciembre de 2026. Faltaba cerrar la conversación: la
 
 - Se quita solo a los 7 segundos o con la ×. Si alguien está sobre el aviso, espera.
 - Va por encima, sin empujar la pantalla, para que nadie falle un toque.
+- En el teléfono sale abajo, encima de la barra de secciones y sin tapar sus botones. En la tableta también va abajo. Al principio salía arriba, pero tapaba parte del buscador fijo ([ficha 0013](0013-barra-fija-al-bajar.md)) si la persona bajaba apenas abría la app. Lo vio Jhonny. En la computadora sale debajo del encabezado.
 - El lector de pantalla lo anuncia sin interrumpir (`role="status"`, WCAG 4.1.3).
 
 **Qué descartamos.** Anotar solo «se tocó Actualizar» era más simple, pero no cubría el caso del iPhone.
