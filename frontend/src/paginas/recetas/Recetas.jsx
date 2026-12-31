@@ -5,7 +5,7 @@ import Acceso from '../../componentes/Acceso.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import BotonConCuenta from '../../componentes/BotonConCuenta.jsx'
 import Buscador from '../../componentes/Buscador.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import TarjetaReceta from '../../componentes/TarjetaReceta.jsx'
 import { buscarRecetas, obtenerCategoriasDeReceta } from '../../lib/api.js'
 import { AREAS } from '../../lib/areas.js'
@@ -21,10 +21,12 @@ export default function Recetas() {
   const categoria = Number(parametros.get('categoria')) || null
 
   const { datos: categorias = [] } = useConsulta(obtenerCategoriasDeReceta)
-  const { datos: recetas, cargando } = useConsulta(
+  const consulta = useConsulta(
     buscarRecetas,
     useMemo(() => ({ texto, categoria }), [texto, categoria]),
   )
+
+  const { datos: recetas, atrasados } = consulta
 
   const cambiar = (nombre, valor) =>
     setParametros(conCambio(new URLSearchParams(window.location.search), nombre, valor), {
@@ -89,11 +91,11 @@ export default function Recetas() {
         </div>
 
         <p role="status" className="font-semibold">
-          {recetas && contar(recetas.length, 'receta')}
+          {atrasados ? 'Buscando…' : recetas && contar(recetas.length, 'receta')}
         </p>
         <h2 className="sr-only">Recetas encontradas</h2>
-        {cargando && <Cargando />}
-        {recetas?.length === 0 && (
+        <Esperando consulta={consulta} />
+        {recetas?.length === 0 && !atrasados && (
           <div className="rounded-tarjeta bg-superficie px-5 py-10 text-center">
             <h3 className="text-xl font-semibold">
               {texto ? `No conseguimos recetas con «${texto}»` : 'Aún no hay recetas aquí'}
@@ -109,7 +111,9 @@ export default function Recetas() {
             </Boton>
           </div>
         )}
-        <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+        <ul
+          className={`grid gap-3 md:grid-cols-2 lg:grid-cols-3 ${atrasados ? 'opacity-50' : ''}`}
+        >
           {recetas?.map((receta) => (
             <li key={receta.id}>
               <TarjetaReceta receta={receta} />

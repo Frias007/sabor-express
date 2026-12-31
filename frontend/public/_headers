@@ -1,0 +1,14 @@
+# Lo que Netlify le dice al navegador con cada archivo.
+#
+# La primera regla (CSP) es la lista de invitados: la página solo puede ejecutar programas
+# propios y hablar con estas direcciones. Protege el token, que vive en el navegador
+# (docs/decisiones/0008-donde-vive-el-token.md). «sabor-express-barinas» está en las
+# imágenes porque ahí viven los dibujos de los locales de ejemplo.
+/*
+  Content-Security-Policy: default-src 'self'; connect-src 'self' https://sabor-express-api-gg2f.onrender.com; img-src 'self' data: blob: https://res.cloudinary.com https://tile.openstreetmap.org https://sabor-express-barinas.netlify.app; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+
+# El ayudante que instala la app siempre se revisa: así nadie se queda en una versión vieja.
+/sw.js
+  Cache-Control: no-cache

@@ -2,8 +2,8 @@ import { useMemo, useState } from 'react'
 import { CENTRO_DE_BARINAS, ContextoUbicacion } from '../lib/ubicacion.js'
 
 /**
- * Guarda la ubicación mientras la app está abierta. Solo se pide cuando la
- * persona toca el botón, y nunca sale del navegador (RNF-07).
+ * Guarda la ubicación mientras la app está abierta. Solo se pide cuando la persona toca el
+ * botón, y api.js la redondea antes de enviarla a Django para medir (RNF-07).
  */
 export default function ProveedorUbicacion({ children }) {
   const [punto, setPunto] = useState(null)

@@ -2,6 +2,7 @@
   "name": "Sabor Express",
   "short_name": "Sabor Express",
   "description": "Dónde comer en Barinas, según la gente. Qué cocinar, con lo que tienes.",
+  "id": "/",
   "lang": "es-VE",
   "start_url": "/",
   "scope": "/",

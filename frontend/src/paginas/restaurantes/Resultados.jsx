@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import AvisoUbicacion from '../../componentes/AvisoUbicacion.jsx'
 import Buscador from '../../componentes/Buscador.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import Hoja from '../../componentes/Hoja.jsx'
 import TarjetaRestaurante from '../../componentes/TarjetaRestaurante.jsx'
 import { buscarRestaurantes, obtenerCategorias } from '../../lib/api.js'
@@ -91,7 +91,8 @@ export default function Resultados() {
 
   const filtros = useMemo(() => leerFiltros(parametros), [parametros])
   const pedido = useMemo(() => ({ ...filtros, punto }), [filtros, punto])
-  const { datos: restaurantes, cargando } = useConsulta(buscarRestaurantes, pedido)
+  const consulta = useConsulta(buscarRestaurantes, pedido)
+  const { datos: restaurantes, atrasados } = consulta
   const { datos: categorias = [] } = useConsulta(obtenerCategorias)
 
   // «replace» evita que cada filtro sume un paso al botón de volver.
@@ -155,7 +156,7 @@ export default function Resultados() {
 
           <div className="flex flex-wrap items-center justify-between gap-x-4">
             <p role="status" className="font-semibold">
-              {restaurantes && contar(encontrados, 'local', 'locales')}
+              {atrasados ? 'Buscando…' : restaurantes && contar(encontrados, 'local', 'locales')}
             </p>
             <div className="flex items-center justify-between gap-2 max-sm:w-full">
               <label className="flex items-center gap-2 text-sm">
@@ -177,8 +178,8 @@ export default function Resultados() {
           </div>
 
           <h2 className="sr-only">Locales encontrados</h2>
-          {cargando && <Cargando />}
-          {restaurantes && encontrados === 0 && (
+          <Esperando consulta={consulta} />
+          {restaurantes && encontrados === 0 && !atrasados && (
             <SinResultados
               texto={filtros.texto}
               hayFiltros={activos > 0}
@@ -186,7 +187,9 @@ export default function Resultados() {
               verTodos={() => cambiar('q', null)}
             />
           )}
-          <ul className={enCuadricula ? 'grid grid-cols-2 gap-3 md:grid-cols-3' : 'grid gap-3'}>
+          <ul
+            className={`grid gap-3 ${enCuadricula ? 'grid-cols-2 md:grid-cols-3' : ''} ${atrasados ? 'opacity-50' : ''}`}
+          >
             {restaurantes?.map((restaurante) => (
               <li key={restaurante.id}>
                 <TarjetaRestaurante restaurante={restaurante} enCuadricula={enCuadricula} />
@@ -213,7 +216,7 @@ export default function Resultados() {
               onClick={() => setHojaAbierta(false)}
               className="min-h-12 grow rounded-campo bg-marca px-4 font-semibold text-white"
             >
-              Ver {contar(encontrados, 'local', 'locales')}
+              {atrasados ? 'Buscando…' : `Ver ${contar(encontrados, 'local', 'locales')}`}
             </button>
           </div>
         </Hoja>

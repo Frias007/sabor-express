@@ -11,7 +11,7 @@ Proyecto de la materia Arquitecturas Software, sección FS-01, UNELLEZ (Barinas)
 
 ## Estado
 
-**Fase 3 · API REST.** El backend está publicado en Render, con sus 22 tablas en Supabase, y ya responde lo de restaurantes ([ejemplo: buscar «pizza»](https://sabor-express-api-gg2f.onrender.com/restaurantes?q=pizza)). También responde la cuenta, las reseñas, los favoritos, las recetas y la gestión del dueño y del administrador. El frontend es un prototipo navegable con las 16 pantallas de la Figura 20 y todavía usa sus propios datos de ejemplo: se conecta con el backend en la Fase 4. El avance se sigue en [docs/fases](docs/fases/README.md).
+**Fase 4 · Frontend PWA.** La app ya trabaja con datos de verdad: React le pide los restaurantes, la cuenta, las reseñas y las recetas a Django, que los busca en Supabase. También se puede instalar en el teléfono y en la computadora. Los paneles del dueño y del administrador son todavía una vista de muestra: se conectan en la Fase 5. El avance se sigue en [docs/fases](docs/fases/README.md).
 
 ## Cómo está hecho
 

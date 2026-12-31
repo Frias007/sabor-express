@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
 import Boton from '../../componentes/Boton.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import TarjetaReceta from '../../componentes/TarjetaReceta.jsx'
 import TarjetaRestaurante from '../../componentes/TarjetaRestaurante.jsx'
 import Volver from '../../componentes/Volver.jsx'
@@ -22,22 +22,22 @@ function Vacio({ texto, a, area, boton }) {
 /** Restaurantes favoritos (RF-14) y recetas guardadas (RF-17). */
 export default function Guardados() {
   const { punto } = useUbicacion()
-  const { datos: restaurantes, cargando } = useConsulta(
+  const locales = useConsulta(
     obtenerFavoritos,
     useMemo(() => ({ punto }), [punto]),
   )
-  const { datos: recetas } = useConsulta(obtenerRecetasGuardadas)
+  const recetas = useConsulta(obtenerRecetasGuardadas)
 
   return (
     <>
       <title>Favoritos y recetas guardadas · Sabor Express</title>
       <Volver destino="/cuenta" />
       <h1 className="mt-1 mb-5 text-2xl font-semibold">Favoritos y recetas guardadas</h1>
-      {cargando && <Cargando />}
       <div className="grid gap-8 lg:grid-cols-2">
         <section>
           <h2 className="mb-3 text-xl font-semibold">Restaurantes favoritos</h2>
-          {restaurantes?.length === 0 && (
+          <Esperando consulta={locales} />
+          {locales.datos?.length === 0 && (
             <Vacio
               texto="Toca el corazón de un local para guardarlo aquí."
               a="/restaurantes"
@@ -45,7 +45,7 @@ export default function Guardados() {
             />
           )}
           <ul className="grid gap-3">
-            {restaurantes?.map((restaurante) => (
+            {locales.datos?.map((restaurante) => (
               <li key={restaurante.id}>
                 <TarjetaRestaurante restaurante={restaurante} />
               </li>
@@ -54,7 +54,8 @@ export default function Guardados() {
         </section>
         <section>
           <h2 className="mb-3 text-xl font-semibold">Recetas guardadas</h2>
-          {recetas?.length === 0 && (
+          <Esperando consulta={recetas} />
+          {recetas.datos?.length === 0 && (
             <Vacio
               texto="Toca «Guardar» en una receta para tenerla a mano."
               a="/recetas"
@@ -63,7 +64,7 @@ export default function Guardados() {
             />
           )}
           <ul className="grid gap-3">
-            {recetas?.map((receta) => (
+            {recetas.datos?.map((receta) => (
               <li key={receta.id}>
                 <TarjetaReceta receta={receta} />
               </li>

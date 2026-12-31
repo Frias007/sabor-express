@@ -2,7 +2,6 @@ import { IconLock } from '@tabler/icons-react'
 import { Navigate, Outlet, useLocation } from 'react-router'
 import { espacioDe, useSesion } from '../lib/sesion.js'
 import Boton from './Boton.jsx'
-import { Cargando } from './Datos.jsx'
 
 const NOMBRES = { DUEÑO: 'los dueños de restaurantes', ADMINISTRADOR: 'el administrador' }
 
@@ -11,10 +10,9 @@ const NOMBRES = { DUEÑO: 'los dueños de restaurantes', ADMINISTRADOR: 'el admi
  * cerradura: el permiso de verdad lo revisa la cocina en cada pedido.
  */
 export default function SoloPara({ rol }) {
-  const { usuario, cargando } = useSesion()
+  const { usuario } = useSesion()
   const { pathname, search } = useLocation()
 
-  if (cargando) return <Cargando />
   if (!usuario) {
     // Quien toca «Mi cuenta» no iba a un sitio en particular: al entrar, llega al
     // espacio de su rol (Figura 20). Los demás vuelven a la pantalla que pidieron.

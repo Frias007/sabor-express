@@ -1,10 +1,10 @@
 import { IconCheck, IconGitFork, IconShoppingCart, IconStar } from '@tabler/icons-react'
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router'
 import Aviso from '../../componentes/Aviso.jsx'
 import BotonConCuenta from '../../componentes/BotonConCuenta.jsx'
 import BotonGuardar from '../../componentes/BotonGuardar.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import { EtiquetaTipica, ValoracionDeReceta } from '../../componentes/DatosDeReceta.jsx'
 import { Estrellas } from '../../componentes/Estrellas.jsx'
 import FormularioDeOpinion from '../../componentes/FormularioDeOpinion.jsx'
@@ -45,7 +45,9 @@ function Ingredientes({ ingredientes, tengo }) {
 
 /** Lo que opinó la gente y el botón para valorar (RF-17). */
 function Opiniones({ receta }) {
-  const { id, nombre, opiniones, ya_la_valore } = receta
+  const { id, nombre, opiniones } = receta
+  const [publicada, setPublicada] = useState(false)
+  const ya_la_valore = receta.ya_la_valore || publicada
   const { usuario } = useSesion()
   const [parametros, setParametros] = useSearchParams()
 
@@ -97,7 +99,10 @@ function Opiniones({ receta }) {
           accion={valorarReceta}
           pedido={{ receta_id: id }}
           alCerrar={() => cambiar(false)}
-          alTerminar={() => cambiar(false)}
+          alTerminar={() => {
+            setPublicada(true)
+            cambiar(false)
+          }}
         />
       )}
     </section>
@@ -110,13 +115,12 @@ export default function Receta() {
   const navegar = useNavigate()
   const [parametros] = useSearchParams()
   const tengo = leerTengo(parametros)
-  const { datos: receta, cargando } = useConsulta(
+  const consulta = useConsulta(
     obtenerReceta,
     useMemo(() => ({ id }), [id]),
   )
 
-  if (cargando) return <Cargando />
-  if (!receta) {
+  if (consulta.error?.estado === 404) {
     return (
       <NoEncontrada
         titulo="No conseguimos esta receta"
@@ -127,6 +131,10 @@ export default function Receta() {
       />
     )
   }
+
+  // Al pasar de una receta a su versión, no se muestra la anterior mientras llega la nueva.
+  const receta = consulta.datos?.id === id ? consulta.datos : null
+  if (!receta) return <Esperando consulta={{ ...consulta, cargando: !consulta.error }} />
 
   const { nombre, autor, es_mia, es_tipica, categorias, porciones, origen, versiones } = receta
   const rutaDeLaVersion = `/recetas/${id}/version`

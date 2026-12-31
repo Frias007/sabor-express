@@ -16,7 +16,7 @@ import {
   obtenerTasas,
   quitarCategoria,
   registrarTasa,
-} from '../../lib/api.js'
+} from '../../lib/apiDeGestion.js'
 import { contar, enBolivares, enFecha } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import { useEnvio } from '../../lib/useEnvio.js'

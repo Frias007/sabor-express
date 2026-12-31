@@ -5,7 +5,7 @@ import { AreaDeTexto } from '../../componentes/Campo.jsx'
 import { Cargando, Valoracion } from '../../componentes/Datos.jsx'
 import Formulario from '../../componentes/Formulario.jsx'
 import Resena from '../../componentes/Resena.jsx'
-import { obtenerResenas, responderResena } from '../../lib/api.js'
+import { obtenerResenas, responderResena } from '../../lib/apiDeGestion.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import { useEnvio } from '../../lib/useEnvio.js'
 

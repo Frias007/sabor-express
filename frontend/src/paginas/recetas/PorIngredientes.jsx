@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import Boton from '../../componentes/Boton.jsx'
 import { Campo, Pildoras } from '../../componentes/Campo.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import TarjetaReceta from '../../componentes/TarjetaReceta.jsx'
 import Volver from '../../componentes/Volver.jsx'
 import { buscarPorIngredientes, obtenerIngredientes } from '../../lib/api.js'
@@ -16,10 +16,13 @@ const aOpcion = ({ id, nombre }) => ({ valor: id, nombre })
 
 function Resultados({ tengo, vez }) {
   const titulo = useRef(null)
-  const { datos: recetas, cargando } = useConsulta(
+  const consulta = useConsulta(
     buscarPorIngredientes,
     useMemo(() => ({ tengo }), [tengo]),
   )
+
+  // Lo que faltaba con la lista anterior ya no es verdad: mejor esperar la respuesta nueva.
+  const recetas = consulta.atrasados ? undefined : consulta.datos
 
   // En el teléfono los resultados quedan debajo de la lista: hay que llevar hasta ellos.
   useEffect(() => {
@@ -36,7 +39,7 @@ function Resultados({ tengo, vez }) {
       >
         Lo que puedes preparar
       </h2>
-      {cargando && <Cargando />}
+      <Esperando consulta={{ ...consulta, cargando: !recetas && !consulta.error }} />
       {recetas?.length === 0 && (
         <p className="rounded-tarjeta bg-superficie px-5 py-8 text-center">
           <strong className="mb-1 block font-semibold">Todavía no alcanza para una receta</strong>
@@ -63,7 +66,8 @@ export default function PorIngredientes() {
   const [filtro, setFiltro] = useState('')
   // Cuenta las búsquedas: repetir la misma también lleva a los resultados.
   const [vez, setVez] = useState(0)
-  const { datos: ingredientes = [] } = useConsulta(obtenerIngredientes)
+  const lista = useConsulta(obtenerIngredientes)
+  const ingredientes = lista.datos ?? []
 
   const paraMarcar = ingredientes.filter(({ es_basico }) => !es_basico)
   const visibles = paraMarcar.filter(({ nombre }) =>
@@ -91,6 +95,7 @@ export default function PorIngredientes() {
             valor={filtro}
             alCambiar={setFiltro}
           />
+          <Esperando consulta={lista} />
           <Pildoras
             titulo="Ingredientes"
             tituloOculto

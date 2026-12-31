@@ -7,6 +7,7 @@ import {
 } from '@tabler/icons-react'
 import Acceso from '../../componentes/Acceso.jsx'
 import Boton from '../../componentes/Boton.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import TarjetaReceta from '../../componentes/TarjetaReceta.jsx'
 import { obtenerMisRecetas } from '../../lib/api.js'
 import { useSesion } from '../../lib/sesion.js'
@@ -36,7 +37,7 @@ const GESTION = {
 /** Mi cuenta: datos, guardados, recetas propias y el camino a cada panel (Figura 20). */
 export default function MiCuenta() {
   const { usuario } = useSesion()
-  const { datos: recetas } = useConsulta(obtenerMisRecetas)
+  const recetas = useConsulta(obtenerMisRecetas)
 
   return (
     <div className="grid gap-6">
@@ -82,13 +83,14 @@ export default function MiCuenta() {
             Crear receta
           </Boton>
         </div>
-        {recetas?.length === 0 && (
+        <Esperando consulta={recetas} />
+        {recetas.datos?.length === 0 && (
           <p className="rounded-tarjeta bg-superficie px-5 py-6 text-center text-tinta-suave">
             Aún no has publicado recetas. Comparte la que mejor te queda.
           </p>
         )}
         <ul className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
-          {recetas?.map((receta) => (
+          {recetas.datos?.map((receta) => (
             <li key={receta.id}>
               <TarjetaReceta receta={receta} />
             </li>

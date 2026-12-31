@@ -5,7 +5,7 @@ import Aviso from '../../componentes/Aviso.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import { MensajeDeError } from '../../componentes/Campo.jsx'
 import Formulario from '../../componentes/Formulario.jsx'
-import { guardarHorario } from '../../lib/api.js'
+import { guardarHorario } from '../../lib/apiDeGestion.js'
 import { nombreDelDia } from '../../lib/formatos.js'
 import { useEnvio } from '../../lib/useEnvio.js'
 

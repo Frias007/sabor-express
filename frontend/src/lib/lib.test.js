@@ -55,8 +55,8 @@ describe('textos', () => {
   })
 
   it('explica cuándo abre o cierra', () => {
-    const detalle = (abierto, hora, dia, enDias) =>
-      normal(detalleDelHorario({ abierto, siempre: false, cambio: { hora, dia, enDias } }))
+    const detalle = (abierto, hora, dia, en_dias) =>
+      normal(detalleDelHorario({ abierto, siempre: false, cambio: { hora, dia, en_dias } }))
     expect(detalle(true, '01:00', 5, 1)).toBe('cierra a la 1:00 a. m.')
     expect(detalle(true, '00:00', 5, 1)).toBe('cierra a medianoche')
     expect(detalle(false, '18:00', 4, 0)).toBe('abre a las 6:00 p. m.')

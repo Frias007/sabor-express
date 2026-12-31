@@ -5,7 +5,7 @@ import Boton from '../../componentes/Boton.jsx'
 import { Lista } from '../../componentes/Campo.jsx'
 import { Cargando } from '../../componentes/Datos.jsx'
 import Pestanas from '../../componentes/Pestanas.jsx'
-import { obtenerMisLocales } from '../../lib/api.js'
+import { obtenerMisLocales } from '../../lib/apiDeGestion.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import EstadoDelRegistro from './EstadoDelRegistro.jsx'
 

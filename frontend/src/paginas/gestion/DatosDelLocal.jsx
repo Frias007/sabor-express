@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { useOutletContext } from 'react-router'
 import Aviso from '../../componentes/Aviso.jsx'
-import { actualizarLocal } from '../../lib/api.js'
+import { actualizarLocal } from '../../lib/apiDeGestion.js'
 import { useEnvio } from '../../lib/useEnvio.js'
 import FormularioDelLocal from './FormularioDelLocal.jsx'
 import FotosDelLocal from './FotosDelLocal.jsx'

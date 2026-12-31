@@ -1,6 +1,8 @@
-# Cocina de ejemplo (solo para el prototipo)
+# Cocina de ejemplo (solo para los paneles)
 
-Aquí vive un «cocinero de mentira». Hace el trabajo de Django mientras Django no existe:
+> **Ya casi no se usa.** Desde el Hilo 9, las pantallas de Restaurantes, Recetas y Mi cuenta hablan con Django. Esta carpeta solo atiende la vista de muestra de los paneles de Gestión y se borra en el Hilo 10, al conectarlos.
+
+Aquí vive un «cocinero de mentira». Hace el trabajo de Django mientras los paneles no se conectan:
 
 - `datos/`: la despensa de ejemplo. Cada lista tiene la forma de su tabla. Mezcla locales reales y de ejemplo (ver abajo).
 - `horario.js`, `valoracion.js`, `distancia.js` y `busqueda.js`: las reglas (abierto o cerrado, promedio bayesiano, kilómetros y filtros), con sus pruebas al lado.
@@ -9,7 +11,7 @@ Aquí vive un «cocinero de mentira». Hace el trabajo de Django mientras Django
 - `validar.js`: revisa cada pedido antes de guardarlo.
 - `despensa.js`: todas las tablas juntas. Los cambios se guardan en `sessionStorage`, una libreta que el navegador le da a cada pestaña: aguantan al recargar y se borran al cerrarla. Nadie ve lo que hizo otra persona.
 
-Las pantallas no saben que esto existe: solo hablan con `src/lib/api.js`, la ventanilla. En la Fase 4 la ventanilla llamará a la API de verdad y esta carpeta se borra.
+Los paneles no saben que esto existe: solo hablan con `src/lib/apiDeGestion.js`.
 
 ## Qué es real y qué es inventado
 

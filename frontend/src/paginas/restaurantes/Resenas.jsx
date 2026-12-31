@@ -2,7 +2,7 @@ import { IconMessageCircle } from '@tabler/icons-react'
 import { useMemo, useState } from 'react'
 import { useOutletContext } from 'react-router'
 import BotonConCuenta from '../../componentes/BotonConCuenta.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import Resena from '../../componentes/Resena.jsx'
 import { obtenerResenas } from '../../lib/api.js'
 import { contar, enEstrellas } from '../../lib/formatos.js'
@@ -42,9 +42,9 @@ function Resumen({ valoracion, total, conteo }) {
 }
 
 /** Un botón pequeño para avisar que una reseña es falsa u ofensiva (RF-13). */
-function BotonReportar({ resena, reportar }) {
+function BotonReportar({ resena, recienReportada, reportar }) {
   if (resena.es_mia) return <p className="mt-2 text-sm text-tinta-suave">Esta es tu reseña.</p>
-  if (resena.ya_la_reporte) {
+  if (resena.ya_la_reporte || recienReportada) {
     return <p className="mt-2 text-sm text-tinta-suave">La reportaste. La estamos revisando.</p>
   }
   return (
@@ -64,8 +64,9 @@ function BotonReportar({ resena, reportar }) {
 export default function Resenas() {
   const restaurante = useOutletContext()
   const { id, nombre, valoracion, total_resenas, conteo_estrellas } = restaurante
-  const [reportada, setReportada] = useState(null)
-  const { datos: resenas, cargando } = useConsulta(
+  const [porReportar, setPorReportar] = useState(null)
+  const [reportadas, setReportadas] = useState([])
+  const consulta = useConsulta(
     obtenerResenas,
     useMemo(() => ({ id }), [id]),
   )
@@ -99,22 +100,27 @@ export default function Resenas() {
 
       <div>
         <h2 className="text-xl font-semibold">Más recientes</h2>
-        {cargando && <Cargando />}
+        <Esperando consulta={consulta} />
         <div className="divide-y divide-borde">
-          {resenas?.map((resena) => (
+          {consulta.datos?.map((resena) => (
             <Resena key={resena.id} resena={resena} local={nombre}>
-              <BotonReportar resena={resena} reportar={setReportada} />
+              <BotonReportar
+                resena={resena}
+                recienReportada={reportadas.includes(resena.id)}
+                reportar={setPorReportar}
+              />
             </Resena>
           ))}
         </div>
-        {resenas && total_resenas > resenas.length && (
-          <p className="border-t border-borde pt-4 text-sm text-tinta-suave">
-            En el prototipo ves {resenas.length} de las {total_resenas} reseñas.
-          </p>
-        )}
       </div>
 
-      {reportada && <Reportar resena={reportada} alCerrar={() => setReportada(null)} />}
+      {porReportar && (
+        <Reportar
+          resena={porReportar}
+          alCerrar={() => setPorReportar(null)}
+          alTerminar={() => setReportadas([...reportadas, porReportar.id])}
+        />
+      )}
     </section>
   )
 }

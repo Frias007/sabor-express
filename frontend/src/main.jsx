@@ -21,3 +21,12 @@ createRoot(document.getElementById('root')).render(
     </BrowserRouter>
   </StrictMode>,
 )
+
+// Con esto la app se instala bien y abre aunque no haya internet (RNF-03). Al programar no
+// se usa, porque guardaría versiones viejas.
+if (import.meta.env.PROD && 'serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    // Si el navegador no lo permite, por ejemplo en modo privado, la app funciona igual.
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}

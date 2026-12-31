@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react'
+import { useServidor } from '../lib/servidor.js'
 import Aviso from './Aviso.jsx'
 import Boton from './Boton.jsx'
 
@@ -17,6 +18,8 @@ export default function Formulario({
 }) {
   const formulario = useRef(null)
   const { error, enviando } = envio
+  // Una hoja abierta tapa el aviso de arriba: aquí lo dice el botón.
+  const despertando = useServidor() === 'despertando'
 
   useEffect(() => {
     if (error && !enviando) formulario.current.querySelector('[aria-invalid="true"]')?.focus()
@@ -41,7 +44,7 @@ export default function Formulario({
           </Boton>
         )}
         <Boton type="submit" area={area} disabled={enviando} className="min-h-12 grow sm:grow-0">
-          {enviando ? 'Un momento…' : boton}
+          {!enviando ? boton : despertando ? 'Despertando el servidor…' : 'Un momento…'}
         </Boton>
       </div>
     </form>

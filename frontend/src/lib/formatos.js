@@ -75,7 +75,7 @@ export function detalleDelHorario({ abierto, siempre, cambio }) {
   if (siempre) return 'las 24 horas'
   if (!cambio) return ''
   if (abierto) return `cierra ${aLaHora(cambio.hora)}`
-  const cuando = ['', 'mañana '][cambio.enDias] ?? `el ${nombreDelDia(cambio.dia)} `
+  const cuando = ['', 'mañana '][cambio.en_dias] ?? `el ${nombreDelDia(cambio.dia)} `
   return `abre ${cuando}${aLaHora(cambio.hora)}`
 }
 

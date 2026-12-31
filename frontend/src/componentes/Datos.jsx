@@ -6,6 +6,7 @@ import {
   enKilometros,
 } from '../lib/formatos.js'
 import { useUbicacion } from '../lib/ubicacion.js'
+import Aviso from './Aviso.jsx'
 
 /** Nota ponderada y cantidad de reseñas: «★ 4,7 · 101 reseñas». */
 export function Valoracion({ restaurante, corta = false }) {
@@ -72,7 +73,7 @@ export function Etiqueta({ children }) {
   )
 }
 
-/** Distingue los locales inventados de los reales mientras dure el prototipo. */
+/** Distingue los locales inventados de los reales mientras dure la demo. */
 export function EtiquetaEjemplo({ className = '' }) {
   return (
     <span
@@ -89,5 +90,23 @@ export function Cargando() {
       <IconClock size={20} aria-hidden />
       Un momento…
     </p>
+  )
+}
+
+/** Lo que se ve mientras llega una consulta de useConsulta(), o si la API no pudo cumplirla. */
+export function Esperando({ consulta: { cargando, error, reintentar } }) {
+  if (cargando) return <Cargando />
+  if (!error) return null
+  return (
+    <Aviso tipo="error" className="my-4">
+      <p>{error.message}</p>
+      <button
+        type="button"
+        onClick={reintentar}
+        className="min-h-11 font-medium underline underline-offset-4"
+      >
+        Reintentar
+      </button>
+    </Aviso>
   )
 }
