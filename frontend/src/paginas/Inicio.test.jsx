@@ -1,0 +1,92 @@
+import { renderToString } from 'react-dom/server'
+import { StaticRouter } from 'react-router'
+import { beforeEach, describe, expect, it, vi } from 'vitest'
+import { buscarRestaurantes, obtenerCategoriasConLocales, obtenerTop } from '../lib/api.js'
+import { ContextoSesion } from '../lib/sesion.js'
+import { ContextoUbicacion } from '../lib/ubicacion.js'
+import { useConsulta } from '../lib/useConsulta.js'
+import Inicio from './Inicio.jsx'
+
+// Se prueba qué le pide el Inicio a la ventanilla y qué dibuja con la respuesta. La respuesta
+// es de mentira: así no hace falta un navegador ni una API.
+vi.mock('../lib/useConsulta.js', () => ({ useConsulta: vi.fn() }))
+vi.mock('../componentes/TarjetaRestaurante.jsx', () => ({
+  default: ({ restaurante, puesto }) => `«${restaurante.id}${puesto ? ` puesto ${puesto}` : ''}»`,
+}))
+
+const punto = { lat: 8.6, lng: -70.2 }
+const locales = (cuantos) => Array.from({ length: cuantos }, (_, i) => ({ id: i + 1 }))
+let pedidos
+
+function abrir(ruta, { cuantos = 8, atrasados = false } = {}) {
+  pedidos = new Map()
+  useConsulta.mockImplementation((consultar, pedido) => {
+    pedidos.set(consultar, pedido)
+    if (consultar === obtenerCategoriasConLocales) return { datos: [{ id: 6, nombre: 'Desayunos' }] }
+    if (consultar === buscarRestaurantes || consultar === obtenerTop)
+      return { datos: locales(cuantos), atrasados }
+    return {}
+  })
+  return renderToString(
+    <ContextoSesion value={{ usuario: null }}>
+      <ContextoUbicacion value={{ punto }}>
+        <StaticRouter location={ruta}>
+          <Inicio />
+        </StaticRouter>
+      </ContextoUbicacion>
+    </ContextoSesion>,
+  )
+}
+
+const activas = (pantalla) =>
+  [...pantalla.matchAll(/<button[^>]*aria-pressed="true"[^>]*>(.*?)<\/button>/g)].map(([, dentro]) =>
+    dentro.replace(/<svg.*?<\/svg>/g, ''),
+  )
+const tarjetas = (pantalla) => pantalla.match(/«\d+[^»]*»/g) ?? []
+
+beforeEach(() => vi.clearAllMocks())
+
+describe('los restaurantes en el Inicio (RF-02 a RF-04)', () => {
+  it('al entrar está activo «Todos», por valoración y distancia', () => {
+    const pantalla = abrir('/')
+    expect(activas(pantalla)).toEqual(['Todos'])
+    expect(pedidos.get(buscarRestaurantes)).toEqual({ punto, categoria: null, orden: 'valoracion' })
+    expect(tarjetas(pantalla)).toHaveLength(8)
+    expect(pantalla).toContain('8 locales')
+    expect(pantalla).not.toContain('puesto')
+    expect(pantalla).not.toContain('Ver más locales')
+  })
+
+  it('«Top» pide los mejor valorados, los numera y explica cómo se eligen', () => {
+    const pantalla = abrir('/?top=1', { cuantos: 3 })
+    expect(activas(pantalla)).toEqual(['Top'])
+    expect(pedidos.get(obtenerTop)).toEqual({ punto, cantidad: 5 })
+    expect(pedidos.has(buscarRestaurantes)).toBe(false)
+    expect(tarjetas(pantalla)).toEqual(['«1 puesto 1»', '«2 puesto 2»', '«3 puesto 3»'])
+    expect(pantalla).toContain('href="/top"')
+  })
+
+  it('mientras llega el Top, la lista anterior no lleva puestos', () => {
+    expect(abrir('/?top=1', { atrasados: true })).not.toContain('puesto')
+  })
+
+  it('un tipo de comida cambia la lista ahí mismo', () => {
+    expect(activas(abrir('/?categoria=6'))).toEqual(['Desayunos'])
+    expect(pedidos.get(buscarRestaurantes).categoria).toBe(6)
+  })
+
+  it.each([
+    ['/', 10, true],
+    ['/?ver=20', 20, true],
+    ['/?ver=30', 23, false],
+    ['/?ver=-5', 10, true],
+  ])('con 23 locales, %s muestra %i', (ruta, cuantos, hayMas) => {
+    const pantalla = abrir(ruta, { cuantos: 23 })
+    expect(tarjetas(pantalla)).toHaveLength(cuantos)
+    expect(pantalla.includes('Ver más locales')).toBe(hayMas)
+  })
+
+  it('si no hay locales, ofrece verlos todos', () => {
+    expect(abrir('/?categoria=99', { cuantos: 0 })).toContain('Aún no hay locales aquí')
+  })
+})

@@ -14,7 +14,7 @@ Siguen el mapa de pantallas de la Figura 20. Cada una lleva su color (ver los [t
 
 | Sección | Color | Pantallas | Requisitos |
 |---|---|---|---|
-| Inicio | Neutro | Saludo regional y acceso a cada sección | RF-25 |
+| Inicio | Neutro | Saludo regional, los restaurantes a la vista y acceso a cada sección | RF-02 a RF-04 y RF-25 |
 | Restaurantes | Naranja (`marca`) | Top de lugares, resultados de búsqueda, perfil, menú y precios, reseñas, cómo llegar | RF-01 a RF-09, RF-11 a RF-13 |
 | Recetas | Verde (`recetas`) | Buscador, buscar por ingredientes, detalle, crear mi versión | RF-15 a RF-18 |
 | Mi cuenta | Azul (`cuenta`) | Iniciar sesión o registrarse, mi cuenta, favoritos y recetas guardadas | RF-10, RF-14, RF-17 |
@@ -65,7 +65,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 
 | Pantalla (Figura 20) | Dirección | Requisitos |
 |---|---|---|
-| Inicio | `/` | RF-25 |
+| Inicio | `/`, con `?top=1` o `?categoria=6` según lo que se toque | RF-02 a RF-04 y RF-25 |
 | Top de lugares | `/top` | RF-04 |
 | Resultados de búsqueda | `/restaurantes` | RF-01 a RF-04 y RF-08 |
 | Perfil del restaurante | `/restaurantes/15` | RF-05, RF-07 y RF-08 |
@@ -90,6 +90,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - **Sin permiso de ubicación:** la distancia se mide desde la Plaza Bolívar de Barinas, y la pantalla dice «del centro». La ubicación solo se pide al tocar el botón. A Django le llega redondeada a una cuadra, solo para medir: no se guarda ni se comparte con nadie (RNF-07).
 - **Local sin reseñas:** dice «Aún sin reseñas» en lugar de mostrar una nota, y no entra al Top. En los resultados cuenta como un 4,0, el punto de partida del promedio bayesiano.
 - **Rango de precio:** usa el precio promedio de los productos disponibles: hasta $10, de $10 a $15 y más de $15.
+- **Restaurantes en el Inicio:** al entrar está activo «Todos», en el orden de siempre. «Top» y cada tipo de comida cambian la lista ahí mismo, y al volver de un local sigue igual. Salen de 10 en 10, con «Ver más locales» ([ficha 0011](../docs/decisiones/0011-restaurantes-en-el-inicio.md)).
 - **Tipos de comida:** los del Inicio y los de Recetas comparten nombre e ícono. Uno que hoy no venda ningún local no se muestra, para no llevar a una lista vacía; sale solo cuando un dueño lo marca en su panel.
 - **Moto:** Google Maps no ofrece rutas de moto en Venezuela, así que se abre la ruta de carro.
 - **Saludo sin cuenta:** el de Barinas, donde comienza la app. Con la sesión iniciada es el de la región de cada persona.

@@ -5,6 +5,21 @@ Aquí están las decisiones sobre cómo se ve Sabor Express.
 - [tokens.md](tokens.md): colores, letra, esquinas, espacios y sombra.
 - [textos.md](textos.md): el tono, las palabras de cada cosa, los botones y los errores.
 
+## Los botones para filtrar
+
+En toda la app son píldoras y funcionan igual. Quien aprende a usarlos en una pantalla ya sabe usarlos en las demás.
+
+| Qué | Cómo |
+|---|---|
+| Forma | Píldora de 44 px de alto, con el ícono y el nombre del tipo de comida |
+| Sin elegir | Fondo blanco y borde `borde-campo` |
+| Elegido | Lleno con el color de su área: naranja en restaurantes y verde en recetas |
+| El primero | «Todos» o «Todas», activo al entrar y sin ícono |
+| Al tocar | La lista de abajo cambia ahí mismo |
+| Muchos | En el teléfono se deslizan con el dedo; en la computadora se ven todos |
+
+El código es uno solo: `frontend/src/componentes/Pildoras.jsx`. Lo usan el Inicio, Restaurantes y Recetas.
+
 En la Fase 1 las pantallas se construyen con estos tokens, siguiendo el mapa de navegación de la Figura 20.
 
 **Requisitos que apoya:** RNF-01 (fácil de usar), RNF-02 (se adapta a cada pantalla) y RNF-12 (tono cercano). No cubre un RF por sí solo: le da forma a las pantallas de todos.

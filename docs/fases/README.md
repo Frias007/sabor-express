@@ -18,8 +18,8 @@
 | **3 · API REST** | La ventanilla completa: los datos y las reglas de los 25 RF | 26 al 31 dic | Terminada |
 | **4 · Frontend PWA** | Pantallas conectadas con la API y app instalable | 31 dic | Terminada |
 | **5 · Participación y gestión** | Paneles del dueño y del administrador, y moderación | 31 dic | Terminada |
-| **6 · Pruebas** | Pruebas, matriz de trazabilidad y correcciones | 31 dic | En revisión |
-| **7 · Publicación** | Publicación final con datos reales y código QR | 31 dic al 3 ene | En revisión |
+| **6 · Pruebas** | Pruebas, matriz de trazabilidad y correcciones | 31 dic al 2 ene | En progreso |
+| **7 · Publicación** | Publicación final con datos reales y código QR | 31 dic al 3 ene | En progreso |
 | **8 · Presentación final** | Entregas 4 y 5, guía de defensa, ensayo y presentación | 4 al 7 ene | Pendiente |
 
 La **matriz de trazabilidad** es una tabla que une cada requisito con la figura de donde viene y la prueba que lo comprueba. Está en [docs/pruebas](../pruebas/README.md).
@@ -94,7 +94,8 @@ Jhonny aprobó los tres en cadena y su calendario el 31 de diciembre de 2026. Lo
 |---|---|---|---|---|
 | **9 · Conectar la app con la API** | Restaurantes, cuenta, reseñas y recetas con datos de verdad. App instalable y aviso «Despertando el servidor…» | RF-01 a RF-18 y RF-25; RNF-03 y RNF-07 | 31 dic | Terminado |
 | **10 · Conectar los paneles de gestión** | Paneles del dueño y del administrador, con fotos y moderación | RF-19 a RF-24; RNF-06 | 31 dic | Terminado |
-| **11 · Probar y publicar** | Recorridos completos, tabla de requisitos y pruebas, aviso «Actualizar», repaso de textos, tipos de comida en el Inicio, capturas para la Entrega 4 y QR | Los 25 RF y los 12 RNF | 31 dic | En revisión |
+| **11 · Probar y publicar** | Recorridos completos, tabla de requisitos y pruebas, aviso «Actualizar», repaso de textos, tipos de comida en el Inicio, capturas para la Entrega 4 y QR | Los 25 RF y los 12 RNF | 31 dic | Terminado |
+| **12 · Restaurantes en el Inicio** | Todos los locales al abrir la app, con «Todos», «Top» y tipos de comida, y los mismos botones en Recetas. Lo pidió Jhonny el 31 de diciembre | RF-02 a RF-04, RF-15; RNF-01 | 31 dic | En revisión |
 
 ## Fase futura (no se programa ahora)
 

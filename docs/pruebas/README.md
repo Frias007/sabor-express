@@ -17,8 +17,8 @@ Una fila por cada requisito de la ERS: qué pide, cómo se probó y qué resulta
 ## Quién probó qué
 
 - **Claude**, desde la nube, con tres herramientas:
-  - **Pruebas automáticas:** programas que revisan el código solos, como un catador que prueba cada plato antes de servirlo. Son 243 en el backend y 62 en el frontend. Todas pasan.
-  - **Recorrido:** un navegador manejado por un programa que toca los botones como una persona. Son 48 pasos por los 25 RF, a 360 px de ancho. Se hizo sobre una copia de la app y de la base, para no llenar de pruebas la app publicada.
+  - **Pruebas automáticas:** programas que revisan el código solos, como un catador que prueba cada plato antes de servirlo. Son 243 en el backend y 71 en el frontend. Todas pasan.
+  - **Recorrido:** un navegador manejado por un programa que toca los botones como una persona. Son 50 pasos por los 25 RF, a 360 px de ancho. Se hizo sobre una copia de la app y de la base, para no llenar de pruebas la app publicada.
   - **Medición de la app publicada:** solo mirar y tomar tiempos, sin guardar nada.
 - **Jhonny**, en su iPhone, con la app publicada o su vista previa. La columna «Jhonny» dice qué comprobó. Si está vacía, esa fila la probó solo Claude.
 
@@ -29,9 +29,9 @@ Todas las filas tienen además pruebas automáticas de la API, en `backend/`.
 | Código | Qué pide | Prioridad | Cómo se probó | Resultado | Jhonny |
 |---|---|---|---|---|---|
 | **RF-01** | Buscar restaurantes por nombre, plato o tipo de comida | Must | Se buscó «pizza», «cachama» (un plato) y «arepa» (un tipo de comida). Con «sushi», que no hay, la app lo explica | Cumple |  |
-| **RF-02** | Filtrar por categoría, abierto ahora, distancia, precio y delivery | Should | Se aplicó cada filtro por separado y varios juntos, y se quitaron todos. Desde el Inicio se tocó cada tipo de comida nuevo y salieron los locales que lo venden | Cumple |  |
-| **RF-03** | Ordenar por valoración ponderada y por distancia | Must | Se comparó el orden de la lista con las notas y los kilómetros. La API comprueba la fórmula del promedio bayesiano | Cumple |  |
-| **RF-04** | Ver los resultados en lista o cuadrícula, y el Top de lugares | Should | Se cambió entre lista y cuadrícula. El Top muestra solo locales con reseñas, del mejor al último | Cumple |  |
+| **RF-02** | Filtrar por categoría, abierto ahora, distancia, precio y delivery | Should | Se aplicó cada filtro por separado y varios juntos, y se quitaron todos. En el Inicio, cada tipo de comida cambia la lista ahí mismo y salen los locales que lo venden | Cumple | Tipos de comida en la app publicada |
+| **RF-03** | Ordenar por valoración ponderada y por distancia | Must | Se comparó el orden de la lista con las notas y los kilómetros. En el Inicio, «Todos» sale en el mismo orden. La API comprueba la fórmula del promedio bayesiano | Cumple |  |
+| **RF-04** | Ver los resultados en lista o cuadrícula, y el Top de lugares | Should | Se cambió entre lista y cuadrícula. El Top muestra solo locales con reseñas, del mejor al último, igual en su pantalla y en el Inicio | Cumple |  |
 | **RF-05** | Ver el perfil: fotos, descripción, dirección, horario, teléfono y si está abierto | Must | Se abrió un perfil completo. La API prueba abierto y cerrado a distintas horas, también de madrugada | Cumple | Fotos en la app publicada |
 | **RF-06** | Ver el menú con precios en dólares y en bolívares | Must | Se comprobó la cuenta: $4,50 con la tasa de Bs 500 son Bs 2.250,00. Al cambiar la tasa, cambian los bolívares | Cumple |  |
 | **RF-07** | Ver la valoración y las reseñas | Must | Se comparó la nota con las reseñas que cuentan. Un local sin reseñas dice «Aún no hay reseñas» | Cumple |  |
@@ -96,8 +96,9 @@ Todas las filas tienen además pruebas automáticas de la API, en `backend/`.
 | Qué pasaba | Cómo quedó |
 |---|---|
 | Si la app estaba abierta mientras se publicaba otra versión, una pantalla podía quedar en blanco | Recarga sola y abre bien. Además, avisa con el botón «Actualizar» ([ficha 0010](../decisiones/0010-aviso-de-version-nueva.md)) |
-| En el iPhone, los botones de la barra no respondían en la mitad de abajo (lo vio Jhonny) | Quedan por encima de la zona que el iPhone usa para salir de la app. Falta que Jhonny lo confirme en su teléfono |
-| Los tipos de comida del Inicio no tenían los de Recetas (lo pidió Jhonny) | Están los diez, con íconos, y cada uno lleva a los locales que lo venden |
+| En el iPhone, los botones de la barra no respondían en la mitad de abajo (lo vio Jhonny) | Quedan por encima de la zona que el iPhone usa para salir de la app. Jhonny lo confirmó en su teléfono |
+| Los tipos de comida del Inicio no tenían los de Recetas (lo pidió Jhonny) | Están los diez, con íconos |
+| En el Inicio solo se veían tres locales, y sus tipos de comida no se parecían a los de Recetas (lo pidió Jhonny) | Se ven todos al entrar, con «Todos», «Top» y los tipos de comida en los mismos botones que Recetas ([ficha 0011](../decisiones/0011-restaurantes-en-el-inicio.md)) |
 | Los paneles no tenían cómo volver a «Mi cuenta» (lo vio Jhonny) | Tienen «← Volver» |
 | El texto de ayuda del buscador se cortaba a 360 px | Es más corto y cabe |
 | La unidad de cada ingrediente se cortaba en computadora | Tiene su propio espacio |
