@@ -96,7 +96,7 @@ Jhonny aprobó los tres en cadena y su calendario el 31 de diciembre de 2026. Lo
 | **10 · Conectar los paneles de gestión** | Paneles del dueño y del administrador, con fotos y moderación | RF-19 a RF-24; RNF-06 | 31 dic | Terminado |
 | **11 · Probar y publicar** | Recorridos completos, tabla de requisitos y pruebas, aviso «Actualizar», repaso de textos, tipos de comida en el Inicio, capturas para la Entrega 4 y QR | Los 25 RF y los 12 RNF | 31 dic | Terminado |
 | **12 · Restaurantes en el Inicio** | Todos los locales al abrir la app, con «Todos», «Top» y tipos de comida, y los mismos botones en Recetas. Lo pidió Jhonny el 31 de diciembre | RF-02 a RF-04, RF-15; RNF-01 | 31 dic | Terminado |
-| **13 · Ajustes de experiencia de uso** | Un orden fijo para los tipos de comida, el buscador y los tipos fijos al bajar, y el aviso «Sabor Express se actualizó ✓». Lo pidió Jhonny el 31 de diciembre | RF-01, RF-02, RF-15; RNF-01, RNF-02 | 31 dic | En revisión |
+| **13 · Ajustes de experiencia de uso** | Un orden fijo para los tipos de comida, el buscador y los tipos fijos al bajar en Inicio, Restaurantes y Recetas, y el aviso «Sabor Express se actualizó ✓». Lo pidió Jhonny el 31 de diciembre | RF-01, RF-02, RF-15; RNF-01, RNF-02 | 31 dic | En revisión |
 
 ## Fase futura (no se programa ahora)
 

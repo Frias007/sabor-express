@@ -23,7 +23,7 @@ El código es uno solo: `frontend/src/componentes/Pildoras.jsx`. Lo usan el Inic
 
 ## La barra fija
 
-En Inicio y en Restaurantes, el buscador y los tipos de comida se quedan arriba al bajar por la lista ([ficha 0013](../decisiones/0013-barra-fija-al-bajar.md)).
+En Inicio, Restaurantes y Recetas, el buscador y los tipos de comida se quedan arriba al bajar por la lista ([ficha 0013](../decisiones/0013-barra-fija-al-bajar.md)).
 
 | Qué | Cómo |
 |---|---|

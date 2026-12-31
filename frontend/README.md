@@ -94,7 +94,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - **Rango de precio:** usa el precio promedio de los productos disponibles: hasta $10, de $10 a $15 y más de $15.
 - **Restaurantes en el Inicio:** al entrar está activo «Todos», en el orden de siempre. «Top» y cada tipo de comida cambian la lista ahí mismo, y al volver de un local sigue igual. Salen de 10 en 10, con «Ver más locales» ([ficha 0011](../docs/decisiones/0011-restaurantes-en-el-inicio.md)).
 - **Tipos de comida:** los del Inicio y los de Recetas comparten nombre, ícono y orden ([ficha 0012](../docs/decisiones/0012-orden-de-los-tipos-de-comida.md)). Los que agregue el administrador van al final. «Platos fuertes» no lleva botón en Inicio ni en Restaurantes, porque casi todos los locales lo tienen. Uno que hoy no venda ningún local no se muestra, para no llevar a una lista vacía; sale solo cuando un dueño lo marca en su panel.
-- **Barra fija:** en Inicio y en Restaurantes, el buscador y los tipos de comida se quedan arriba al bajar. Tocar un tipo devuelve la lista a su comienzo ([ficha 0013](../docs/decisiones/0013-barra-fija-al-bajar.md)).
+- **Barra fija:** en Inicio, Restaurantes y Recetas, el buscador y los tipos de comida se quedan arriba al bajar. Tocar un tipo devuelve la lista a su comienzo ([ficha 0013](../docs/decisiones/0013-barra-fija-al-bajar.md)).
 - **Moto:** Google Maps no ofrece rutas de moto en Venezuela, así que se abre la ruta de carro.
 - **Saludo sin cuenta:** el de Barinas, donde comienza la app. Con la sesión iniciada es el de la región de cada persona.
 - **Una opinión por persona:** cada cuenta deja una sola reseña por local y una sola valoración por receta. Así nadie infla una nota.

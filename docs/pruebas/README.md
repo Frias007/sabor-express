@@ -18,7 +18,7 @@ Una fila por cada requisito de la ERS: qué pide, cómo se probó y qué resulta
 
 - **Claude**, desde la nube, con tres herramientas:
   - **Pruebas automáticas:** programas que revisan el código solos, como un catador que prueba cada plato antes de servirlo. Son 243 en el backend y 79 en el frontend. Todas pasan.
-  - **Recorrido:** un navegador manejado por un programa que toca los botones como una persona. Son 51 pasos por los 25 RF, a 360 px de ancho. Se hizo sobre una copia de la app y de la base, para no llenar de pruebas la app publicada.
+  - **Recorrido:** un navegador manejado por un programa que toca los botones como una persona. Son 52 pasos por los 25 RF, a 360 px de ancho. Se hizo sobre una copia de la app y de la base, para no llenar de pruebas la app publicada.
   - **Medición de la app publicada:** solo mirar y tomar tiempos, sin guardar nada.
 - **Jhonny**, en su iPhone, con la app publicada o su vista previa. La columna «Jhonny» dice qué comprobó. Si está vacía, esa fila la probó solo Claude.
 
@@ -42,7 +42,7 @@ Todas las filas tienen además pruebas automáticas de la API, en `backend/`.
 | **RF-12** | Valorar de 1 a 5 estrellas con un comentario, con «Visita verificada» si hay visita | Must | Se dejó una reseña sin visita (sale sin sello) y otra con visita (sale con sello) | Cumple | Sello «Visita verificada» |
 | **RF-13** | Reportar comentarios falsos u ofensivos | Should | Se reportó una reseña con su motivo y llegó al panel del administrador | Cumple |  |
 | **RF-14** | Guardar restaurantes favoritos | Could | Se guardó un local y apareció en «Favoritos y recetas guardadas» | Cumple |  |
-| **RF-15** | Buscar recetas por nombre y categoría, primero las mejor valoradas | Must | Se buscó «pabellon», sin acento, y se filtró por categoría | Cumple |  |
+| **RF-15** | Buscar recetas por nombre y categoría, primero las mejor valoradas | Must | Se buscó «pabellon», sin acento, y se filtró por categoría. Al bajar por la lista, el buscador y las categorías siguen a la vista | Cumple |  |
 | **RF-16** | Buscar por ingredientes: con 2 faltantes o menos, primero las completas, y decir qué falta | Must | Con plátano, huevo y queso salen primero las dos tortillas completas; después, la torta («Te falta: leche») y los tequeños | Cumple |  |
 | **RF-17** | Crear y publicar recetas, guardarlas, valorarlas y comentarlas | Should | Se publicó una receta nueva; se guardó y se valoró otra | Cumple |  |
 | **RF-18** | Crear una versión propia sin modificar la original | Could | Se creó la versión y se comparó la original antes y después: quedó igual | Cumple |  |
@@ -59,7 +59,7 @@ Todas las filas tienen además pruebas automáticas de la API, en `backend/`.
 | Código | Qué pide | Cómo se probó | Resultado | Límite de la prueba | Jhonny |
 |---|---|---|---|---|---|
 | **RNF-01** | Tareas principales en tres toques o menos, con textos claros | Se contaron los toques: buscar un restaurante, 2; ver su ruta, 2; buscar una receta, 3. Al bajar por la lista, el buscador y los tipos de comida siguen a la vista, y cambiar de tipo es un toque | En parte | **Falta** la prueba que pide la ERS, con personas que no conocen la app |  |
-| **RNF-02** | Se ve y funciona desde 360 px y en computadoras | Se revisaron 11 pantallas a 360, 412, 768, 1024 y 1920 px, y los paneles a 360 y 1280: nada se sale del ancho. El recorrido completo se hizo a 360 px. La barra fija se midió en seis tamaños, de 360 a 1920 px, y en cinco se recorrió con el teclado: nunca tapa lo enfocado | Cumple |  | La usa en su iPhone |
+| **RNF-02** | Se ve y funciona desde 360 px y en computadoras | Se revisaron 11 pantallas a 360, 412, 768, 1024 y 1920 px, y los paneles a 360 y 1280: nada se sale del ancho. El recorrido completo se hizo a 360 px. La barra fija de Inicio, Restaurantes y Recetas se midió en seis tamaños, de 360 a 1920 px, y en cinco se recorrió con el teclado: nunca tapa lo enfocado | Cumple |  | La usa en su iPhone |
 | **RNF-03** | Se instala en Android, iPhone y computadoras | El navegador revisó la app publicada y no puso ningún impedimento para instalarla. Abre sin internet y lo avisa | En parte | **Falta** instalarla en un Android y en una computadora reales | Instalada en su iPhone |
 | **RNF-04** | Una búsqueda responde en 3 segundos o menos con conexión móvil | En la app publicada, con una conexión 4G lenta simulada, cinco veces: buscar «pizza», 0,3 s; por ingredientes, hasta 0,34 s; abrir la app, de 1,5 a 2,4 s | Cumple | Medido con el servidor despierto |  |
 | **RNF-05** | Publicada en la nube y disponible las 24 horas | La app, la API y la base responden. Si el servidor gratis de Render se durmió, la app dice «Despertando el servidor…» y reintenta sola | En parte | **Falta** vigilarla un día completo. Tras 15 minutos sin visitas, la primera espera cerca de un minuto |  |
@@ -99,7 +99,7 @@ Todas las filas tienen además pruebas automáticas de la API, en `backend/`.
 | En el iPhone, los botones de la barra no respondían en la mitad de abajo (lo vio Jhonny) | Quedan por encima de la zona que el iPhone usa para salir de la app. Jhonny lo confirmó en su teléfono |
 | Los tipos de comida del Inicio no tenían los de Recetas (lo pidió Jhonny) | Están los diez, con íconos |
 | En el Inicio solo se veían tres locales, y sus tipos de comida no se parecían a los de Recetas (lo pidió Jhonny) | Se ven todos al entrar, con «Todos», «Top» y los tipos de comida en los mismos botones que Recetas ([ficha 0011](../decisiones/0011-restaurantes-en-el-inicio.md)) |
-| Para cambiar de tipo de comida había que subir hasta arriba (lo pidió Jhonny) | El buscador y los tipos de comida se quedan fijos al bajar ([ficha 0013](../decisiones/0013-barra-fija-al-bajar.md)) |
+| Para cambiar de tipo de comida había que subir hasta arriba (lo pidió Jhonny) | El buscador y los tipos de comida se quedan fijos al bajar, en Inicio, Restaurantes y Recetas ([ficha 0013](../decisiones/0013-barra-fija-al-bajar.md)) |
 | Después de «Actualizar», nada decía si había funcionado (lo pidió Jhonny) | Sale «Sabor Express se actualizó ✓». Se probó con el botón, con la app cerrada de fondo, en la primera visita y sin internet |
 | Sin internet, la app podía abrir la versión anterior | Abre la última que se guardó |
 | Los paneles no tenían cómo volver a «Mi cuenta» (lo vio Jhonny) | Tienen «← Volver» |
