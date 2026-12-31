@@ -1,7 +1,8 @@
 import { IconSoup, IconTrophy, IconUser } from '@tabler/icons-react'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import Acceso from '../componentes/Acceso.jsx'
+import { BuscadorFijo, FilaFija } from '../componentes/BarraFija.jsx'
 import Boton from '../componentes/Boton.jsx'
 import Buscador from '../componentes/Buscador.jsx'
 import { Esperando } from '../componentes/Datos.jsx'
@@ -9,7 +10,7 @@ import Pildoras from '../componentes/Pildoras.jsx'
 import TarjetaRestaurante from '../componentes/TarjetaRestaurante.jsx'
 import {
   buscarRestaurantes,
-  obtenerCategoriasConLocales,
+  obtenerCategoriasParaFiltrar,
   obtenerSaludo,
   obtenerTop,
 } from '../lib/api.js'
@@ -18,6 +19,7 @@ import { contar } from '../lib/formatos.js'
 import { espacioDe, useSesion } from '../lib/sesion.js'
 import { useUbicacion } from '../lib/ubicacion.js'
 import { useConsulta } from '../lib/useConsulta.js'
+import { volverALaLista } from '../lib/volverALaLista.js'
 
 // Sin cuenta no sabemos de dónde es la persona: Django la saluda como en Barinas, donde
 // comienza Sabor Express. Mientras contesta, el saludo es este.
@@ -46,7 +48,7 @@ export default function Inicio() {
   const { usuario } = useSesion()
   const { datos: region } = useConsulta(obtenerSaludo)
   const saludo = (usuario?.region ?? region)?.saludo ?? SALUDO_DE_BARINAS
-  const { datos: categorias = [] } = useConsulta(obtenerCategoriasConLocales)
+  const { datos: categorias = [] } = useConsulta(obtenerCategoriasParaFiltrar)
 
   const [parametros, setParametros] = useSearchParams()
   const enTop = parametros.get('top') === '1'
@@ -68,8 +70,11 @@ export default function Inicio() {
 
   // «replace» evita que cada toque sume un paso al botón de volver.
   const cambiar = (nuevos) => setParametros(nuevos, { replace: true })
-  const elegir = (valor) =>
+  const comienzo = useRef(null)
+  const elegir = (valor) => {
     cambiar(valor === 'top' ? { top: 1 } : valor ? { categoria: valor } : {})
+    volverALaLista(comienzo.current)
+  }
   const verMas = () =>
     cambiar(conCambio(new URLSearchParams(window.location.search), 'ver', visibles + DE_A_CUANTOS))
 
@@ -80,15 +85,16 @@ export default function Inicio() {
     <>
       <title>Sabor Express · Dónde comer en Barinas</title>
 
-      <section className="rounded-hoja bg-marca-suave p-5 md:p-10">
+      {/* El buscador va aparte, encima del hueco de abajo, para poder quedarse fijo al bajar. */}
+      <div className="rounded-hoja bg-marca-suave p-5 pb-22 md:p-10 md:pb-27">
         <h1 className="min-h-9 text-3xl font-bold">{saludo}</h1>
-        <p className="mt-1 mb-5">¿Qué se te antoja hoy en Barinas?</p>
-        <div className="max-w-2xl">
-          <Buscador alBuscar={buscar} />
-        </div>
-      </section>
+        <p className="mt-1">¿Qué se te antoja hoy en Barinas?</p>
+      </div>
+      <BuscadorFijo className="-mt-19 md:-mt-24" suelto="mx-5 md:mx-10">
+        <Buscador alBuscar={buscar} />
+      </BuscadorFijo>
 
-      <div className="mt-3">
+      <div className="mt-7 md:mt-12 lg:mt-11">
         <Acceso
           a="/recetas"
           area="recetas"
@@ -98,8 +104,8 @@ export default function Inicio() {
         />
       </div>
 
-      <section className="mt-6 grid gap-3">
-        <h2 className="text-xl font-semibold">Restaurantes</h2>
+      <h2 className="mt-6 mb-2 text-xl font-semibold">Restaurantes</h2>
+      <FilaFija>
         <Pildoras
           etiqueta="Tipos de comida"
           opciones={[
@@ -110,7 +116,12 @@ export default function Inicio() {
           elegida={enTop ? 'top' : categoria}
           alElegir={elegir}
         />
-        <div className="flex items-center justify-between gap-4">
+      </FilaFija>
+      <div className="mt-1 grid gap-3">
+        <div
+          ref={comienzo}
+          className="flex scroll-mt-[calc(var(--tapado)+0.25rem)] items-center justify-between gap-4"
+        >
           <p role="status" className="font-semibold">
             {atrasados
               ? 'Buscando…'
@@ -154,7 +165,7 @@ export default function Inicio() {
             Ver más locales
           </Boton>
         )}
-      </section>
+      </div>
 
       <section className="mt-8">
         <h2 className="sr-only">Tu cuenta</h2>

@@ -1,5 +1,15 @@
 @import "tailwindcss";
 
+/*
+ * Cuándo se fija el buscador: siempre, menos si la pantalla es muy baja, como un teléfono
+ * acostado o el texto agrandado al máximo. Ahí taparía casi toda la lista.
+ */
+@custom-variant fija {
+  @media (min-height: 30rem), (min-height: 22rem) and (max-width: 35rem) {
+    @slot;
+  }
+}
+
 /* Tokens de diseño: copia exacta de docs/diseno/tokens.md. */
 @theme {
   /* Letra */
@@ -50,7 +60,46 @@
   }
 }
 
+/*
+ * Lo que se queda fijo arriba, de afuera hacia adentro: la hora, el encabezado (en el teléfono
+ * no se fija), los avisos, el buscador y los tipos de comida. El alto de los avisos y el de los
+ * tipos cambia: los mide useAltoEnCss.js.
+ */
+:root {
+  --alto-avisos: 0px;
+  --alto-fila: 0px;
+  --tope: calc(var(--orilla-arriba) + var(--alto-avisos));
+  --tope-fila: calc(var(--tope) + 3.75rem);
+  --tapado: var(--tope);
+}
+@media (min-width: 48rem) {
+  :root {
+    --tope: calc(4rem + var(--alto-avisos));
+  }
+}
+@media (min-width: 64rem) {
+  :root {
+    --tope-fila: var(--tope);
+  }
+}
+@variant fija {
+  :root:has(.fila-fija) {
+    --tapado: calc(var(--tope-fila) + var(--alto-fila));
+  }
+}
+
 @layer base {
+  /*
+   * Al moverse con el teclado, el navegador trae a la vista lo enfocado. Este margen evita que
+   * lo deje debajo de la barra de arriba o de la navegación de abajo (WCAG 2.2, 2.4.11).
+   */
+  main :is(a, button, input, select, textarea, summary) {
+    scroll-margin-block: calc(var(--tapado) + 1rem) calc(5rem + var(--orilla-abajo));
+  }
+  main .barra-fija :is(a, button, input) {
+    scroll-margin-top: 0;
+  }
+
   body {
     @apply bg-white text-base text-tinta antialiased;
     /* Con el teléfono acostado, la cámara queda a un lado. */

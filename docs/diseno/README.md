@@ -15,10 +15,24 @@ En toda la app son píldoras y funcionan igual. Quien aprende a usarlos en una p
 | Sin elegir | Fondo blanco y borde `borde-campo` |
 | Elegido | Lleno con el color de su área: naranja en restaurantes y verde en recetas |
 | El primero | «Todos» o «Todas», activo al entrar y sin ícono |
+| Orden | Fijo: primero qué se come, de lo más típico de Barinas a lo menos; después el momento de comer, en el orden del día ([ficha 0012](../decisiones/0012-orden-de-los-tipos-de-comida.md)) |
 | Al tocar | La lista de abajo cambia ahí mismo |
 | Muchos | En el teléfono se deslizan con el dedo; en la computadora se ven todos |
 
-El código es uno solo: `frontend/src/componentes/Pildoras.jsx`. Lo usan el Inicio, Restaurantes y Recetas.
+El código es uno solo: `frontend/src/componentes/Pildoras.jsx`. Lo usan el Inicio, Restaurantes y Recetas. «Platos fuertes» solo lleva botón en Recetas ([ficha 0012](../decisiones/0012-orden-de-los-tipos-de-comida.md)).
+
+## La barra fija
+
+En Inicio, Restaurantes y Recetas, el buscador y los tipos de comida se quedan arriba al bajar por la lista ([ficha 0013](../decisiones/0013-barra-fija-al-bajar.md)).
+
+| Qué | Cómo |
+|---|---|
+| Alto en el teléfono | 116 px: una fila para el buscador y otra para los tipos de comida |
+| En la computadora | El buscador entra en el encabezado |
+| Fija | Fondo blanco y sombra `tarjeta`. Suelta, sin fondo ni sombra |
+| Al tocar un tipo | La lista vuelve a su comienzo |
+| Con el teclado | Lo enfocado nunca queda debajo de la barra (WCAG 2.2, 2.4.11) |
+| Pantalla muy baja | No se fija |
 
 En la Fase 1 las pantallas se construyen con estos tokens, siguiendo el mapa de navegación de la Figura 20.
 

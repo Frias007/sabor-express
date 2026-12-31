@@ -57,3 +57,43 @@ describe('el aviso «Hay una versión nueva»', () => {
     expect(fetch).toHaveBeenCalledTimes(2)
   })
 })
+
+describe('el aviso «Sabor Express se actualizó»', () => {
+  const DOS = pagina('index-B2.js')
+  let anotarVersion
+  let guardado
+  const libreta = {
+    getItem: (nombre) => guardado.get(nombre) ?? null,
+    setItem: (nombre, valor) => guardado.set(nombre, valor),
+  }
+
+  beforeEach(async () => {
+    guardado = new Map()
+    ;({ anotarVersion } = await import('./version.js'))
+  })
+
+  it('no sale en la primera visita ni al volver a abrir la misma versión', () => {
+    expect(anotarVersion(ABIERTA, libreta)).toBe(false)
+    expect(anotarVersion(ABIERTA, libreta)).toBe(false)
+  })
+
+  it('sale una sola vez con cada versión nueva', () => {
+    anotarVersion(ABIERTA, libreta)
+    expect(anotarVersion(DOS, libreta)).toBe(true)
+    expect(anotarVersion(DOS, libreta)).toBe(false)
+    expect(anotarVersion(pagina('index-C3.js'), libreta)).toBe(true)
+  })
+
+  it('no sale si, sin internet, se abre una versión anterior y después la última', () => {
+    anotarVersion(ABIERTA, libreta)
+    anotarVersion(DOS, libreta)
+    expect(anotarVersion(ABIERTA, libreta)).toBe(false)
+    expect(anotarVersion(DOS, libreta)).toBe(false)
+  })
+
+  it('se calla si el navegador no deja guardar', () => {
+    const cerrada = { getItem: () => null, setItem: () => { throw new Error('sin permiso') } }
+    expect(anotarVersion(ABIERTA, cerrada)).toBe(false)
+    expect(anotarVersion(DOS, undefined)).toBe(false)
+  })
+})

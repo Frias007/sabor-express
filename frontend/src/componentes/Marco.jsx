@@ -8,6 +8,8 @@ import {
 import { useEffect, useRef } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigationType } from 'react-router'
 import AvisoDelServidor from './AvisoDelServidor.jsx'
+import { useAltoEnCss } from '../lib/useAltoEnCss.js'
+import AvisoDeActualizada from './AvisoDeActualizada.jsx'
 import AvisoDeVersion from './AvisoDeVersion.jsx'
 
 // Cada sección con el color de su área (docs/diseno/tokens.md).
@@ -89,9 +91,10 @@ function Navegacion({ className, claseEnlace }) {
 /** Lo que rodea a todas las pantallas: marca, navegación y pie. */
 export default function Marco() {
   useSubirAlNavegar()
+  const avisos = useAltoEnCss('--alto-avisos')
 
   return (
-    <div className="flex min-h-dvh flex-col pt-(--orilla-arriba) max-md:pb-[calc(4rem+var(--orilla-abajo))]">
+    <div className="flex overflow-x-clip min-h-dvh flex-col pt-(--orilla-arriba) max-md:pb-[calc(4rem+var(--orilla-abajo))]">
       <a
         href="#contenido"
         className="absolute top-0 z-50 -translate-y-full rounded-campo bg-tinta p-3 text-white focus:translate-y-0"
@@ -116,10 +119,11 @@ export default function Marco() {
         </div>
       </header>
       {/* Los avisos se quedan a la vista aunque se baje por la pantalla. */}
-      <div className="sticky top-(--orilla-arriba) z-40 md:top-16">
+      <div ref={avisos} className="sticky top-(--orilla-arriba) z-40 md:top-16">
         <AvisoDeVersion />
         <AvisoDelServidor />
       </div>
+      <AvisoDeActualizada />
 
       <main id="contenido" className="mx-auto w-full max-w-6xl grow px-4 pt-4 pb-8 md:pt-8">
         <Outlet />

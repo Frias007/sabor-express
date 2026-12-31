@@ -15,6 +15,7 @@ import {
   olvidarSesion,
   sesionGuardada,
 } from './sesionGuardada.js'
+import { ayudaAElegir, enOrdenDeComida } from './tiposDeComida.js'
 import { CENTRO_DE_BARINAS } from './ubicacion.js'
 
 /** ('/restaurantes', { q: 'pizza', abierto: true }) → «/restaurantes?q=pizza&abierto=1». */
@@ -38,6 +39,12 @@ function desde(punto) {
 
 const consultar = (ruta, senal) => pedir('GET', ruta, { senal })
 
+const consultarTipos = async (ruta, senal) => enOrdenDeComida(await consultar(ruta, senal))
+
+/** Un local listo para mostrar: dice si es de ejemplo y trae sus tipos de comida en orden. */
+const prepararLocal = (local) =>
+  marcarLocal({ ...local, categorias: enOrdenDeComida(local.categorias) })
+
 // No existe o ya no se puede: alguien lo cambió antes y la pantalla quedó vieja.
 const QUEDO_VIEJA = [404, 409]
 
@@ -60,25 +67,28 @@ const alternar = (ruta, guardado) => guardar(guardado ? 'PUT' : 'DELETE', ruta)
 
 export async function buscarRestaurantes({ punto, texto, ...filtros }, senal) {
   const ruta = conDatos('/restaurantes', { q: texto, ...filtros, ...desde(punto) })
-  return (await consultar(ruta, senal)).map(marcarLocal)
+  return (await consultar(ruta, senal)).map(prepararLocal)
 }
 
 export async function obtenerTop({ punto, cantidad }, senal) {
   const ruta = conDatos('/restaurantes/top', { cantidad, ...desde(punto) })
-  return (await consultar(ruta, senal)).map(marcarLocal)
+  return (await consultar(ruta, senal)).map(prepararLocal)
 }
 
 export async function obtenerRestaurante({ id, punto }, senal) {
-  return marcarLocal(await consultar(conDatos(`/restaurantes/${id}`, desde(punto)), senal))
+  return prepararLocal(await consultar(conDatos(`/restaurantes/${id}`, desde(punto)), senal))
 }
 
 export const obtenerResenas = ({ id }, senal) => consultar(`/restaurantes/${id}/resenas`, senal)
 
-export const obtenerCategorias = (_, senal) => consultar('/categorias', senal)
+export const obtenerCategorias = (_, senal) => consultarTipos('/categorias', senal)
 
-/** Solo las que hoy vende algún local: así ningún botón lleva a una lista vacía. */
-export const obtenerCategoriasConLocales = async (_, senal) =>
-  (await obtenerCategorias(_, senal)).filter(({ locales }) => locales !== 0)
+/**
+ * Las que llevan botón en el Inicio y en Restaurantes: las que hoy vende algún local, para no
+ * llevar a una lista vacía, y que ayudan a elegir.
+ */
+export const obtenerCategoriasParaFiltrar = async (_, senal) =>
+  (await obtenerCategorias(_, senal)).filter((tipo) => tipo.locales !== 0 && ayudaAElegir(tipo))
 
 export const obtenerTasa = async (_, senal) => marcarTasa(await consultar('/tasa', senal))
 
@@ -119,7 +129,7 @@ export function cerrarSesion() {
 }
 
 export async function obtenerFavoritos({ punto }, senal) {
-  return (await consultar(conDatos('/favoritos', desde(punto)), senal)).map(marcarLocal)
+  return (await consultar(conDatos('/favoritos', desde(punto)), senal)).map(prepararLocal)
 }
 
 export const cambiarFavorito = ({ restaurante_id, guardar: guardado }) =>
@@ -147,7 +157,8 @@ export const buscarPorIngredientes = ({ tengo }, senal) =>
 
 export const obtenerReceta = ({ id }, senal) => consultar(`/recetas/${id}`, senal)
 
-export const obtenerCategoriasDeReceta = (_, senal) => consultar('/recetas/categorias', senal)
+export const obtenerCategoriasDeReceta = (_, senal) =>
+  consultarTipos('/recetas/categorias', senal)
 
 export const obtenerIngredientes = (_, senal) => consultar('/ingredientes', senal)
 
@@ -228,7 +239,7 @@ export const responderResena = ({ resena_id, ...cuerpo }) =>
 
 export async function obtenerRestaurantesPorRevisar(_, senal) {
   const { restaurantes, reclamos } = await consultar('/administracion/restaurantes', senal)
-  return { restaurantes: restaurantes.map(marcarLocal), reclamos }
+  return { restaurantes: restaurantes.map(prepararLocal), reclamos }
 }
 
 /** Pasa un local, un reclamo o una reseña a otro estado (Figuras 15 y 16). */
@@ -252,8 +263,10 @@ export const registrarTasa = ({ valor_bs }) =>
     repetible: true,
   })
 
-export const obtenerCategoriasConUso = (_, senal) =>
-  consultar('/administracion/categorias', senal)
+export async function obtenerCategoriasConUso(_, senal) {
+  const { restaurantes, recetas } = await consultar('/administracion/categorias', senal)
+  return { restaurantes: enOrdenDeComida(restaurantes), recetas: enOrdenDeComida(recetas) }
+}
 
 /** Con «id» le cambia el nombre; sin él, la agrega. «lista» es «restaurantes» o «recetas». */
 export const guardarCategoria = ({ lista, id, nombre }) =>

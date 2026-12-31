@@ -1,7 +1,8 @@
 import { IconBasket, IconPlus } from '@tabler/icons-react'
-import { useMemo } from 'react'
+import { useMemo, useRef } from 'react'
 import { useNavigate, useSearchParams } from 'react-router'
 import Acceso from '../../componentes/Acceso.jsx'
+import { BuscadorFijo, FilaFija } from '../../componentes/BarraFija.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import BotonConCuenta from '../../componentes/BotonConCuenta.jsx'
 import Buscador from '../../componentes/Buscador.jsx'
@@ -12,6 +13,7 @@ import { buscarRecetas, obtenerCategoriasDeReceta } from '../../lib/api.js'
 import { conCambio } from '../../lib/filtros.js'
 import { contar } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
+import { volverALaLista } from '../../lib/volverALaLista.js'
 
 /** Buscador de recetas por nombre y categoría, con las mejor valoradas primero (RF-15). */
 export default function Recetas() {
@@ -28,15 +30,18 @@ export default function Recetas() {
 
   const { datos: recetas, atrasados } = consulta
 
-  const cambiar = (nombre, valor) =>
+  const comienzo = useRef(null)
+  const cambiar = (nombre, valor) => {
     setParametros(conCambio(new URLSearchParams(window.location.search), nombre, valor), {
       replace: true,
     })
+    volverALaLista(comienzo.current)
+  }
 
   return (
     <>
       <title>Recetas · Sabor Express</title>
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4">
+      <div className="mb-1 flex flex-wrap items-center justify-between gap-x-4">
         <h1 className="text-2xl font-semibold">Recetas</h1>
         <BotonConCuenta
           motivo="Para publicar tus recetas necesitas una cuenta."
@@ -51,7 +56,7 @@ export default function Recetas() {
         </BotonConCuenta>
       </div>
 
-      <div className="grid gap-3">
+      <BuscadorFijo>
         <Buscador
           key={texto}
           inicial={texto}
@@ -61,6 +66,8 @@ export default function Recetas() {
           alBuscar={(nuevo) => cambiar('q', nuevo)}
           alBorrar={() => cambiar('q', null)}
         />
+      </BuscadorFijo>
+      <div className="mt-2 mb-2 lg:mt-1">
         <Acceso
           a="/recetas/ingredientes"
           area="recetas"
@@ -68,6 +75,8 @@ export default function Recetas() {
           titulo="¿Qué tienes en casa?"
           texto="Marca tus ingredientes y te decimos qué puedes preparar."
         />
+      </div>
+      <FilaFija>
         <Pildoras
           etiqueta="Categorías"
           area="recetas"
@@ -78,8 +87,14 @@ export default function Recetas() {
           elegida={categoria}
           alElegir={(id) => cambiar('categoria', id)}
         />
+      </FilaFija>
 
-        <p role="status" className="font-semibold">
+      <div className="mt-1 grid gap-3">
+        <p
+          ref={comienzo}
+          role="status"
+          className="scroll-mt-[calc(var(--tapado)+0.25rem)] font-semibold"
+        >
           {atrasados ? 'Buscando…' : recetas && contar(recetas.length, 'receta')}
         </p>
         <h2 className="sr-only">Recetas encontradas</h2>

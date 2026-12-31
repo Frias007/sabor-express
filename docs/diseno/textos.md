@@ -30,12 +30,15 @@ Como un mesonero amable de Barinas: cercano, claro y sin rodeos.
 | **Favorito** | Guardar un local | Me gusta |
 | **Guardar** | Guardar una receta o los cambios de un formulario | |
 | **Iniciar sesión**, **Cerrar sesión** | Entrar y salir de la cuenta | Loguearse, salir |
+| **Cerrar** | La × que quita una hoja o un aviso | Descartar |
 | **← Volver** | Regresar a la pantalla anterior | Atrás |
 
 ## Botones, avisos y errores
 
 - **Botones:** un verbo que diga qué va a pasar: «Aprobar», «Agregar plato», «Ver 2 locales». Nunca «Aceptar» ni «OK».
 - **Mientras trabaja:** el mismo verbo, con puntos suspensivos: «Guardando…», «Actualizando…».
+- **Al terminar:** el resultado en pasado y con ✓: «Guardado ✓», «Sabor Express se actualizó ✓».
+- **Versión de la app:** «Hay una versión nueva» cuando falta traerla, con el botón «Actualizar». «Sabor Express se actualizó ✓» cuando ya llegó. No se dice «release», «build» ni el número.
 - **Pantalla vacía:** dice qué falta y ofrece un paso: «No conseguimos nada con “sushi”», con el botón «Quitar filtros» si los hay.
 - **Error de un campo:** va debajo de ese campo, con un ejemplo de lo correcto: «como 8 o 7,50».
 - **Falla general:** «Inténtalo otra vez en un rato».
