@@ -14,7 +14,6 @@ import {
   enTelefono,
   horarioSemanal,
   NBSP,
-  precioBs,
 } from './formatos.js'
 import { enlaceDeRuta, MEDIOS } from './googleMaps.js'
 import { espacioDe, leerVolver } from './sesion.js'
@@ -29,12 +28,6 @@ describe('precios (RF-06)', () => {
     expect(enDolares('7.50')).toBe('$7,50')
     expect(normal(enBolivares(4000))).toBe('Bs 4.000,00')
     expect(normal(enBolivares(1234567.5))).toBe('Bs 1.234.567,50')
-  })
-
-  it('convierte con la tasa sin perder céntimos', () => {
-    expect(precioBs('8.00', '500.00')).toBe(4000)
-    expect(precioBs('1.10', '3.30')).toBe(3.63)
-    expect(precioBs('0.05', '412.37')).toBe(20.62)
   })
 })
 

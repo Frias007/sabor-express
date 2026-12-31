@@ -68,19 +68,18 @@ async function llamar(metodo, ruta, { cuerpo, token, limite, senal }) {
 
   const cabeceras = {}
   if (token) cabeceras.Authorization = `Token ${token}`
-  if (cuerpo !== undefined) cabeceras['Content-Type'] = 'application/json'
+  // Un formulario con una foto va tal cual: el navegador le pone su propia cabecera.
+  const esFormulario = cuerpo instanceof FormData
+  if (cuerpo !== undefined && !esFormulario) cabeceras['Content-Type'] = 'application/json'
 
   try {
     const respuesta = await fetch(API + ruta, {
       method: metodo,
       headers: cabeceras,
-      body: cuerpo === undefined ? undefined : JSON.stringify(cuerpo),
+      body: esFormulario ? cuerpo : JSON.stringify(cuerpo),
       signal: control.signal,
     })
     const texto = await respuesta.text()
-    if (DORMIDO.includes(respuesta.status)) throw new SinRespuesta()
-    ultimaRespuesta = Date.now()
-
     let datos = null
     try {
       datos = texto ? JSON.parse(texto) : null
@@ -88,6 +87,9 @@ async function llamar(metodo, ruta, { cuerpo, token, limite, senal }) {
       // Una página en vez de JSON: si dice que todo salió bien, no la mandó Django.
       if (respuesta.ok) throw new SinRespuesta()
     }
+    // Un 503 con explicación sí es de Django: falla el servicio de las fotos, no él.
+    if (DORMIDO.includes(respuesta.status) && !datos?.detail) throw new SinRespuesta()
+    ultimaRespuesta = Date.now()
     if (!respuesta.ok) throw leerError(respuesta.status, datos)
     return datos
   } catch (error) {

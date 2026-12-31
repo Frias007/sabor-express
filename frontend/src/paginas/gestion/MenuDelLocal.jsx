@@ -6,9 +6,8 @@ import { Campo, Casilla } from '../../componentes/Campo.jsx'
 import Confirmar from '../../componentes/Confirmar.jsx'
 import Formulario from '../../componentes/Formulario.jsx'
 import Hoja from '../../componentes/Hoja.jsx'
-import { guardarPlato, obtenerTasa, quitarPlato } from '../../lib/apiDeGestion.js'
-import { enBolivares, enDolares, precioBs } from '../../lib/formatos.js'
-import { useConsulta } from '../../lib/useConsulta.js'
+import { guardarPlato, quitarPlato } from '../../lib/api.js'
+import { enBolivares, enDolares } from '../../lib/formatos.js'
 import { useEnvio } from '../../lib/useEnvio.js'
 
 const PLATO_NUEVO = { nombre: '', precio_usd: '', disponible: true }
@@ -63,7 +62,6 @@ function FormularioDePlato({ plato, restaurante_id, alCerrar, alQuitar }) {
 /** Menú y precios del local (RF-20). */
 export default function MenuDelLocal() {
   const local = useOutletContext()
-  const { datos: tasa } = useConsulta(obtenerTasa)
   const [editado, setEditado] = useState(null)
   const [porQuitar, setPorQuitar] = useState(null)
 
@@ -94,10 +92,8 @@ export default function MenuDelLocal() {
             </span>
             <span className="shrink-0 text-right">
               <strong className="block font-semibold">{enDolares(plato.precio_usd)}</strong>
-              {tasa && (
-                <span className="text-sm text-tinta-suave">
-                  {enBolivares(precioBs(plato.precio_usd, tasa.valor_bs))}
-                </span>
+              {plato.precio_bs && (
+                <span className="text-sm text-tinta-suave">{enBolivares(plato.precio_bs)}</span>
               )}
             </span>
             <button

@@ -3,9 +3,9 @@ import { useState } from 'react'
 import Aviso from '../../componentes/Aviso.jsx'
 import Boton from '../../componentes/Boton.jsx'
 import Confirmar from '../../componentes/Confirmar.jsx'
-import { Cargando } from '../../componentes/Datos.jsx'
+import { Esperando } from '../../componentes/Datos.jsx'
 import Resena from '../../componentes/Resena.jsx'
-import { decidirResena, obtenerResenasReportadas, revisarResena } from '../../lib/apiDeGestion.js'
+import { cambiarEstadoDeLaResena, obtenerResenasReportadas } from '../../lib/api.js'
 import { enFecha } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import { useEnvio } from '../../lib/useEnvio.js'
@@ -13,12 +13,12 @@ import EstadoDelRegistro from './EstadoDelRegistro.jsx'
 
 /** Revisar los reportes y ocultar reseñas falsas u ofensivas (RF-23, Figura 16). */
 export default function ModerarResenas() {
-  const { datos: resenas, cargando } = useConsulta(obtenerResenasReportadas)
+  const consulta = useConsulta(obtenerResenasReportadas)
   const [porOcultar, setPorOcultar] = useState(null)
-  const revision = useEnvio(revisarResena)
-  const decision = useEnvio(decidirResena)
+  const cambio = useEnvio(cambiarEstadoDeLaResena)
 
-  if (cargando) return <Cargando />
+  const { datos: resenas } = consulta
+  if (!resenas) return <Esperando consulta={consulta} />
 
   return (
     <section>
@@ -26,18 +26,18 @@ export default function ModerarResenas() {
       <p className="mt-1 mb-4 max-w-2xl text-tinta-suave">
         Oculta solo las falsas u ofensivas. Una mala opinión también es una opinión.
       </p>
-      {(revision.error ?? decision.error) && (
+      {cambio.error && (
         <Aviso tipo="error" className="mb-3">
-          {revision.error ?? decision.error}
+          {cambio.error}
         </Aviso>
       )}
-      {resenas?.length === 0 && (
+      {resenas.length === 0 && (
         <p className="rounded-tarjeta bg-superficie px-5 py-6 text-center text-tinta-suave">
           Estás al día. No hay reportes por revisar.
         </p>
       )}
       <ul className="grid items-start gap-3 lg:grid-cols-2">
-        {resenas?.map((resena) => (
+        {resenas.map((resena) => (
           <li
             key={resena.id}
             className="rounded-tarjeta border border-borde px-4 pt-4 pb-4 shadow-tarjeta"
@@ -63,19 +63,25 @@ export default function ModerarResenas() {
             {resena.estado === 'REPORTADA' ? (
               <Boton
                 area="gestion"
-                onClick={() => revision.enviar({ id: resena.id })}
+                disabled={cambio.enviando}
+                onClick={() => cambio.enviar({ id: resena.id, estado: 'EN_REVISION' })}
                 className="mt-4 w-full"
               >
                 Empezar a revisar
               </Boton>
             ) : (
               <div className="mt-4 grid grid-cols-[1fr_auto] gap-3">
-                <Boton variante="peligro" onClick={() => setPorOcultar(resena)}>
+                <Boton
+                  variante="peligro"
+                  disabled={cambio.enviando}
+                  onClick={() => setPorOcultar(resena)}
+                >
                   Ocultar
                 </Boton>
                 <Boton
                   area="gestion"
-                  onClick={() => decision.enviar({ id: resena.id, ocultar: false })}
+                  disabled={cambio.enviando}
+                  onClick={() => cambio.enviar({ id: resena.id, estado: 'PUBLICADA' })}
                 >
                   Dejarla publicada
                 </Boton>
@@ -90,8 +96,8 @@ export default function ModerarResenas() {
           titulo="¿Ocultar esta reseña?"
           texto={`Nadie volverá a verla y dejará de contar en la nota de ${porOcultar.local}. No se puede deshacer.`}
           boton="Ocultar"
-          accion={decidirResena}
-          pedido={{ id: porOcultar.id, ocultar: true }}
+          accion={cambiarEstadoDeLaResena}
+          pedido={{ id: porOcultar.id, estado: 'OCULTA' }}
           alCerrar={() => setPorOcultar(null)}
         />
       )}

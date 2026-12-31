@@ -22,13 +22,6 @@ export function enDolares(precio) {
   return `$${(Number.isInteger(valor) ? ENTERO : CON_DOS).format(valor)}`
 }
 
-/** Precio en bolívares según la tasa. Se cuenta en céntimos para no perder exactitud. */
-export function precioBs(precioUsd, tasa) {
-  const centavos = Math.round(Number(precioUsd) * 100)
-  const centimosPorDolar = Math.round(Number(tasa) * 100)
-  return Math.round((centavos * centimosPorDolar) / 100) / 100
-}
-
 /** 4000 → «Bs 4.000,00». */
 export const enBolivares = (monto) => `Bs${NBSP}${CON_DOS.format(monto)}`
 

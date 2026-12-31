@@ -11,7 +11,7 @@ Proyecto de la materia Arquitecturas Software, sección FS-01, UNELLEZ (Barinas)
 
 ## Estado
 
-**Fase 4 · Frontend PWA.** La app ya trabaja con datos de verdad: React le pide los restaurantes, la cuenta, las reseñas y las recetas a Django, que los busca en Supabase. También se puede instalar en el teléfono y en la computadora. Los paneles del dueño y del administrador son todavía una vista de muestra: se conectan en la Fase 5. El avance se sigue en [docs/fases](docs/fases/README.md).
+**Fase 5 · Participación y gestión.** Las 16 pantallas trabajan con datos de verdad: React le pide todo a Django, que lo busca en Supabase. El dueño ya maneja su local desde su panel, y el administrador aprueba, modera y cuida el contenido. La app se puede instalar en el teléfono y en la computadora. Falta la prueba completa y la publicación final. El avance se sigue en [docs/fases](docs/fases/README.md).
 
 ## Cómo está hecho
 

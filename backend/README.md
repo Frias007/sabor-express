@@ -2,7 +2,7 @@
 
 Es la cocina de Sabor Express. Recibe los pedidos que llegan por la ventanilla (la API REST), aplica las reglas de negocio y busca o guarda los datos en la despensa (PostgreSQL).
 
-**Estado:** publicado en Render y conectado a Supabase, con las 22 tablas y los datos de la demo. La API REST responde los 25 requisitos funcionales. Las pantallas se conectan con ella en la Fase 4.
+**Estado:** publicado en Render y conectado a Supabase, con las 22 tablas y los datos de la demo. La API REST responde los 25 requisitos funcionales y las 16 pantallas ya trabajan con ella.
 
 **Tecnología:** Python 3.13, Django 5.2 LTS, Django REST Framework y GeoDjango. Se publica en Render con Docker.
 
@@ -204,7 +204,7 @@ La ERS dice que ese rol lo asigna el equipo. Por eso no hay ninguna dirección d
 UPDATE usuario SET rol = 'ADMINISTRADOR' WHERE correo = 'correo@ejemplo.com';
 ```
 
-Debe ser una cuenta sin locales.
+Debe ser una cuenta sin locales. Al abrir **Mi cuenta** en la app, aparece el panel del administrador; no hace falta salir y volver a entrar.
 
 ## Comandos
 

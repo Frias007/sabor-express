@@ -2,7 +2,7 @@
 
 Es el mesonero de Sabor Express: lo que la persona ve y toca. Muestra las pantallas, toma el pedido y lo lleva a la ventanilla (la API REST). No guarda datos ni decide reglas; eso lo hace la cocina, en `backend/`.
 
-**Estado:** las 16 pantallas de la Figura 20. Inicio, Restaurantes, Recetas y Mi cuenta trabajan con la API: lo que alguien publica se guarda en la base de datos y lo ven los demás. Los paneles de Gestión son una **vista de muestra** con datos de ejemplo hasta que se conecten en el Hilo 10. Las pantallas nacieron como prototipo en React ([por qué se hizo así](../docs/decisiones/0002-pantallas-en-react.md)).
+**Estado:** las 16 pantallas de la Figura 20 trabajan con la API: lo que alguien guarda queda en la base de datos y lo ven los demás. Las pantallas nacieron como prototipo en React ([por qué se hizo así](../docs/decisiones/0002-pantallas-en-react.md)).
 
 **Sitio en Netlify:** <https://sabor-express-barinas.netlify.app>. Cada pull request tiene además su propia vista previa: `https://deploy-preview-NÚMERO--sabor-express-barinas.netlify.app`.
 
@@ -32,8 +32,7 @@ frontend/
     ├── paginas/         Una pantalla por archivo: restaurantes/, recetas/, cuenta/ y gestion/
     ├── componentes/     Piezas que se repiten (tarjeta, buscador, botón, formulario)
     ├── lib/             La ventanilla (api.js), la sesión y los formatos de precios, horas y textos
-    ├── sw.js            El ayudante que deja la app instalada y la abre sin internet
-    └── ejemplo/         Cocina de mentira. Solo la usan los paneles, hasta el Hilo 10
+    └── sw.js            El ayudante que deja la app instalada y la abre sin internet
 ```
 
 ## Cómo habla con Django
@@ -47,9 +46,12 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 | `errores.js` | Traduce los errores de Django: un aviso general o uno por cada campo |
 | `sesionGuardada.js` | Guarda el token en el teléfono ([ficha 0008](../docs/decisiones/0008-donde-vive-el-token.md)) |
 | `useConsulta.js` y `useEnvio.js` | Lo que usa cada pantalla para pedir datos y para guardarlos |
+| `fotos.js` | Achica la foto antes de enviarla y le quita los datos escondidos, como el lugar donde se tomó |
 | `demo.js` | Dice qué locales y qué tasas son inventados. La base de datos no lo sabe |
 
 **Buscar «pizza», paso a paso:** la pantalla llama a `buscarRestaurantes`. `api.js` arma la dirección `/restaurantes?q=pizza` y `servidor.js` la envía. Django busca en PostgreSQL y responde en JSON. React dibuja una tarjeta por cada local.
+
+**Subir una foto, paso a paso:** el dueño la elige y `fotos.js` hace una copia en JPG de 1600 px como máximo. `servidor.js` la envía como archivo, no como JSON. Django comprueba que el local sea suyo y que de verdad sea una foto, la guarda en Cloudinary y anota el enlace en PostgreSQL ([ficha 0007](../docs/decisiones/0007-api-de-gestion-y-fotos.md)). Si se eligen varias, van de una en una: si una falla, las anteriores ya quedaron.
 
 ## Cómo se instala (RNF-03)
 
@@ -93,6 +95,9 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - **Recetas sin foto:** la tabla `receta` de la Figura 24 no tiene ese campo. Cada categoría se muestra con un ícono.
 - **Ingrediente que no está en la lista:** quien publica una receta lo escribe y se suma. Si ya existe con otro acento o en plural, se usa el que había.
 - **Quién pasa a ser dueño:** la cuenta cambia a dueño al enviar el registro o el reclamo. El local no se publica hasta que el administrador lo aprueba. Si lo que reclama ya está publicado, sigue visible mientras tanto.
+- **Reclamar un local:** la persona escribe cómo se puede comprobar que es suyo. Ese mensaje y su correo los ve solo el administrador.
+- **Quitar una foto o un plato:** la app pregunta antes, porque no se puede deshacer.
+- **Dos administradores a la vez:** si otro decidió primero, la app lo dice y pone la lista al día.
 - **Nombre del local:** el dueño edita sus datos, menos el nombre que el administrador aprobó.
 - **Reseña oculta:** es una decisión final, como en la Figura 16. La persona que modera primero la pasa a «En revisión».
 - **Tasa del día:** si se registra dos veces el mismo día, se corrige la de hoy en lugar de duplicarla.
@@ -103,6 +108,15 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - La persona se registra o inicia sesión y Django le entrega un token. La sesión sigue abierta al cerrar la app.
 - Quien no tiene cuenta puede mirar todo. Al tocar algo que la necesita (guardar, reseñar, confirmar visita), la app le invita a entrar y después lo devuelve a donde estaba.
 - La pantalla revisa la sesión y el rol (`SoloPara.jsx`), pero la que protege de verdad es la API: lo que está en el navegador se puede cambiar.
+
+| Quién | Registrar o reclamar | Panel del dueño | Panel del administrador |
+|---|---|---|---|
+| Visitante | Le pide entrar | Le pide entrar | Le pide entrar |
+| USUARIO | Sí, y pasa a ser DUEÑO | No | No |
+| DUEÑO | Sí | Sí, solo sus locales | No |
+| ADMINISTRADOR | No: quien aprueba no puede tener locales | No | Sí |
+
+- El rol de administrador lo asigna el equipo en Supabase ([cómo se hace](../backend/README.md#la-cuenta-de-administrador)). La app se entera al abrir **Mi cuenta**.
 - Las vistas previas de Netlify usan **la misma base de datos** que la app publicada. Para probar reseñas, mejor en un local marcado «Ejemplo».
 
 ## Comandos
