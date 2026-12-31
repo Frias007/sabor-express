@@ -35,7 +35,7 @@ No piden cuenta y se pueden abrir en el navegador.
 | `GET /restaurantes/top` | Los mejor valorados. `cantidad` va de 1 a 20; si falta, son 5 | RF-04 |
 | `GET /restaurantes/{id}` | El perfil, el menú en $ y Bs, la distancia y las coordenadas para la ruta | RF-05, RF-06, RF-08, RF-09 |
 | `GET /restaurantes/{id}/resenas` | Sus reseñas, de la más nueva a la más vieja | RF-07 |
-| `GET /categorias` | Los tipos de comida, para el filtro | RF-02 |
+| `GET /categorias` | Los tipos de comida y cuántos locales visibles tiene cada uno (`locales`) | RF-02 |
 | `GET /tasa` | Cuántos bolívares vale un dólar, según la última tasa registrada | RF-06 |
 | `GET /restaurantes/sin-dueno` | Los publicados que su dueño todavía puede reclamar | RF-19 |
 | `GET /regiones` | Los estados que se eligen al registrarse, con su saludo | RF-10 |

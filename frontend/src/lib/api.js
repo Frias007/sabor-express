@@ -76,6 +76,10 @@ export const obtenerResenas = ({ id }, senal) => consultar(`/restaurantes/${id}/
 
 export const obtenerCategorias = (_, senal) => consultar('/categorias', senal)
 
+/** Solo las que hoy vende algún local: así ningún botón lleva a una lista vacía. */
+export const obtenerCategoriasConLocales = async (_, senal) =>
+  (await obtenerCategorias(_, senal)).filter(({ locales }) => locales !== 0)
+
 export const obtenerTasa = async (_, senal) => marcarTasa(await consultar('/tasa', senal))
 
 // --- Cuenta (RF-10, RF-14 y RF-25) ---

@@ -1,12 +1,20 @@
 from decimal import Decimal
+from importlib import import_module
 from io import StringIO
 
+from django.apps import apps
 from django.core.management import call_command
 from django.test import TestCase
 
 from recetas.models import Ingrediente, Receta
 from resenas.models import Resena, Visita
-from restaurantes.models import EstadoRestaurante, Producto, Restaurante
+from restaurantes.models import (
+    Categoria,
+    EstadoRestaurante,
+    Producto,
+    Restaurante,
+    RestauranteCategoria,
+)
 from usuarios.models import Usuario
 
 LOCALES_REALES = [
@@ -69,3 +77,42 @@ class CargarDemoTest(TestCase):
         call_command("cargar_demo", stdout=salida)
         self.assertIn("No se cambió nada", salida.getvalue())
         self.assertEqual(Restaurante.objects.count(), 9)
+
+
+class PonerAlDiaLasCategoriasTest(TestCase):
+    """La base publicada ya tiene datos: sus categorías nuevas llegan con una migración."""
+
+    NUEVAS = ("Desayunos", "Platos fuertes", "Sopas", "Para picar", "Dulces")
+
+    def migrar(self):
+        import_module("restaurantes.migrations.0002_categorias_como_en_recetas").agregar(apps, None)
+
+    def tipos(self):
+        filas = RestauranteCategoria.objects.values_list("restaurante__nombre", "categoria__nombre")
+        return sorted(filas)
+
+    def test_deja_la_base_igual_que_la_demo_y_repetirla_no_duplica(self):
+        call_command("cargar_demo", stdout=StringIO())
+        demo = self.tipos()
+        RestauranteCategoria.objects.filter(categoria__nombre__in=self.NUEVAS).delete()
+        Categoria.objects.filter(nombre__in=self.NUEVAS).delete()
+        Producto.objects.filter(nombre="Quesillo").delete()
+        for vez in ("primera", "segunda"):
+            with self.subTest(vez=vez):
+                self.migrar()
+                self.assertEqual(self.tipos(), demo)
+                self.assertEqual(Categoria.objects.count(), 10)
+                postre = Producto.objects.get(nombre="Quesillo")
+                self.assertEqual(postre.restaurante.nombre, "El Fogón de la Abuela")
+
+    def test_no_dice_que_un_local_vende_lo_que_ya_no_esta_en_su_menu(self):
+        call_command("cargar_demo", stdout=StringIO())
+        budare = Restaurante.objects.get(nombre="El Budare")
+        RestauranteCategoria.objects.filter(restaurante=budare).delete()
+        budare.productos.filter(nombre__startswith="Desayuno").delete()
+        self.migrar()
+        self.assertEqual([tipo.nombre for tipo in budare.categorias.all()], ["Platos fuertes"])
+
+    def test_en_una_base_vacia_no_hace_nada(self):
+        self.migrar()
+        self.assertFalse(Categoria.objects.exists())

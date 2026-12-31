@@ -91,13 +91,15 @@ export default function Marco() {
   useSubirAlNavegar()
 
   return (
-    <div className="flex min-h-dvh flex-col max-md:pb-16">
+    <div className="flex min-h-dvh flex-col pt-(--orilla-arriba) max-md:pb-[calc(4rem+var(--orilla-abajo))]">
       <a
         href="#contenido"
-        className="absolute z-50 -translate-y-full rounded-campo bg-tinta p-3 text-white focus:translate-y-0"
+        className="absolute top-0 z-50 -translate-y-full rounded-campo bg-tinta p-3 text-white focus:translate-y-0"
       >
         Ir al contenido
       </a>
+      {/* Fondo para la hora y la batería: lo que se desliza no pasa por detrás. */}
+      <div aria-hidden className="fixed inset-x-0 top-0 z-40 h-(--orilla-arriba) bg-white" />
 
       <header className="border-b border-borde bg-white md:sticky md:top-0 md:z-30">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 md:h-16">
@@ -114,7 +116,7 @@ export default function Marco() {
         </div>
       </header>
       {/* Los avisos se quedan a la vista aunque se baje por la pantalla. */}
-      <div className="sticky top-0 z-40 md:top-16">
+      <div className="sticky top-(--orilla-arriba) z-40 md:top-16">
         <AvisoDeVersion />
         <AvisoDelServidor />
       </div>
@@ -133,8 +135,9 @@ export default function Marco() {
       </footer>
 
       <Navegacion
-        className="fixed inset-x-0 bottom-0 z-30 grid h-16 grid-cols-4 border-t border-borde bg-white md:hidden"
-        claseEnlace="flex flex-col items-center justify-center gap-0.5 text-xs font-medium"
+        className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-borde bg-white md:hidden"
+        // El ícono y el nombre quedan por encima de la orilla, pero toda la altura se puede tocar.
+        claseEnlace="flex h-[calc(4rem+var(--orilla-abajo))] flex-col items-center justify-center gap-0.5 pb-(--orilla-abajo) text-xs font-medium"
       />
     </div>
   )

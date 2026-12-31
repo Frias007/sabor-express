@@ -90,6 +90,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - **Sin permiso de ubicación:** la distancia se mide desde la Plaza Bolívar de Barinas, y la pantalla dice «del centro». La ubicación solo se pide al tocar el botón. A Django le llega redondeada a una cuadra, solo para medir: no se guarda ni se comparte con nadie (RNF-07).
 - **Local sin reseñas:** dice «Aún sin reseñas» en lugar de mostrar una nota, y no entra al Top. En los resultados cuenta como un 4,0, el punto de partida del promedio bayesiano.
 - **Rango de precio:** usa el precio promedio de los productos disponibles: hasta $10, de $10 a $15 y más de $15.
+- **Tipos de comida:** los del Inicio y los de Recetas comparten nombre e ícono. Uno que hoy no venda ningún local no se muestra, para no llevar a una lista vacía; sale solo cuando un dueño lo marca en su panel.
 - **Moto:** Google Maps no ofrece rutas de moto en Venezuela, así que se abre la ruta de carro.
 - **Saludo sin cuenta:** el de Barinas, donde comienza la app. Con la sesión iniciada es el de la región de cada persona.
 - **Una opinión por persona:** cada cuenta deja una sola reseña por local y una sola valoración por receta. Así nadie infla una nota.
@@ -99,6 +100,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - **Quién pasa a ser dueño:** la cuenta cambia a dueño al enviar el registro o el reclamo. El local no se publica hasta que el administrador lo aprueba. Si lo que reclama ya está publicado, sigue visible mientras tanto.
 - **Botón de guardar en los paneles:** dice «Guardado ✓» y está apagado si no hay cambios, se activa al cambiar algo y dice «Guardando…» mientras guarda. En algo nuevo, como un plato por agregar, espera apagado con su propio nombre. Un local rechazado siempre se puede enviar otra vez a revisión.
 - **Reclamar un local:** la persona escribe cómo se puede comprobar que es suyo. Ese mensaje y su correo los ve solo el administrador.
+- **Orillas del teléfono:** arriba va la hora y abajo la raya para salir de la app, donde el toque no llega. `estilos.css` mide esas orillas (`--orilla-arriba` y `--orilla-abajo`), y todo lo que se quede fijo en la pantalla debe usarlas.
 - **«← Volver»:** regresa a la pantalla anterior. Con un enlace directo no hay anterior, así que lleva a la sección. Desde los paneles va siempre a Mi cuenta, donde está «Cerrar sesión».
 - **Quitar una foto o un plato:** la app pregunta antes, porque no se puede deshacer.
 - **Dos administradores a la vez:** si otro decidió primero, la app lo dice y pone la lista al día.

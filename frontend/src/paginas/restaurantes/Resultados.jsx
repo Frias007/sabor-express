@@ -1,4 +1,4 @@
-import { IconAdjustmentsHorizontal, IconLayoutGrid, IconList } from '@tabler/icons-react'
+import { IconAdjustmentsHorizontal, IconLayoutGrid, IconList, IconX } from '@tabler/icons-react'
 import { useMemo, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import AvisoUbicacion from '../../componentes/AvisoUbicacion.jsx'
@@ -6,7 +6,7 @@ import Buscador from '../../componentes/Buscador.jsx'
 import { Esperando } from '../../componentes/Datos.jsx'
 import Hoja from '../../componentes/Hoja.jsx'
 import TarjetaRestaurante from '../../componentes/TarjetaRestaurante.jsx'
-import { buscarRestaurantes, obtenerCategorias } from '../../lib/api.js'
+import { buscarRestaurantes, obtenerCategoriasConLocales } from '../../lib/api.js'
 import {
   conCambio,
   cuantosFiltros,
@@ -93,7 +93,7 @@ export default function Resultados() {
   const pedido = useMemo(() => ({ ...filtros, punto }), [filtros, punto])
   const consulta = useConsulta(buscarRestaurantes, pedido)
   const { datos: restaurantes, atrasados } = consulta
-  const { datos: categorias = [] } = useConsulta(obtenerCategorias)
+  const { datos: categorias = [] } = useConsulta(obtenerCategoriasConLocales)
 
   // «replace» evita que cada filtro sume un paso al botón de volver.
   // Se parte siempre de la dirección actual: así dos toques seguidos no se pisan.
@@ -106,6 +106,7 @@ export default function Resultados() {
   const enCuadricula = parametros.get('vista') === 'cuadricula'
   const activos = cuantosFiltros(filtros)
   const encontrados = restaurantes?.length ?? 0
+  const tipo = categorias.find(({ id }) => id === filtros.categoria)
 
   const panel = <PanelDeFiltros filtros={filtros} categorias={categorias} cambiar={cambiar} />
 
@@ -144,6 +145,13 @@ export default function Resultados() {
               <IconAdjustmentsHorizontal size={18} aria-hidden />
               Filtros{activos > 0 && ` (${activos})`}
             </Chip>
+            {tipo && (
+              <Chip activo onClick={() => cambiar('categoria', null)}>
+                {tipo.nombre}
+                <IconX size={16} aria-hidden />
+                <span className="sr-only">, quitar este filtro</span>
+              </Chip>
+            )}
             <Chip activo={filtros.abierto} onClick={() => cambiar('abierto', !filtros.abierto)}>
               Abierto ahora
             </Chip>
@@ -192,7 +200,11 @@ export default function Resultados() {
           >
             {restaurantes?.map((restaurante) => (
               <li key={restaurante.id}>
-                <TarjetaRestaurante restaurante={restaurante} enCuadricula={enCuadricula} />
+                <TarjetaRestaurante
+                  restaurante={restaurante}
+                  tipo={filtros.categoria}
+                  enCuadricula={enCuadricula}
+                />
               </li>
             ))}
           </ul>
@@ -202,7 +214,7 @@ export default function Resultados() {
       {hojaAbierta && (
         <Hoja titulo="Filtros" alCerrar={() => setHojaAbierta(false)}>
           {panel}
-          <div className="sticky bottom-0 -mx-4 mt-4 -mb-6 flex gap-3 border-t border-borde bg-white p-4 sm:-mx-6 sm:px-6">
+          <div className="sticky bottom-0 -mx-4 mt-4 -mb-[calc(1.5rem+var(--orilla-abajo))] flex gap-3 border-t border-borde bg-white p-4 pb-[calc(1rem+var(--orilla-abajo))] sm:-mx-6 sm:-mb-6 sm:px-6 sm:pb-4">
             <button
               type="button"
               onClick={quitarFiltros}

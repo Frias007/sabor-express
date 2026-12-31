@@ -18,6 +18,7 @@ Como un mesonero amable de Barinas: cercano, claro y sin rodeos.
 |---|---|---|
 | **Restaurantes** | La sección y el menú de la app | |
 | **Local** | Uno en particular, dentro de las pantallas | Negocio, comercio |
+| **Tipo de comida** | Pizzas, Desayunos, Sopas… de los locales. Mismo nombre e ícono que en Recetas | Categoría, solo en el panel del administrador |
 | **Reseña** | Las estrellas y el comentario sobre un local | Calificación |
 | **Opinión** | Lo mismo, pero sobre una receta | Reseña |
 | **Comentario** | Solo el texto que acompaña a las estrellas | |

@@ -156,6 +156,15 @@ class CategoriaSerializador(serializers.ModelSerializer):
         fields = ["id", "nombre"]
 
 
+class CategoriaConLocales(CategoriaSerializador):
+    """Para que la app no ofrezca un tipo de comida que hoy no vende nadie."""
+
+    locales = serializers.IntegerField()
+
+    class Meta(CategoriaSerializador.Meta):
+        fields = ["id", "nombre", "locales"]
+
+
 class FotoSerializador(serializers.ModelSerializer):
     class Meta:
         model = FotoRestaurante

@@ -5,7 +5,8 @@ import Acceso from '../componentes/Acceso.jsx'
 import Buscador from '../componentes/Buscador.jsx'
 import { Esperando } from '../componentes/Datos.jsx'
 import TarjetaRestaurante from '../componentes/TarjetaRestaurante.jsx'
-import { obtenerCategorias, obtenerSaludo, obtenerTop } from '../lib/api.js'
+import TiposDeComida from '../componentes/TiposDeComida.jsx'
+import { obtenerCategoriasConLocales, obtenerSaludo, obtenerTop } from '../lib/api.js'
 import { espacioDe, useSesion } from '../lib/sesion.js'
 import { useUbicacion } from '../lib/ubicacion.js'
 import { useConsulta } from '../lib/useConsulta.js'
@@ -27,7 +28,7 @@ export default function Inicio() {
   const { usuario } = useSesion()
   const { datos: region } = useConsulta(obtenerSaludo)
   const saludo = (usuario?.region ?? region)?.saludo ?? SALUDO_DE_BARINAS
-  const { datos: categorias = [] } = useConsulta(obtenerCategorias)
+  const { datos: categorias = [] } = useConsulta(obtenerCategoriasConLocales)
   const consulta = useConsulta(
     obtenerTop,
     useMemo(() => ({ punto, cantidad: 3 }), [punto]),
@@ -48,20 +49,7 @@ export default function Inicio() {
         </div>
       </section>
 
-      <nav aria-label="Tipos de comida" className="-mx-4 mt-4">
-        <ul className="sin-barra flex gap-2 overflow-x-auto px-4 py-1">
-          {categorias.map(({ id, nombre }) => (
-            <li key={id} className="shrink-0">
-              <Link
-                to={`/restaurantes?categoria=${id}`}
-                className="inline-flex min-h-11 items-center rounded-full border border-borde bg-white px-4 font-medium hover:border-marca"
-              >
-                {nombre}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {categorias.length > 0 && <TiposDeComida categorias={categorias} />}
 
       <section className="mt-6">
         <div className="mb-2 flex items-center justify-between gap-4">
