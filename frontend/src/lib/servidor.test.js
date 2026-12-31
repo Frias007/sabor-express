@@ -159,7 +159,43 @@ describe('los errores de Django', () => {
     const sopas = { id: 8, nombre: 'Sopas', locales: 3 }
     const antigua = { id: 1, nombre: 'Pizzas' }
     respuestas = [json(200, [sopas, { id: 10, nombre: 'Dulces', locales: 0 }, antigua])]
-    expect(await api.obtenerCategoriasConLocales()).toEqual([sopas, antigua])
+    expect(await api.obtenerCategoriasConLocales()).toEqual([antigua, sopas])
+  })
+})
+
+describe('el orden de los tipos de comida (ficha 0012)', () => {
+  const lista = (...nombres) => nombres.map((nombre, i) => ({ id: i + 1, nombre }))
+  const nombres = (tipos) => tipos.map(({ nombre }) => nombre)
+  // Como llegan de Django: en el orden en que se crearon.
+  const RESTAURANTES = lista(
+    'Pizzas', 'Comida criolla', 'Parrilla y carnes', 'Pollo', 'Pescados y mariscos',
+    'Desayunos', 'Platos fuertes', 'Sopas', 'Para picar', 'Dulces', 'Heladerías', 'Areperas',
+  )
+  const EN_ORDEN = [
+    'Comida criolla', 'Parrilla y carnes', 'Pescados y mariscos', 'Pizzas', 'Pollo',
+    'Desayunos', 'Platos fuertes', 'Sopas', 'Para picar', 'Dulces',
+  ]
+
+  it('es fijo, y los que agrega el administrador van al final', async () => {
+    respuestas = [json(200, RESTAURANTES)]
+    expect(nombres(await api.obtenerCategorias())).toEqual([...EN_ORDEN, 'Heladerías', 'Areperas'])
+  })
+
+  it('es el mismo en Recetas y en el panel del administrador', async () => {
+    const recetas = lista('Dulces', 'Bebidas', 'Sopas', 'Desayunos')
+    const esperado = ['Desayunos', 'Sopas', 'Dulces', 'Bebidas']
+    respuestas = [json(200, recetas), json(200, { restaurantes: RESTAURANTES, recetas })]
+    expect(nombres(await api.obtenerCategoriasDeReceta())).toEqual(esperado)
+    const panel = await api.obtenerCategoriasConUso()
+    expect(nombres(panel.recetas)).toEqual(esperado)
+    expect(nombres(panel.restaurantes).slice(0, 10)).toEqual(EN_ORDEN)
+  })
+
+  it('también ordena los tipos dentro de cada local', async () => {
+    const budare = { id: 6, nombre: 'El Budare', categorias: lista('Pizzas', 'Pollo', 'Comida criolla') }
+    respuestas = [json(200, [budare])]
+    const [local] = await api.buscarRestaurantes({})
+    expect(nombres(local.categorias)).toEqual(['Comida criolla', 'Pizzas', 'Pollo'])
   })
 })
 

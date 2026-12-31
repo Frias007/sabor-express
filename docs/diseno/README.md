@@ -15,6 +15,7 @@ En toda la app son píldoras y funcionan igual. Quien aprende a usarlos en una p
 | Sin elegir | Fondo blanco y borde `borde-campo` |
 | Elegido | Lleno con el color de su área: naranja en restaurantes y verde en recetas |
 | El primero | «Todos» o «Todas», activo al entrar y sin ícono |
+| Orden | Fijo: primero qué se come, de lo más típico de Barinas a lo menos; después el momento de comer, en el orden del día ([ficha 0012](../decisiones/0012-orden-de-los-tipos-de-comida.md)) |
 | Al tocar | La lista de abajo cambia ahí mismo |
 | Muchos | En el teléfono se deslizan con el dedo; en la computadora se ven todos |
 
