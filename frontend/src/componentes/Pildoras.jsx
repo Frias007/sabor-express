@@ -19,6 +19,12 @@ export function Pildora({ activa, area = 'marca', onClick, children }) {
   )
 }
 
+/** Desliza la fila hasta que el botón se vea entero. */
+function traerALaVista(fila, boton) {
+  const { left, right } = boton.getBoundingClientRect()
+  if (left < 0 || right > window.innerWidth) fila.scrollLeft += left - 16
+}
+
 /**
  * La fila de tipos de comida, igual en el Inicio y en Recetas: un toque cambia la lista de
  * abajo, sin salir de la pantalla. «opciones» es [{ valor, nombre, Icono }]; si una no trae
@@ -32,9 +38,7 @@ export default function Pildoras({ etiqueta, opciones, elegida, alElegir, area }
   // Al volver a la pantalla, la elegida puede haber quedado fuera de la vista.
   useEffect(() => {
     const boton = fila.current.querySelector('[aria-pressed=true]')
-    if (!boton) return
-    const { left, right } = boton.getBoundingClientRect()
-    if (left < 0 || right > window.innerWidth) fila.current.scrollLeft += left - 16
+    if (boton) traerALaVista(fila.current, boton)
   }, [opciones.length])
 
   return (
@@ -42,6 +46,10 @@ export default function Pildoras({ etiqueta, opciones, elegida, alElegir, area }
       ref={fila}
       role="group"
       aria-label={etiqueta}
+      // Con el teclado, el navegador no siempre termina de mostrar el que quedó cortado.
+      onFocus={({ target }) =>
+        target.matches(':focus-visible') && traerALaVista(fila.current, target)
+      }
       className="sin-barra -mx-4 flex gap-2 overflow-x-auto px-4 py-1 lg:flex-wrap"
     >
       {opciones.map(({ valor, nombre, Icono }) => (

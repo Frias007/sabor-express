@@ -8,8 +8,11 @@ import { BrowserRouter } from 'react-router'
 import App from './App.jsx'
 import ProveedorSesion from './componentes/ProveedorSesion.jsx'
 import ProveedorUbicacion from './componentes/ProveedorUbicacion.jsx'
-import { vigilarVersion } from './lib/version.js'
+import { revisarSiSeActualizo, vigilarVersion } from './lib/version.js'
 import './estilos.css'
+
+// Antes de dibujar: así el aviso «Sabor Express se actualizó» ya sabe si debe salir.
+if (import.meta.env.PROD) revisarSiSeActualizo()
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>

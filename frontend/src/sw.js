@@ -38,7 +38,10 @@ self.addEventListener('fetch', (evento) => {
 
   if (request.mode === 'navigate') {
     // La página se pide primero a internet: quien abre la app recibe la última versión.
-    evento.respondWith(fetch(request).catch(() => caches.match('/')))
+    // Sin internet sirve la suya: en el depósito de al lado puede quedar una anterior.
+    evento.respondWith(
+      fetch(request).catch(() => caches.open(DEPOSITO).then((deposito) => deposito.match('/'))),
+    )
   } else if (url.pathname.startsWith('/assets/')) {
     // El nombre de estos archivos cambia con su contenido: el guardado siempre sirve.
     evento.respondWith(caches.match(request).then((guardado) => guardado ?? fetch(request)))

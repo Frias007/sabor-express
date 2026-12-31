@@ -15,7 +15,7 @@ import {
   olvidarSesion,
   sesionGuardada,
 } from './sesionGuardada.js'
-import { enOrdenDeComida } from './tiposDeComida.js'
+import { ayudaAElegir, enOrdenDeComida } from './tiposDeComida.js'
 import { CENTRO_DE_BARINAS } from './ubicacion.js'
 
 /** ('/restaurantes', { q: 'pizza', abierto: true }) → «/restaurantes?q=pizza&abierto=1». */
@@ -83,9 +83,12 @@ export const obtenerResenas = ({ id }, senal) => consultar(`/restaurantes/${id}/
 
 export const obtenerCategorias = (_, senal) => consultarTipos('/categorias', senal)
 
-/** Solo las que hoy vende algún local: así ningún botón lleva a una lista vacía. */
-export const obtenerCategoriasConLocales = async (_, senal) =>
-  (await obtenerCategorias(_, senal)).filter(({ locales }) => locales !== 0)
+/**
+ * Las que llevan botón en el Inicio y en Restaurantes: las que hoy vende algún local, para no
+ * llevar a una lista vacía, y que ayudan a elegir.
+ */
+export const obtenerCategoriasParaFiltrar = async (_, senal) =>
+  (await obtenerCategorias(_, senal)).filter((tipo) => tipo.locales !== 0 && ayudaAElegir(tipo))
 
 export const obtenerTasa = async (_, senal) => marcarTasa(await consultar('/tasa', senal))
 

@@ -21,6 +21,8 @@ Después de «Todos» y «Top»:
 2. **También dentro de cada local.** La tarjeta muestra tres tipos: ahora salen primero los que dicen qué se come ahí.
 3. **Los que agregue el administrador van al final,** en el orden en que los creó. Si uno merece otro puesto, se agrega una línea en la tabla del código.
 
+4. **«Platos fuertes» no lleva botón en Inicio ni en Restaurantes.** Lo aprobó Jhonny. Lo tienen seis de los ocho locales, y entre ellos los cinco reales: tocarlo casi no cambia la lista. El tipo de comida no se borró: los locales lo conservan, los dueños pueden marcarlo y Recetas lo usa, porque ahí sí separa (2 de 11 recetas). Para que vuelva, se quita su nombre de `SIN_BOTON` en el mismo archivo.
+
 Esa tabla es `frontend/src/lib/tiposDeComida.js`: ahí están juntos el orden y el ícono de cada tipo.
 
 ## Por qué, y qué descartamos
@@ -32,5 +34,6 @@ Esa tabla es `frontend/src/lib/tiposDeComida.js`: ahí están juntos el orden y 
 
 ## Consecuencias
 
+- Un enlace viejo con ese filtro, como `/?categoria=7`, sigue mostrando sus locales, aunque ningún botón aparezca activo.
 - Si el administrador le cambia el nombre a un tipo, ese tipo pierde su puesto y su ícono hasta que se corrija la tabla del código.
 - La API sigue respondiendo igual: quien ordena es React.

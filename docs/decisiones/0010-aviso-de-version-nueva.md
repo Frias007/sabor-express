@@ -1,7 +1,7 @@
 # 0010 · La app avisa cuando hay una versión nueva
 
 - **Fecha:** 31 de diciembre de 2026. Jhonny pidió un aviso con un botón «Actualizar» que ponga la app al día con un toque.
-- **Estado:** aceptada al unir el pull request del Hilo 11 (probar y publicar).
+- **Estado:** aceptada al unir el pull request del Hilo 11 (probar y publicar). Ampliada en el Hilo 13 con [«Sabor Express se actualizó ✓»](#ampliación-sabor-express-se-actualizó-).
 - **Figuras:** 19 (componentes) y 21 (despliegue). Ninguna cambia.
 
 ## Contexto: qué necesitamos
@@ -31,3 +31,30 @@ El código está en `frontend/src/lib/version.js` y `frontend/src/componentes/Av
 - Cada unión que cambie `frontend/` hace aparecer el aviso en las apps abiertas. Uno que solo cambie `docs/` o `backend/`, no.
 - Revisar cuesta muy poco: es una página de menos de 3 KB.
 - La versión anterior a esta no sabe avisar. Una app instalada antes hay que cerrarla y abrirla una vez.
+
+## Ampliación: «Sabor Express se actualizó ✓»
+
+Jhonny la pidió el 31 de diciembre de 2026. Faltaba cerrar la conversación: la persona tocaba «Actualizar», la pantalla recargaba y nada le decía si había funcionado. Y si el iPhone cerraba la app de fondo, la versión nueva llegaba sin que nadie se enterara.
+
+| Situación | Qué sale |
+|---|---|
+| La versión llega con la app abierta | «Hay una versión nueva», con «Actualizar». Igual que antes |
+| Se tocó «Actualizar» y la app recargó | «Sabor Express se actualizó ✓», una vez |
+| La app se cerró y abrió ya en la versión nueva | «Sabor Express se actualizó ✓», una vez |
+| Primera visita, o la misma versión de ayer | Nada |
+
+**Cómo lo sabe.** La app anota en el teléfono qué versiones ha abierto, como un mesonero que recuerda qué menú te mostró la última vez. Si la de hoy no está en la lista y la lista no está vacía, es una actualización. Una lista vacía es alguien nuevo. No se guarda nada de la persona.
+
+**Cómo se comporta.**
+
+- Se quita solo a los 7 segundos o con la ×. Si alguien está sobre el aviso, espera.
+- Va por encima, sin empujar la pantalla, para que nadie falle un toque.
+- El lector de pantalla lo anuncia sin interrumpir (`role="status"`, WCAG 4.1.3).
+
+**Qué descartamos.** Anotar solo «se tocó Actualizar» era más simple, pero no cubría el caso del iPhone.
+
+**Lo que hay que saber.** La primera vez que llegue esta mejora no saldrá el aviso, porque las versiones de antes no anotaban nada. Saldrá desde la siguiente.
+
+**De paso, un arreglo.** Sin internet, la app podía abrir la versión anterior aunque ya tuviera guardada la última. Ahora abre la última.
+
+El código está en `anotarVersion` (`frontend/src/lib/version.js`) y en `frontend/src/componentes/AvisoDeActualizada.jsx`.

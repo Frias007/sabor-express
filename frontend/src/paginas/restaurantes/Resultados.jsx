@@ -1,13 +1,14 @@
-import { IconAdjustmentsHorizontal, IconLayoutGrid, IconList, IconX } from '@tabler/icons-react'
-import { useMemo, useState } from 'react'
+import { IconAdjustmentsHorizontal, IconLayoutGrid, IconList } from '@tabler/icons-react'
+import { useMemo, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router'
 import AvisoUbicacion from '../../componentes/AvisoUbicacion.jsx'
+import { BuscadorFijo, FilaFija } from '../../componentes/BarraFija.jsx'
 import Buscador from '../../componentes/Buscador.jsx'
 import { Esperando } from '../../componentes/Datos.jsx'
 import Hoja from '../../componentes/Hoja.jsx'
-import { Pildora } from '../../componentes/Pildoras.jsx'
+import Pildoras, { Pildora } from '../../componentes/Pildoras.jsx'
 import TarjetaRestaurante from '../../componentes/TarjetaRestaurante.jsx'
-import { buscarRestaurantes, obtenerCategoriasConLocales } from '../../lib/api.js'
+import { buscarRestaurantes, obtenerCategoriasParaFiltrar } from '../../lib/api.js'
 import {
   conCambio,
   cuantosFiltros,
@@ -18,6 +19,7 @@ import {
 import { contar } from '../../lib/formatos.js'
 import { useUbicacion } from '../../lib/ubicacion.js'
 import { useConsulta } from '../../lib/useConsulta.js'
+import { volverALaLista } from '../../lib/volverALaLista.js'
 import PanelDeFiltros from './PanelDeFiltros.jsx'
 
 function Vista({ enCuadricula, cambiar }) {
@@ -79,30 +81,53 @@ export default function Resultados() {
   const pedido = useMemo(() => ({ ...filtros, punto }), [filtros, punto])
   const consulta = useConsulta(buscarRestaurantes, pedido)
   const { datos: restaurantes, atrasados } = consulta
-  const { datos: categorias = [] } = useConsulta(obtenerCategoriasConLocales)
+  const { datos: categorias = [] } = useConsulta(obtenerCategoriasParaFiltrar)
 
   // «replace» evita que cada filtro sume un paso al botón de volver.
   // Se parte siempre de la dirección actual: así dos toques seguidos no se pisan.
   const actualizar = (cambio) =>
     setParametros(cambio(new URLSearchParams(window.location.search)), { replace: true })
-  const cambiar = (nombre, valor) =>
+  const comienzo = useRef(null)
+  const cambiar = (nombre, valor) => {
     actualizar((actuales) => conCambio(actuales, nombre, valor))
+    if (nombre !== 'vista') volverALaLista(comienzo.current)
+  }
   const quitarFiltros = () => actualizar(sinFiltros)
 
   const enCuadricula = parametros.get('vista') === 'cuadricula'
   const activos = cuantosFiltros(filtros)
   const encontrados = restaurantes?.length ?? 0
-  const tipo = categorias.find(({ id }) => id === filtros.categoria)
 
   const panel = <PanelDeFiltros filtros={filtros} categorias={categorias} cambiar={cambiar} />
 
   return (
     <>
       <title>Restaurantes · Sabor Express</title>
-      <h1 className="mb-3 text-2xl font-semibold">Restaurantes</h1>
+      <h1 className="mb-1 text-2xl font-semibold">Restaurantes</h1>
 
-      <div className="grid items-start gap-x-8 gap-y-3 lg:grid-cols-[18rem_1fr]">
-        <aside className="sticky top-24 rounded-tarjeta border border-borde p-5 max-lg:hidden">
+      <BuscadorFijo>
+        <Buscador
+          key={filtros.texto}
+          inicial={filtros.texto}
+          alBuscar={(texto) => cambiar('q', texto)}
+          alBorrar={() => cambiar('q', null)}
+        />
+      </BuscadorFijo>
+      {/* En la computadora, los tipos de comida están siempre a la vista en los filtros. */}
+      <FilaFija className="lg:hidden">
+        <Pildoras
+          etiqueta="Tipos de comida"
+          opciones={[
+            { valor: null, nombre: 'Todos' },
+            ...categorias.map(({ id, nombre }) => ({ valor: id, nombre })),
+          ]}
+          elegida={filtros.categoria}
+          alElegir={(id) => cambiar('categoria', id)}
+        />
+      </FilaFija>
+
+      <div className="grid items-start gap-x-8 lg:mt-2 gap-y-3 lg:grid-cols-[18rem_1fr]">
+        <aside className="sticky top-[calc(var(--tope)+2rem)] max-h-[calc(100dvh-var(--tope)-4rem)] overflow-y-auto rounded-tarjeta border border-borde p-5 max-lg:hidden">
           <div className="mb-3 flex min-h-11 items-center justify-between">
             <h2 className="text-xl font-semibold">Filtros</h2>
             {activos > 0 && (
@@ -119,25 +144,11 @@ export default function Resultados() {
         </aside>
 
         <div className="grid min-w-0 gap-3">
-          <Buscador
-            key={filtros.texto}
-            inicial={filtros.texto}
-            alBuscar={(texto) => cambiar('q', texto)}
-            alBorrar={() => cambiar('q', null)}
-          />
-
           <div className="sin-barra -mx-4 flex gap-2 overflow-x-auto px-4 py-1 lg:hidden">
             <Pildora activa={activos > 0} onClick={() => setHojaAbierta(true)}>
               <IconAdjustmentsHorizontal size={18} aria-hidden />
               Filtros{activos > 0 && ` (${activos})`}
             </Pildora>
-            {tipo && (
-              <Pildora activa onClick={() => cambiar('categoria', null)}>
-                {tipo.nombre}
-                <IconX size={16} aria-hidden />
-                <span className="sr-only">, quitar este filtro</span>
-              </Pildora>
-            )}
             <Pildora activa={filtros.abierto} onClick={() => cambiar('abierto', !filtros.abierto)}>
               Abierto ahora
             </Pildora>
@@ -148,7 +159,10 @@ export default function Resultados() {
 
           <AvisoUbicacion />
 
-          <div className="flex flex-wrap items-center justify-between gap-x-4">
+          <div
+            ref={comienzo}
+            className="flex scroll-mt-[calc(var(--tapado)+0.5rem)] flex-wrap items-center justify-between gap-x-4"
+          >
             <p role="status" className="font-semibold">
               {atrasados ? 'Buscando…' : restaurantes && contar(encontrados, 'local', 'locales')}
             </p>

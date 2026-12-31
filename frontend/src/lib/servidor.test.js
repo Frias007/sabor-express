@@ -159,7 +159,15 @@ describe('los errores de Django', () => {
     const sopas = { id: 8, nombre: 'Sopas', locales: 3 }
     const antigua = { id: 1, nombre: 'Pizzas' }
     respuestas = [json(200, [sopas, { id: 10, nombre: 'Dulces', locales: 0 }, antigua])]
-    expect(await api.obtenerCategoriasConLocales()).toEqual([antigua, sopas])
+    expect(await api.obtenerCategoriasParaFiltrar()).toEqual([antigua, sopas])
+  })
+
+  it('«Platos fuertes» no lleva botón para filtrar locales, pero sigue en Recetas y en el panel', async () => {
+    const lista = [{ id: 7, nombre: 'Platos fuertes', locales: 6 }]
+    respuestas = [json(200, lista), json(200, lista), json(200, lista)]
+    expect(await api.obtenerCategoriasParaFiltrar()).toEqual([])
+    expect(await api.obtenerCategorias()).toEqual(lista)
+    expect(await api.obtenerCategoriasDeReceta()).toEqual(lista)
   })
 })
 

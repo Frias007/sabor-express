@@ -38,4 +38,11 @@ const puesto = ({ nombre }) => (TIPOS.has(nombre) ? NOMBRES.indexOf(nombre) : NO
 /** Copia de la lista en el orden de la app. Los nuevos conservan el orden en que se crearon. */
 export const enOrdenDeComida = (tipos = []) => tipos.toSorted((a, b) => puesto(a) - puesto(b))
 
+// Casi todos los locales lo tienen, así que tocarlo no ayuda a elegir. El tipo sigue existiendo:
+// lo usan Recetas, los perfiles y el panel del dueño. Para que vuelva, se borra de aquí.
+const SIN_BOTON = ['Platos fuertes']
+
+/** Si vale la pena como botón para filtrar restaurantes. */
+export const ayudaAElegir = ({ nombre }) => !SIN_BOTON.includes(nombre)
+
 export const iconoDe = (nombre) => TIPOS.get(nombre)

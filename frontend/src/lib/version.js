@@ -72,3 +72,36 @@ function escuchar(avisar) {
 export const hayVersionNueva = () => hayNueva
 
 export const useVersionNueva = () => useSyncExternalStore(escuchar, hayVersionNueva)
+
+// --- «Sabor Express se actualizó» ---
+
+const NOMBRE = 'sabor-express:versiones'
+const CUANTAS = 10
+
+/**
+ * Anota en el teléfono qué versión se abrió y responde si es nueva para quien ya usaba la app.
+ *
+ * Da igual cómo llegó: con el botón «Actualizar» o porque el teléfono cerró la app de fondo.
+ * En la primera visita no hay con qué comparar y responde que no. Se guardan varias porque,
+ * sin internet, la app puede abrir una anterior: esa ya se vio y tampoco es nueva.
+ */
+export function anotarVersion(pagina, libreta = globalThis.localStorage) {
+  try {
+    const esta = archivosDe(pagina).toSorted().join(' ')
+    const vistas = JSON.parse(libreta.getItem(NOMBRE) ?? '[]')
+    if (vistas.includes(esta)) return false
+    libreta.setItem(NOMBRE, JSON.stringify([...vistas, esta].slice(-CUANTAS)))
+    return vistas.length > 0
+  } catch {
+    return false // Sin permiso para guardar no se puede saber: mejor callar.
+  }
+}
+
+let seActualizo = false
+
+/** Se llama una vez, al abrir y antes de que se bajen los archivos de los paneles. */
+export function revisarSiSeActualizo() {
+  seActualizo = anotarVersion(document.documentElement.outerHTML)
+}
+
+export const acabaDeActualizarse = () => seActualizo

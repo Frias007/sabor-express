@@ -1,7 +1,7 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { buscarRestaurantes, obtenerCategoriasConLocales, obtenerTop } from '../lib/api.js'
+import { buscarRestaurantes, obtenerCategoriasParaFiltrar, obtenerTop } from '../lib/api.js'
 import { ContextoSesion } from '../lib/sesion.js'
 import { ContextoUbicacion } from '../lib/ubicacion.js'
 import { useConsulta } from '../lib/useConsulta.js'
@@ -22,7 +22,7 @@ function abrir(ruta, { cuantos = 8, atrasados = false } = {}) {
   pedidos = new Map()
   useConsulta.mockImplementation((consultar, pedido) => {
     pedidos.set(consultar, pedido)
-    if (consultar === obtenerCategoriasConLocales) return { datos: [{ id: 6, nombre: 'Desayunos' }] }
+    if (consultar === obtenerCategoriasParaFiltrar) return { datos: [{ id: 6, nombre: 'Desayunos' }] }
     if (consultar === buscarRestaurantes || consultar === obtenerTop)
       return { datos: locales(cuantos), atrasados }
     return {}
