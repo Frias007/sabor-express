@@ -5,13 +5,13 @@ Aquí están las figuras de la Entrega 2 que cambiaron al construir la base de d
 | Figura | Qué muestra | Qué cambió |
 |---|---|---|
 | [5 · Administrador](figura-05-administrador.png) | Casos de uso del administrador | Nuevo: «Registrar la tasa del día», dentro de «Gestionar contenido» |
-| [11 · Clases: usuarios y restaurantes](figura-11-clases-restaurantes.png) | Clases, atributos y métodos | `telefono` y cuatro clases nuevas: `HorarioRestaurante`, `FotoRestaurante`, `ReclamoRestaurante` y `TasaCambio`. Un restaurante puede no tener dueño todavía (`0..1`) |
+| [11 · Clases: usuarios y restaurantes](figura-11-clases-restaurantes.png) | Clases, atributos y métodos | `telefono` y cuatro clases nuevas: `HorarioRestaurante`, `FotoRestaurante`, `ReclamoRestaurante` y `TasaCambio`. Un restaurante puede no tener dueño todavía (`0..1`). Desde el 1 de enero de 2027, `TasaCambio` dice su `origen`, y una tasa automática no la registra nadie (`0..1`) |
 | [22 · Tablas: usuarios y restaurantes](figura-22-er-restaurantes.png) | Entidad-relación | Lo mismo que la 11, en tablas |
 | [23 · Tablas: visitas y reseñas](figura-23-er-resenas.png) | Entidad-relación | Nada. Está aquí para la comprobación automática |
 | [24 · Tablas: recetas](figura-24-er-recetas.png) | Entidad-relación | Nada. Está aquí para la comprobación automática |
 | [Extensión futura](extension-futura.png) | Cómo se agregarían pedidos y pagos | **Fase futura: no se programa.** Es un boceto |
 
-El porqué de cada cambio está en la [ficha 0003](../decisiones/0003-modelo-de-datos.md).
+El porqué de cada cambio está en la [ficha 0003](../decisiones/0003-modelo-de-datos.md), y el del origen de la tasa, en la [ficha 0014](../decisiones/0014-tasa-del-dia-automatica.md).
 
 ## Figura 5
 

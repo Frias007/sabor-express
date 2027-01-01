@@ -30,6 +30,9 @@ Como un mesonero amable de Barinas: cercano, claro y sin rodeos.
 | **Favorito** | Guardar un local | Me gusta |
 | **Guardar** | Guardar una receta o los cambios de un formulario | |
 | **Iniciar sesión**, **Cerrar sesión** | Entrar y salir de la cuenta | Loguearse, salir |
+| **Tasa BCV del…**, **Tasa registrada por el equipo el…** | De dónde salió la tasa del menú | Tasa oficial, tasa manual |
+| **Usar mi ubicación** | El botón que pide el permiso, siempre con las mismas palabras | Activar GPS, permitir |
+| **Estado** | Barinas, Zulia, Lara… | Región |
 | **Cerrar** | La × que quita una hoja o un aviso | Descartar |
 | **← Volver** | Regresar a la pantalla anterior | Atrás |
 

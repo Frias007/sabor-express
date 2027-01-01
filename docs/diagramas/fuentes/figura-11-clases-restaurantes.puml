@@ -70,6 +70,11 @@ enum EstadoReclamo <<enum>> {
 class TasaCambio <<rest>> {
   - fecha: Date
   - valorBs: decimal
+  - origen: OrigenTasa
+}
+enum OrigenTasa <<enum>> {
+  BCV
+  MANUAL
 }
 
 Usuario "*" -left-> "1" Region : vive en
@@ -78,7 +83,7 @@ Usuario "0..1" -right- "0..*" Restaurante : administra
 Usuario "*" -right- "*" Restaurante : favoritos
 Restaurante .up.> EstadoRestaurante
 Restaurante "1" *-right- "0..*" Producto
-Usuario "1   " -down- "0..*   " TasaCambio : <U+00A0><U+00A0>registra
+Usuario "0..1     " -down- "0..*   " TasaCambio : <U+00A0><U+00A0>registra
 Usuario "1   " -down- "0..*         " ReclamoRestaurante : <U+00A0><U+00A0>reclama
 Usuario "0..1" -down- "0..*   " ReclamoRestaurante : <U+00A0><U+00A0>revisa
 Restaurante "1      " -down- "0..*   " ReclamoRestaurante
@@ -86,4 +91,5 @@ Restaurante "*" o-down- "1..*   " Categoria
 Restaurante "1   " *-down- "0..*         " HorarioRestaurante
 Restaurante "1   " *-down- "0..*   " FotoRestaurante
 ReclamoRestaurante .down.> EstadoReclamo
+TasaCambio .down.> OrigenTasa
 @enduml

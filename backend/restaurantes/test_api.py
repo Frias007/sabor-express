@@ -26,6 +26,7 @@ from .models import (
     Restaurante,
     TasaCambio,
 )
+from .tasa import Buscador
 from .tests import crear_restaurante
 
 BARINAS = timezone(timedelta(hours=-4))
@@ -34,6 +35,16 @@ LUNES_10AM = datetime(2026, 12, 28, 10, tzinfo=BARINAS)
 
 
 class ConDemo(TestCase):
+    """Con los datos de la demo y sin salir a internet: nadie contesta la tasa del BCV."""
+
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.fuente = cls.enterClassContext(
+            patch("restaurantes.tasa.leer_fuente", side_effect=OSError("sin internet"))
+        )
+        cls.enterClassContext(patch("restaurantes.tasa.buscador", Buscador()))
+
     @classmethod
     def setUpTestData(cls):
         call_command("cargar_demo", stdout=StringIO())
@@ -239,7 +250,8 @@ class PerfilTest(ConDemo):
 
     def test_la_tasa_vigente_es_la_ultima(self):
         self.assertEqual(
-            self.client.get("/tasa").json(), {"fecha": "2026-12-25", "valor_bs": "500.00"}
+            self.client.get("/tasa").json(),
+            {"fecha": "2026-12-25", "valor_bs": "500.00", "origen": "MANUAL"},
         )
 
     def test_sin_tasa_el_menu_se_ve_igual_en_dolares(self):

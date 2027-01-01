@@ -116,7 +116,10 @@ class ReglasDeRestaurantesTest(TestCase):
     def test_la_tasa_es_positiva_y_una_por_dia(self):
         def registrar(valor):
             return TasaCambio.objects.create(
-                fecha=date(2026, 12, 26), valor_bs=valor, registrada_por=self.jefa
+                fecha=date(2026, 12, 26),
+                valor_bs=valor,
+                origen="MANUAL",
+                registrada_por=self.jefa,
             )
 
         self.rechaza(lambda: registrar(0))

@@ -45,6 +45,7 @@ from .serializadores import (
     RestauranteDelPanel,
     RestauranteSinDueno,
 )
+from .tasa import tasa_vigente
 
 # Mientras no se publique, el dueño puede corregir el nombre. Después ya está aprobado.
 CON_NOMBRE_APROBADO = [EstadoRestaurante.ACTIVO, EstadoRestaurante.SUSPENDIDO]
@@ -82,6 +83,7 @@ def ver_en_el_panel(local, status=200):
 def mios(request):
     """GET /restaurantes/mios: sus locales, en cualquier estado, y los que reclamó."""
     exigir_dueno(request.user)
+    tasa_vigente()  # Si falta la de hoy, la busca antes de calcular los precios en bolívares.
     locales = Restaurante.objects.con_resumen().filter(dueno=request.user).order_by("id")
     # De cada local, solo el último reclamo: si insistió, ya no importa el rechazo anterior.
     reclamos = (

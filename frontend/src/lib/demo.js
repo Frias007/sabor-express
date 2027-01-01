@@ -10,16 +10,7 @@ const LOCALES_DE_EJEMPLO = [
   'Hamburguesas Por Aprobar',
 ]
 
-// Las tasas inventadas llegan hasta este día. La primera que registre el administrador ya
-// es de verdad, y el menú deja de decir «de ejemplo».
-const ULTIMA_TASA_DE_EJEMPLO = '2026-12-25'
-
 export const marcarLocal = (local) => ({
   ...local,
   es_ejemplo: LOCALES_DE_EJEMPLO.includes(local.nombre),
-})
-
-export const marcarTasa = (tasa) => ({
-  ...tasa,
-  es_ejemplo: tasa.fecha <= ULTIMA_TASA_DE_EJEMPLO,
 })

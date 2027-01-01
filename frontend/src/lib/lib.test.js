@@ -11,6 +11,7 @@ import {
   enKilometros,
   enlaceDeLlamada,
   enLista,
+  enTasa,
   enTelefono,
   horarioSemanal,
   NBSP,
@@ -28,6 +29,16 @@ describe('precios (RF-06)', () => {
     expect(enDolares('7.50')).toBe('$7,50')
     expect(normal(enBolivares(4000))).toBe('Bs 4.000,00')
     expect(normal(enBolivares(1234567.5))).toBe('Bs 1.234.567,50')
+  })
+
+  it('dice de dónde salió la tasa y de qué día es', () => {
+    const fecha = '2027-01-02'
+    expect(enTasa({ origen: 'BCV', fecha })).toBe('Tasa BCV del 2 de enero de 2027')
+    expect(enTasa({ origen: 'MANUAL', fecha })).toBe(
+      'Tasa registrada por el equipo el 2 de enero de 2027',
+    )
+    // Mientras Render termina de publicar, la API todavía no dice el origen.
+    expect(enTasa({ fecha })).toBe('Tasa del 2 de enero de 2027')
   })
 })
 

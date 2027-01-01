@@ -19,10 +19,12 @@ No cubre funciones de la app. Apoya el orden del proyecto (RNF-10) y explica lo 
 | [0011](0011-restaurantes-en-el-inicio.md) | Los restaurantes se ven al abrir la app, con los mismos botones de Recetas | Aceptada al unir el PR del Hilo 12 |
 | [0012](0012-orden-de-los-tipos-de-comida.md) | Un orden fijo para los tipos de comida, el mismo en toda la app | Aceptada al unir el PR del Hilo 13 |
 | [0013](0013-barra-fija-al-bajar.md) | El buscador y los tipos de comida se quedan fijos al bajar, en Inicio, Restaurantes y Recetas | Aceptada al unir el PR del Hilo 13 |
+| [0014](0014-tasa-del-dia-automatica.md) | La tasa del BCV llega sola una vez al día, y el administrador puede cambiarla | Aceptada al unir el PR del Hilo 15 |
+| [0015](0015-ubicacion-y-saludo-del-visitante.md) | La ubicación se ofrece en el Inicio, y quien no tiene cuenta recibe el saludo de su estado | Aceptada al unir el PR del Hilo 15 |
 
 ## Cómo agregar una ficha
 
-1. Crea un archivo con el número siguiente y un nombre corto, por ejemplo `0014-nombre-de-la-decision.md`.
+1. Crea un archivo con el número siguiente y un nombre corto, por ejemplo `0016-nombre-de-la-decision.md`.
 2. Escribe cuatro partes: **contexto** (el problema), **decisión** (qué elegimos), **por qué y qué descartamos**, y **consecuencias** (lo bueno y lo que hay que cuidar).
 3. Agrégala a la tabla de arriba.
 

@@ -228,7 +228,7 @@ class ContenidoTest(ConAdministrador):
         self.assertEqual(TasaCambio.objects.count(), antes + 1)
         self.assertEqual(self.client.get("/tasa").json()["valor_bs"], "512.35")
         ultima = self.ver("tasas")[0]
-        self.assertEqual(ultima["persona"], "Equipo Sabor Express")
+        self.assertEqual((ultima["persona"], ultima["origen"]), ("Equipo Sabor Express", "MANUAL"))
 
     def test_rechaza_una_tasa_que_no_vale(self):
         """RNF-08."""

@@ -19,6 +19,6 @@ También ayuda a [restaurantes](../restaurantes/README.md) a filtrar (RF-02) y o
 
 ## Reglas y figuras
 
-- **RNF-07:** la ubicación se usa solo con permiso de la persona y solo para calcular distancias. Django no la guarda.
+- **RNF-07:** la ubicación se usa solo con permiso de la persona. Django la recibe únicamente para calcular distancias y no la guarda. Para el saludo, la app averigua el estado en el mismo teléfono ([ficha 0015](../../docs/decisiones/0015-ubicacion-y-saludo-del-visitante.md)).
 - **Tablas:** no tiene tablas propias. Usa el campo `ubicacion` de la tabla `restaurante` (Figura 22).
 - **Actividad y secuencia:** Figuras 7 y 18.

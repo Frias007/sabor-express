@@ -16,7 +16,7 @@ from ubicacion.punto import PedidoConPunto
 
 from .busqueda import buscar_restaurantes, top_de_lugares
 from .duenos import actualizar, registrar
-from .models import Categoria, EstadoRestaurante, Restaurante, TasaCambio
+from .models import Categoria, EstadoRestaurante, Restaurante
 from .serializadores import (
     CategoriaConLocales,
     PedidoDeBusqueda,
@@ -26,6 +26,7 @@ from .serializadores import (
     RestauranteResumido,
     TasaSerializador,
 )
+from .tasa import tasa_vigente
 
 
 def el_restaurante(consulta, id, dueno=None):
@@ -75,7 +76,7 @@ def perfil(request, id):
     restaurante = el_restaurante(Restaurante.objects.con_resumen(punto), id)
     contexto = {
         "ahora": timezone.now(),
-        "tasa": TasaCambio.objects.vigente(),
+        "tasa": tasa_vigente(),
         "usuario": request.user,
     }
     return Response(RestauranteCompleto(restaurante, context=contexto).data)
@@ -92,8 +93,8 @@ def categorias(request):
 
 @api_view(["GET"])
 def tasa(request):
-    """GET /tasa: cuántos bolívares vale hoy un dólar (RF-06)."""
-    vigente = TasaCambio.objects.vigente()
+    """GET /tasa: cuántos bolívares vale hoy un dólar y de dónde salió la tasa (RF-06)."""
+    vigente = tasa_vigente()
     if vigente is None:
         raise NotFound("Todavía no hay una tasa registrada.")
     return Response(TasaSerializador(vigente).data)

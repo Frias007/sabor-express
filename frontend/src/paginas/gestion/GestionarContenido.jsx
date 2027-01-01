@@ -17,7 +17,7 @@ import {
   quitarCategoria,
   registrarTasa,
 } from '../../lib/api.js'
-import { contar, enBolivares, enFecha, hoyEnVenezuela } from '../../lib/formatos.js'
+import { contar, enBolivares, enFecha, enTasa, hoyEnVenezuela } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 import { useEnvio } from '../../lib/useEnvio.js'
 import { useGuardado } from '../../lib/useGuardado.js'
@@ -114,13 +114,14 @@ function TasaDelDia() {
   return (
     <Tarjeta
       titulo="Tasa del día"
-      texto="Todos los precios en bolívares se calculan con la última tasa."
+      texto="Cada día se busca sola la tasa oficial del BCV. Si registras una a mano, hoy se usa esa."
     >
       <Esperando consulta={consulta} />
       {tasas.length > 0 && (
         <p className="mb-4 rounded-campo bg-gestion-suave px-4 py-3">
           Vigente: <strong className="font-semibold">{enBolivares(tasas[0].valor_bs)}</strong> por
           dólar
+          <span className="block text-sm text-tinta-suave">{enTasa(tasas[0])}</span>
         </p>
       )}
       <Formulario
@@ -128,8 +129,12 @@ function TasaDelDia() {
         alEnviar={registrar}
         boton="Registrar tasa de hoy"
         area="gestion"
-        // El campo empieza vacío: escribir algo es el cambio. «Guardado» es si la de hoy ya está.
-        guardado={{ hayCambios: valor.trim() !== '', existe: tasas[0]?.fecha === hoyEnVenezuela() }}
+        // El campo empieza vacío: escribir algo es el cambio. «Guardado» es si ya hay una de hoy
+        // escrita a mano; la automática no la guardó el administrador.
+        guardado={{
+          hayCambios: valor.trim() !== '',
+          existe: tasas[0]?.fecha === hoyEnVenezuela() && tasas[0].origen !== 'BCV',
+        }}
       >
         <Campo
           etiqueta="Bolívares por un dólar"
@@ -147,7 +152,9 @@ function TasaDelDia() {
           <li key={tasa.fecha} className="flex justify-between gap-4 py-2">
             <span>
               {enFecha(tasa.fecha)}
-              <span className="block text-tinta-suave">{tasa.persona}</span>
+              <span className="block text-tinta-suave">
+                {tasa.origen === 'BCV' ? 'BCV automática' : `Manual · ${tasa.persona}`}
+              </span>
             </span>
             <span className="shrink-0 font-medium">{enBolivares(tasa.valor_bs)}</span>
           </li>
