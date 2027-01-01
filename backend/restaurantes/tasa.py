@@ -34,7 +34,10 @@ class TasaRechazada(Exception):
 
 def leer_fuente():
     """Le pregunta a DolarApi y devuelve lo que contestó, todavía sin revisar."""
-    pedido = Request(FUENTE, headers={"Accept": "application/json", "User-Agent": "Mozilla/5.0"})
+    # Con el nombre que Python pone por defecto en «User-Agent», la fuente responde 403.
+    pedido = Request(
+        FUENTE, headers={"Accept": "application/json", "User-Agent": "tasa-del-dia/1.0"}
+    )
     with urlopen(pedido, timeout=LIMITE) as respuesta:
         # «Decimal» guarda el número tal cual. Con «float», 0,1 + 0,2 no da 0,3.
         return json.loads(respuesta.read(10_000), parse_float=Decimal, parse_int=Decimal)
