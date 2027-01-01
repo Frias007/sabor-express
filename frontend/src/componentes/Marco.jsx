@@ -131,10 +131,11 @@ export default function Marco() {
 
       <footer className="border-t border-borde bg-superficie">
         <p className="mx-auto max-w-6xl px-4 py-4 text-sm text-tinta-suave">
-          Esto es un prototipo. Los locales marcados «Ejemplo», sus reseñas y la tasa «de ejemplo»
-          son inventados, igual que las primeras opiniones de las recetas y quienes las firman. Las
-          fotos de los demás locales son provisionales. Lo que publiques con tu cuenta sí se guarda
-          y lo puede ver cualquiera.
+          Esto es un prototipo. Los locales marcados «Ejemplo» y sus reseñas son inventados, igual
+          que las primeras opiniones de las recetas y quienes las firman. Las fotos de los demás
+          locales son provisionales. Los precios en bolívares se calculan con la tasa oficial del
+          BCV, que tomamos de DolarApi, o con la que registre el equipo: cada menú dice cuál y de
+          qué día. Lo que publiques con tu cuenta sí se guarda y lo puede ver cualquiera.
         </p>
       </footer>
 

@@ -36,10 +36,10 @@ No piden cuenta y se pueden abrir en el navegador.
 | `GET /restaurantes/{id}` | El perfil, el menú en $ y Bs, la distancia y las coordenadas para la ruta | RF-05, RF-06, RF-08, RF-09 |
 | `GET /restaurantes/{id}/resenas` | Sus reseñas, de la más nueva a la más vieja | RF-07 |
 | `GET /categorias` | Los tipos de comida y cuántos locales visibles tiene cada uno (`locales`) | RF-02 |
-| `GET /tasa` | Cuántos bolívares vale un dólar, según la última tasa registrada | RF-06 |
+| `GET /tasa` | Cuántos bolívares vale un dólar, de qué día es la tasa y su `origen`: `BCV` o `MANUAL`. La primera visita del día la trae del BCV ([ficha 0014](../docs/decisiones/0014-tasa-del-dia-automatica.md)) | RF-06 |
 | `GET /restaurantes/sin-dueno` | Los publicados que su dueño todavía puede reclamar | RF-19 |
-| `GET /regiones` | Los estados que se eligen al registrarse, con su saludo | RF-10 |
-| `GET /saludo` | El saludo de quien pregunta: el de su región o, sin cuenta, el de Barinas | RF-25 |
+| `GET /regiones` | Los estados con su saludo: para registrarse y para saludar a quien no tiene cuenta | RF-10, RF-25 |
+| `GET /saludo` | El saludo de quien pregunta: el de su región o, sin cuenta, el de Barinas. La usan las versiones anteriores de la app | RF-25 |
 | `GET /recetas` | Recetas por nombre (`q`) y categoría (`categoria`), primero las mejor valoradas | RF-15 |
 | `GET /recetas/por-ingredientes?tengo=4,7` | Qué se puede cocinar y qué falta. `tengo` lleva los `id` de lo que hay en casa | RF-16, RN-07 |
 | `GET /recetas/{id}` | Ingredientes, preparación, opiniones, de cuál viene y sus versiones | RF-15, RF-18 |
@@ -116,7 +116,7 @@ Todas piden el rol ADMINISTRADOR (RNF-06).
 | `PUT /administracion/reclamos/{id}/estado` | `estado`: `APROBADO` o `RECHAZADO`. Al aprobarlo, el local cambia de dueño | RF-19, RF-22 |
 | `GET /administracion/resenas` | Las reportadas y las que están en revisión, con sus reportes | RF-23 |
 | `PUT /administracion/resenas/{id}/estado` | `estado`: `EN_REVISION` y después `PUBLICADA` u `OCULTA`, según la Figura 16 | RF-23, RN-04 |
-| `GET` o `POST /administracion/tasas` | El historial, o registrar la de hoy con `valor_bs`. Repetirla la corrige | RF-24, RF-06 |
+| `GET` o `POST /administracion/tasas` | El historial, o registrar la de hoy a mano con `valor_bs`. Reemplaza a la automática de ese día, y repetirla la corrige | RF-24, RF-06 |
 | `GET /administracion/categorias` | Las dos listas, con cuántos usan cada categoría | RF-24 |
 | `POST /administracion/categorias/{lista}` | Agregar una. La lista es `restaurantes` o `recetas` | RF-24 |
 | `PUT` o `DELETE /administracion/categorias/{lista}/{id}` | Cambiarle el nombre o quitarla, si nadie la usa | RF-24 |

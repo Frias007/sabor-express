@@ -25,7 +25,8 @@ El **promedio bayesiano** es un promedio que toma en cuenta cuántas opiniones h
 - **Horario del dueño:** se guarda la semana completa y se rechazan los turnos que se cruzan, también entre el domingo y el lunes.
 - **El dueño (`duenos.py`):** antes de cada cambio se comprueba que el local sea suyo. El nombre ya aprobado no cambia, para que nadie apruebe un local y termine viendo otro.
 - **Fotos (`fotos.py`):** Django revisa la foto, la guarda en Cloudinary y anota su enlace. Hasta 10 por local y 5 MB cada una ([ficha 0007](../../docs/decisiones/0007-api-de-gestion-y-fotos.md)).
-- **Precio en Bs:** precio en $ por la última tasa registrada, redondeado al céntimo.
+- **Precio en Bs:** precio en $ por la última tasa guardada, redondeado al céntimo.
+- **La tasa (`tasa.py`):** la primera visita del día que necesita precios la trae del BCV. Nadie espera más de dos segundos: si no llega, sirve la última ([ficha 0014](../../docs/decisiones/0014-tasa-del-dia-automatica.md)).
 
 Para RF-02 y RF-03, la distancia la calcula [ubicacion](../ubicacion/README.md) y las estrellas vienen de [resenas](../resenas/README.md).
 

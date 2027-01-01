@@ -204,7 +204,7 @@ class PlatoConBolivaresSerializador(PlatoSerializador):
 class TasaSerializador(serializers.ModelSerializer):
     class Meta:
         model = TasaCambio
-        fields = ["fecha", "valor_bs"]
+        fields = ["fecha", "valor_bs", "origen"]
 
 
 class RestauranteResumido(serializers.ModelSerializer):

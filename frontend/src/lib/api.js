@@ -5,7 +5,7 @@
 // que se guardan.
 
 import { avisarCambio } from './cambios.js'
-import { marcarLocal, marcarTasa } from './demo.js'
+import { marcarLocal } from './demo.js'
 import { ErrorDeLaApi } from './errores.js'
 import { leerDecimal } from './numeros.js'
 import { pedir } from './servidor.js'
@@ -90,13 +90,12 @@ export const obtenerCategorias = (_, senal) => consultarTipos('/categorias', sen
 export const obtenerCategoriasParaFiltrar = async (_, senal) =>
   (await obtenerCategorias(_, senal)).filter((tipo) => tipo.locales !== 0 && ayudaAElegir(tipo))
 
-export const obtenerTasa = async (_, senal) => marcarTasa(await consultar('/tasa', senal))
+/** Lleva su «origen»: «BCV», si la trajo sola el servidor, o «MANUAL». */
+export const obtenerTasa = (_, senal) => consultar('/tasa', senal)
 
 // --- Cuenta (RF-10, RF-14 y RF-25) ---
 
 export const obtenerRegiones = (_, senal) => consultar('/regiones', senal)
-
-export const obtenerSaludo = (_, senal) => consultar('/saludo', senal)
 
 /**
  * Le pregunta a Django quién es la persona y qué rol tiene ahora. Si el token ya no sirve,

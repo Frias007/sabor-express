@@ -289,16 +289,10 @@ describe('cómo se escribe cada pedido', () => {
     expect(pedidos[1].cuerpo.ingredientes.map(({ cantidad }) => cantidad)).toEqual(['1.50', 'mucho'])
   })
 
-  it('marca los locales y la tasa de ejemplo, y ninguno real', async () => {
-    respuestas = [
-      json(200, [{ nombre: 'El Budare' }, { nombre: 'Pizzas Doña Luna' }]),
-      json(200, { fecha: '2026-12-25', valor_bs: '500.00' }),
-      json(200, { fecha: '2027-01-02', valor_bs: '512.00' }),
-    ]
+  it('marca los locales de ejemplo, y ninguno real', async () => {
+    respuestas = [json(200, [{ nombre: 'El Budare' }, { nombre: 'Pizzas Doña Luna' }])]
     const locales = await api.obtenerTop({ cantidad: 5 })
     expect(locales.map(({ es_ejemplo }) => es_ejemplo)).toEqual([false, true])
-    expect((await api.obtenerTasa()).es_ejemplo).toBe(true)
-    expect((await api.obtenerTasa()).es_ejemplo).toBe(false)
   })
 })
 

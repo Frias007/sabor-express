@@ -16,7 +16,7 @@ Aquí está lo que hace el administrador: aprobar restaurantes y moderar comenta
 - **Los estados** solo avanzan por las flechas de las Figuras 15 y 16. Lo demás se rechaza.
 - **Un reclamo aprobado** entrega el local y rechaza los otros reclamos que esperaban: un local tiene un solo dueño. Queda anotado quién lo revisó.
 - **Una categoría en uso** no se quita, y dos no pueden llamarse igual, aunque cambien los acentos o el plural.
-- **La tasa** es una por día. Si se registra otra vez, se corrige.
+- **La tasa** es una por día y llega sola del BCV. Si el administrador registra una, reemplaza a la de ese día ([ficha 0014](../../docs/decisiones/0014-tasa-del-dia-automatica.md)).
 
 ## Reglas y figuras
 
@@ -35,6 +35,6 @@ Aquí está lo que hace el administrador: aprobar restaurantes y moderar comenta
 | 5 locales, con teléfono público, horario y 50 platos | **Reales**, de diciembre de 2026. Sin reseñas ni dueño: no se inventan opiniones sobre un negocio que existe |
 | 3 locales de ejemplo con sus reseñas, y 1 pendiente de aprobar | Inventados |
 | 11 recetas: 9 típicas y 2 de la comunidad | Las mismas del prototipo |
-| 14 cuentas y la tasa del día | Inventadas. Las cuentas no tienen contraseña: nadie puede entrar con ellas |
+| 14 cuentas y las tasas del 23 al 25 de diciembre de 2026 | Inventadas. Las cuentas no tienen contraseña: nadie puede entrar con ellas |
 
 Las fotos de los 5 locales reales están en Cloudinary y son provisionales. Los locales de ejemplo usan dibujos del frontend publicado en Netlify.

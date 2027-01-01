@@ -169,11 +169,13 @@ class ResenaReportada(ResenaSerializador):
 
 
 class TasaRegistrada(serializers.ModelSerializer):
-    persona = serializers.CharField(source="registrada_por.nombre")
+    """«persona» va vacía si la trajo el servidor."""
+
+    persona = serializers.CharField(source="registrada_por.nombre", default=None)
 
     class Meta:
         model = TasaCambio
-        fields = ["fecha", "valor_bs", "persona"]
+        fields = ["fecha", "valor_bs", "origen", "persona"]
 
 
 class CategoriaConUso(serializers.Serializer):

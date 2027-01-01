@@ -99,6 +99,12 @@ Jhonny aprobó los tres en cadena y su calendario el 31 de diciembre de 2026. Lo
 | **13 · Ajustes de experiencia de uso** | Un orden fijo para los tipos de comida, el buscador y los tipos fijos al bajar en Inicio, Restaurantes y Recetas, y el aviso «Sabor Express se actualizó ✓». Lo pidió Jhonny el 31 de diciembre | RF-01, RF-02, RF-15; RNF-01, RNF-02 | 31 dic | Terminado |
 | **14 · Aviso de actualizada, abajo** | En el teléfono, «Sabor Express se actualizó ✓» sale encima de la barra de secciones y no tapa el buscador fijo. Lo pidió Jhonny el 31 de diciembre | RNF-01, RNF-02 | 31 dic | Terminado |
 
+## Hilos después de publicar
+
+| Hilo | Qué deja listo | Requisitos | Fecha | Estado |
+|---|---|---|---|---|
+| **15 · Tasa, ubicación y saludo** | La tasa del BCV llega sola cada día, el Inicio ofrece usar la ubicación y el saludo cambia según el estado de quien no tiene cuenta. Lo pidió Jhonny el 1 de enero | RF-06, RF-08, RF-24, RF-25; RNF-07, RNF-12 | 1 ene | En revisión |
+
 ## Fase futura (no se programa ahora)
 
 Carrito, pedidos, delivery, notificaciones y pagos. El [diagrama de la extensión futura](../diagramas/extension-futura.png) muestra cómo entrarían en la base de datos.

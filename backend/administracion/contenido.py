@@ -10,7 +10,8 @@ from config.errores import Conflicto
 from config.pedidos import leer
 from recetas.models import CategoriaReceta, Receta
 from restaurantes.busqueda import palabras
-from restaurantes.models import Categoria, TasaCambio
+from restaurantes.models import Categoria, OrigenTasa, TasaCambio
+from restaurantes.tasa import tasa_vigente
 from usuarios.models import Region
 from usuarios.permisos import EsAdministrador
 from usuarios.serializadores import RegionSerializador
@@ -31,13 +32,18 @@ from .serializadores import (
 @api_view(["GET", "POST"])
 @permission_classes([EsAdministrador])
 def tasas(request):
-    """/administracion/tasas: el historial, o registrar la de hoy. Repetirla la corrige."""
+    """/administracion/tasas: el historial, o registrar la de hoy a mano.
+
+    Una por día: la manual reemplaza a la automática, y repetirla la corrige.
+    """
     if request.method == "GET":
+        tasa_vigente()  # Si falta la de hoy, la busca antes de mostrar la lista.
         todas = TasaCambio.objects.select_related("registrada_por").order_by("-fecha")
         return Response(TasaRegistrada(todas, many=True).data)
     datos = leer(PedidoDeTasa, request)
     tasa, nueva = TasaCambio.objects.update_or_create(
-        fecha=timezone.localdate(), defaults={**datos, "registrada_por": request.user}
+        fecha=timezone.localdate(),
+        defaults={**datos, "origen": OrigenTasa.MANUAL, "registrada_por": request.user},
     )
     return Response(TasaRegistrada(tasa).data, status=201 if nueva else 200)
 

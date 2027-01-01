@@ -2,16 +2,18 @@ import { IconSoup, IconTrophy, IconUser } from '@tabler/icons-react'
 import { useMemo, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router'
 import Acceso from '../componentes/Acceso.jsx'
+import AvisoUbicacion from '../componentes/AvisoUbicacion.jsx'
 import { BuscadorFijo, FilaFija } from '../componentes/BarraFija.jsx'
 import Boton from '../componentes/Boton.jsx'
 import Buscador from '../componentes/Buscador.jsx'
 import { Esperando } from '../componentes/Datos.jsx'
 import Pildoras from '../componentes/Pildoras.jsx'
+import Saludo from '../componentes/Saludo.jsx'
 import TarjetaRestaurante from '../componentes/TarjetaRestaurante.jsx'
 import {
   buscarRestaurantes,
+  conDatos,
   obtenerCategoriasParaFiltrar,
-  obtenerSaludo,
   obtenerTop,
 } from '../lib/api.js'
 import { conCambio } from '../lib/filtros.js'
@@ -20,10 +22,6 @@ import { espacioDe, useSesion } from '../lib/sesion.js'
 import { useUbicacion } from '../lib/ubicacion.js'
 import { useConsulta } from '../lib/useConsulta.js'
 import { volverALaLista } from '../lib/volverALaLista.js'
-
-// Sin cuenta no sabemos de dónde es la persona: Django la saluda como en Barinas, donde
-// comienza Sabor Express. Mientras contesta, el saludo es este.
-const SALUDO_DE_BARINAS = '¡Épale, llanero!'
 
 // Cuántos locales se ven de una vez; los demás salen con «Ver más locales».
 const DE_A_CUANTOS = 10
@@ -44,10 +42,8 @@ const TEXTO_POR_ROL = {
  */
 export default function Inicio() {
   const navegar = useNavigate()
-  const { punto } = useUbicacion()
+  const { punto, esPropia } = useUbicacion()
   const { usuario } = useSesion()
-  const { datos: region } = useConsulta(obtenerSaludo)
-  const saludo = (usuario?.region ?? region)?.saludo ?? SALUDO_DE_BARINAS
   const { datos: categorias = [] } = useConsulta(obtenerCategoriasParaFiltrar)
 
   const [parametros, setParametros] = useSearchParams()
@@ -87,8 +83,7 @@ export default function Inicio() {
 
       {/* El buscador va aparte, encima del hueco de abajo, para poder quedarse fijo al bajar. */}
       <div className="rounded-hoja bg-marca-suave p-5 pb-22 md:p-10 md:pb-27">
-        <h1 className="min-h-9 text-3xl font-bold">{saludo}</h1>
-        <p className="mt-1">¿Qué se te antoja hoy en Barinas?</p>
+        <Saludo />
       </div>
       <BuscadorFijo className="-mt-19 md:-mt-24" suelto="mx-5 md:mx-10">
         <Buscador alBuscar={buscar} />
@@ -103,6 +98,8 @@ export default function Inicio() {
           texto="Consigue recetas con lo que tienes en casa."
         />
       </div>
+
+      <AvisoUbicacion texto="¿Te mostramos lo que te queda más cerca?" className="mt-3" />
 
       <h2 className="mt-6 mb-2 text-xl font-semibold">Restaurantes</h2>
       <FilaFija>
@@ -128,12 +125,13 @@ export default function Inicio() {
               : restaurantes &&
                 (enTop ? 'Los mejor valorados' : contar(restaurantes.length, 'local', 'locales'))}
           </p>
-          {enTop && (
+          {/* La lista del Inicio va por valoración: con la ubicación, este enlace la ordena. */}
+          {(enTop || esPropia) && (
             <Link
-              to="/top"
+              to={enTop ? '/top' : conDatos('/restaurantes', { categoria, orden: 'cercania' })}
               className="-my-2.5 inline-flex min-h-11 items-center font-medium text-marca underline-offset-4 hover:underline"
             >
-              ¿Cómo se elige?
+              {enTop ? '¿Cómo se elige?' : 'Ver los más cercanos'}
             </Link>
           )}
         </div>

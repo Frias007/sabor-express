@@ -51,7 +51,8 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 | `version.js` | Avisa si se publicó una versión nueva con la app abierta, y cuando ya se actualizó ([ficha 0010](../docs/decisiones/0010-aviso-de-version-nueva.md)) |
 | `tiposDeComida.js` | El orden y el ícono de cada tipo de comida ([ficha 0012](../docs/decisiones/0012-orden-de-los-tipos-de-comida.md)) |
 | `useFijada.js`, `useAltoEnCss.js` y `volverALaLista.js` | La barra que se queda fija al bajar: cuándo lleva sombra, cuánto mide y cómo vuelve la lista a su comienzo ([ficha 0013](../docs/decisiones/0013-barra-fija-al-bajar.md)) |
-| `demo.js` | Dice qué locales y qué tasas son inventados. La base de datos no lo sabe |
+| `region.js` y `estados.js` | El saludo de quien no tiene cuenta y en qué estado está, calculado en el teléfono ([ficha 0015](../docs/decisiones/0015-ubicacion-y-saludo-del-visitante.md)) |
+| `demo.js` | Dice qué locales son inventados. La base de datos no lo sabe |
 
 **Buscar «pizza», paso a paso:** la pantalla llama a `buscarRestaurantes`. `api.js` arma la dirección `/restaurantes?q=pizza` y `servidor.js` la envía. Django busca en PostgreSQL y responde en JSON. React dibuja una tarjeta por cada local.
 
@@ -89,14 +90,14 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 ## Cómo se comporta en los casos que la ERS no detalla
 
 - **Orden:** gana la mejor nota, redondeada a un decimal. Si empatan, va primero el más cercano. También se puede ordenar por cercanía.
-- **Sin permiso de ubicación:** la distancia se mide desde la Plaza Bolívar de Barinas, y la pantalla dice «del centro». La ubicación solo se pide al tocar el botón. A Django le llega redondeada a una cuadra, solo para medir: no se guarda ni se comparte con nadie (RNF-07).
+- **Sin permiso de ubicación:** la distancia se mide desde la Plaza Bolívar de Barinas, y la pantalla dice «del centro». La ubicación solo se pide al tocar el botón; si la persona ya había dado permiso, se usa sola. A Django le llega redondeada a una cuadra, solo para medir: no se guarda ni se comparte con nadie (RNF-07).
 - **Local sin reseñas:** dice «Aún sin reseñas» en lugar de mostrar una nota, y no entra al Top. En los resultados cuenta como un 4,0, el punto de partida del promedio bayesiano.
 - **Rango de precio:** usa el precio promedio de los productos disponibles: hasta $10, de $10 a $15 y más de $15.
 - **Restaurantes en el Inicio:** al entrar está activo «Todos», en el orden de siempre. «Top» y cada tipo de comida cambian la lista ahí mismo, y al volver de un local sigue igual. Salen de 10 en 10, con «Ver más locales» ([ficha 0011](../docs/decisiones/0011-restaurantes-en-el-inicio.md)).
 - **Tipos de comida:** los del Inicio y los de Recetas comparten nombre, ícono y orden ([ficha 0012](../docs/decisiones/0012-orden-de-los-tipos-de-comida.md)). Los que agregue el administrador van al final. «Platos fuertes» no lleva botón en Inicio ni en Restaurantes, porque casi todos los locales lo tienen. Uno que hoy no venda ningún local no se muestra, para no llevar a una lista vacía; sale solo cuando un dueño lo marca en su panel.
 - **Barra fija:** en Inicio, Restaurantes y Recetas, el buscador y los tipos de comida se quedan arriba al bajar. Tocar un tipo devuelve la lista a su comienzo ([ficha 0013](../docs/decisiones/0013-barra-fija-al-bajar.md)).
 - **Moto:** Google Maps no ofrece rutas de moto en Venezuela, así que se abre la ruta de carro.
-- **Saludo sin cuenta:** el de Barinas, donde comienza la app. Con la sesión iniciada es el de la región de cada persona.
+- **Saludo sin cuenta:** el del estado que la persona elija; si no, el de donde está, si compartió su ubicación; y si no, el de Barinas. Con la sesión iniciada es el de la región de cada persona ([ficha 0015](../docs/decisiones/0015-ubicacion-y-saludo-del-visitante.md)).
 - **Una opinión por persona:** cada cuenta deja una sola reseña por local y una sola valoración por receta. Así nadie infla una nota.
 - **Nota de las recetas:** usa el mismo promedio bayesiano de los restaurantes.
 - **Recetas sin foto:** la tabla `receta` de la Figura 24 no tiene ese campo. Cada categoría se muestra con un ícono.
@@ -110,7 +111,7 @@ Las pantallas no saben de direcciones ni de tokens: solo llaman a funciones con 
 - **Dos administradores a la vez:** si otro decidió primero, la app lo dice y pone la lista al día.
 - **Nombre del local:** el dueño edita sus datos, menos el nombre que el administrador aprobó.
 - **Reseña oculta:** es una decisión final, como en la Figura 16. La persona que modera primero la pasa a «En revisión».
-- **Tasa del día:** si se registra dos veces el mismo día, se corrige la de hoy en lugar de duplicarla.
+- **Tasa del día:** llega sola del BCV, y el menú dice de dónde salió y de qué día es. Si el administrador registra una, reemplaza a la de hoy ([ficha 0014](../docs/decisiones/0014-tasa-del-dia-automatica.md)).
 - **Categoría en uso:** no se puede quitar mientras un local o una receta la tenga.
 
 ## Cuentas y permisos

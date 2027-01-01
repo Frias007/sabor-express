@@ -1,6 +1,6 @@
 import { useOutletContext } from 'react-router'
 import { obtenerTasa } from '../../lib/api.js'
-import { enBolivares, enDolares, enFecha } from '../../lib/formatos.js'
+import { enBolivares, enDolares, enTasa } from '../../lib/formatos.js'
 import { useConsulta } from '../../lib/useConsulta.js'
 
 /** Menú con precios en dólares y en bolívares, según la tasa del día (RF-06). */
@@ -13,8 +13,7 @@ export default function Menu() {
       <h2 className="text-xl font-semibold">Menú y precios</h2>
       {tasa && (
         <p className="mt-2 rounded-campo bg-destaque px-4 py-3 text-sm">
-          {tasa.es_ejemplo ? 'Tasa de ejemplo' : 'Tasa'} del {enFecha(tasa.fecha)}:{' '}
-          {enBolivares(tasa.valor_bs)} por dólar.
+          {enTasa(tasa)}: {enBolivares(tasa.valor_bs)} por dólar.
         </p>
       )}
       {productos.length === 0 && (

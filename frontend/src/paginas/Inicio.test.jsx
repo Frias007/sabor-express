@@ -1,7 +1,12 @@
 import { renderToString } from 'react-dom/server'
 import { StaticRouter } from 'react-router'
-import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { buscarRestaurantes, obtenerCategoriasParaFiltrar, obtenerTop } from '../lib/api.js'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import {
+  buscarRestaurantes,
+  obtenerCategoriasParaFiltrar,
+  obtenerRegiones,
+  obtenerTop,
+} from '../lib/api.js'
 import { ContextoSesion } from '../lib/sesion.js'
 import { ContextoUbicacion } from '../lib/ubicacion.js'
 import { useConsulta } from '../lib/useConsulta.js'
@@ -16,20 +21,28 @@ vi.mock('../componentes/TarjetaRestaurante.jsx', () => ({
 
 const punto = { lat: 8.6, lng: -70.2 }
 const locales = (cuantos) => Array.from({ length: cuantos }, (_, i) => ({ id: i + 1 }))
+const REGIONES = [
+  { id: 1, estado: 'Barinas', saludo: '¡Épale, barinés!' },
+  { id: 4, estado: 'Zulia', saludo: '¿Qué hubo, primo?' },
+]
 let pedidos
 
-function abrir(ruta, { cuantos = 8, atrasados = false } = {}) {
+function abrir(
+  ruta,
+  { cuantos = 8, atrasados = false, usuario = null, estado = 'sin-pedir' } = {},
+) {
   pedidos = new Map()
   useConsulta.mockImplementation((consultar, pedido) => {
     pedidos.set(consultar, pedido)
     if (consultar === obtenerCategoriasParaFiltrar) return { datos: [{ id: 6, nombre: 'Desayunos' }] }
     if (consultar === buscarRestaurantes || consultar === obtenerTop)
       return { datos: locales(cuantos), atrasados }
+    if (consultar === obtenerRegiones) return { datos: REGIONES }
     return {}
   })
   return renderToString(
-    <ContextoSesion value={{ usuario: null }}>
-      <ContextoUbicacion value={{ punto }}>
+    <ContextoSesion value={{ usuario }}>
+      <ContextoUbicacion value={{ punto, estado, esPropia: estado === 'activa' }}>
         <StaticRouter location={ruta}>
           <Inicio />
         </StaticRouter>
@@ -44,7 +57,10 @@ const activas = (pantalla) =>
   )
 const tarjetas = (pantalla) => pantalla.match(/«\d+[^»]*»/g) ?? []
 
+const titulo = (pantalla) => pantalla.match(/<h1[^>]*>(.*?)<\/h1>/)[1]
+
 beforeEach(() => vi.clearAllMocks())
+afterEach(() => vi.unstubAllGlobals())
 
 describe('los restaurantes en el Inicio (RF-02 a RF-04)', () => {
   it('al entrar está activo «Todos», por valoración y distancia', () => {
@@ -88,5 +104,51 @@ describe('los restaurantes en el Inicio (RF-02 a RF-04)', () => {
 
   it('si no hay locales, ofrece verlos todos', () => {
     expect(abrir('/?categoria=99', { cuantos: 0 })).toContain('Aún no hay locales aquí')
+  })
+})
+
+describe('el saludo (RF-25)', () => {
+  const INVITACION = 'Elige tu estado'
+
+  it('sin cuenta es el de Barinas, como está guardado hoy, y se puede cambiar', () => {
+    const pantalla = abrir('/')
+    expect(titulo(pantalla)).toBe('¡Épale, barinés!')
+    expect(pantalla.replaceAll('<!-- -->', '')).toContain('¿No eres de Barinas? Elige tu estado')
+  })
+
+  it('el estado elegido en el teléfono se recuerda', () => {
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify({ ...REGIONES[1], id: 4 }) })
+    expect(titulo(abrir('/'))).toBe('¿Qué hubo, primo?')
+  })
+
+  it('con cuenta es el de su estado, sin el enlace', () => {
+    vi.stubGlobal('localStorage', { getItem: () => JSON.stringify(REGIONES[1]) })
+    const pantalla = abrir('/', {
+      usuario: { nombre: 'Ana', rol: 'USUARIO', region: { estado: 'Lara', saludo: '¡Hola, guaro!' } },
+    })
+    expect(titulo(pantalla)).toBe('¡Hola, guaro!')
+    expect(pantalla).not.toContain(INVITACION)
+    expect(pedidos.has(obtenerRegiones)).toBe(false)
+  })
+})
+
+describe('la ubicación en el Inicio (RNF-07)', () => {
+  const PREGUNTA = '¿Te mostramos lo que te queda más cerca?'
+
+  it('a quien no la ha compartido, lo invita', () => {
+    const pantalla = abrir('/')
+    expect(pantalla).toContain(PREGUNTA)
+    expect(pantalla).toContain('Usar mi ubicación')
+    expect(pantalla).not.toContain('Ver los más cercanos')
+  })
+
+  it('no aparece mientras se revisa si ya había dado permiso', () => {
+    expect(abrir('/', { estado: 'revisando' })).not.toContain(PREGUNTA)
+  })
+
+  it('con la ubicación, ofrece los más cercanos del tipo elegido', () => {
+    const pantalla = abrir('/?categoria=6', { estado: 'activa' })
+    expect(pantalla).not.toContain(PREGUNTA)
+    expect(pantalla).toContain('href="/restaurantes?categoria=6&amp;orden=cercania"')
   })
 })

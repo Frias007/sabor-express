@@ -288,19 +288,35 @@ class ReclamoRestaurante(models.Model):
         return f"{self.usuario} reclama {self.restaurante}"
 
 
+class OrigenTasa(models.TextChoices):
+    """De dónde salió la tasa (ficha 0014)."""
+
+    BCV = "BCV", "BCV automática"
+    MANUAL = "MANUAL", "Manual"
+
+
 class TasaCambioQuerySet(models.QuerySet):
     def vigente(self):
-        """La última que registró el administrador, o None si todavía no hay ninguna."""
+        """La última que se guardó, o None si todavía no hay ninguna."""
         return self.order_by("-fecha").first()
 
 
 class TasaCambio(models.Model):
-    """Cuántos bolívares vale un dólar en una fecha (RF-06). La registra el administrador."""
+    """Cuántos bolívares vale un dólar en una fecha (RF-06).
+
+    La trae sola el servidor (tasa.py) o la registra el administrador. Hay una por día.
+    """
 
     fecha = models.DateField(unique=True)
     valor_bs = models.DecimalField("valor en Bs", max_digits=10, decimal_places=2)
+    origen = models.CharField(max_length=20, choices=OrigenTasa)
+    # Vacío: la trajo el servidor, no una persona.
     registrada_por = models.ForeignKey(
-        settings.AUTH_USER_MODEL, on_delete=models.PROTECT, related_name="tasas_registradas"
+        settings.AUTH_USER_MODEL,
+        on_delete=models.PROTECT,
+        null=True,
+        blank=True,
+        related_name="tasas_registradas",
     )
 
     objects = TasaCambioQuerySet.as_manager()
@@ -314,6 +330,12 @@ class TasaCambio(models.Model):
                 condition=Q(valor_bs__gt=0),
                 name="tasa_valor_positivo",
                 violation_error_message="La tasa debe ser mayor que cero.",
+            ),
+            models.CheckConstraint(
+                condition=Q(origen=OrigenTasa.BCV, registrada_por__isnull=True)
+                | Q(origen=OrigenTasa.MANUAL, registrada_por__isnull=False),
+                name="tasa_con_su_origen",
+                violation_error_message="Una tasa manual debe decir quién la registró.",
             ),
         ]
 

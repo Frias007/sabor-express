@@ -6,7 +6,8 @@ Aquí está lo que explica el proyecto: cómo trabajamos, por qué elegimos cada
 |---|---|
 | [REGLAS_DEL_EQUIPO.md](REGLAS_DEL_EQUIPO.md) | Cómo se hace, se revisa y se termina cada cambio |
 | [decisiones/](decisiones/README.md) | Una ficha por cada decisión importante y su porqué |
-| [diagramas/](diagramas/README.md) | Las figuras que cambiaron con la base de datos, al día |
+| [diagramas/](diagramas/README.md) | Las figuras que cambiaron después de la Entrega 2, al día |
+| [requisitos/](requisitos/README.md) | Lo que cambió en el texto de la ERS, con su porqué |
 | [diseno/](diseno/README.md) | Colores, letra, esquinas y espacios de la app, y cómo se escriben sus textos |
 | [fases/](fases/README.md) | El plan de las fases 0 a 8, con fechas y avance |
 | [pruebas/](pruebas/README.md) | Cada requisito, cómo se probó y su resultado |

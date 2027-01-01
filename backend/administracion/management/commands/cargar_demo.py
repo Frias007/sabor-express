@@ -28,6 +28,7 @@ from restaurantes.models import (
     Categoria,
     FotoRestaurante,
     HorarioRestaurante,
+    OrigenTasa,
     Producto,
     ReclamoRestaurante,
     Restaurante,
@@ -69,7 +70,7 @@ class Command(BaseCommand):
         self.usuarios = {fila["correo"]: self.crear_usuario(fila) for fila in leer("usuarios")}
         for fila in leer("tasas"):
             fila["registrada_por"] = self.usuarios[fila["registrada_por"]]
-            guardar(TasaCambio, **fila)
+            guardar(TasaCambio, origen=OrigenTasa.MANUAL, **fila)
 
         categorias = leer("categorias")
         self.categorias = {

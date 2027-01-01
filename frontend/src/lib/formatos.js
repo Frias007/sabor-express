@@ -41,6 +41,13 @@ export function enFecha(fecha) {
   )
 }
 
+/** De dónde salió la tasa y de qué día es: «Tasa BCV del 2 de enero de 2027». */
+export function enTasa({ origen, fecha }) {
+  if (origen === 'BCV') return `Tasa BCV del ${enFecha(fecha)}`
+  if (origen === 'MANUAL') return `Tasa registrada por el equipo el ${enFecha(fecha)}`
+  return `Tasa del ${enFecha(fecha)}`
+}
+
 /** La fecha de hoy en Venezuela, «2026-12-31», como la guarda Django. */
 export const hoyEnVenezuela = () =>
   new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Caracas' }).format(new Date())
