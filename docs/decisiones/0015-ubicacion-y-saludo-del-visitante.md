@@ -50,7 +50,7 @@ El código está en `frontend/src/lib/estados.js` y `frontend/src/lib/region.js`
 
 ## Consecuencias
 
-- **La ubicación ahora tiene dos usos,** no uno: medir distancias y elegir el saludo. RNF-07, en la ERS, dice «únicamente para calcular distancias». El permiso es el mismo y el segundo uso no sale del teléfono, pero la frase de la ERS queda corta. Cambiarla lo decide Jhonny.
+- **La ubicación ahora tiene dos usos,** no uno: medir distancias y elegir el saludo. El permiso es el mismo, y el segundo uso no sale del teléfono. RNF-07 decía «únicamente para calcular distancias», así que Jhonny aprobó ese mismo día ponerlo al día: ahora dice «únicamente para calcular distancias y elegir el saludo de su estado» ([Cambios en la ERS](../requisitos/README.md)).
 - **Solo hay siete saludos.** Quien está en un estado sin saludo, como Carabobo, recibe el de Barinas. Cuando el administrador agregue el estado en su panel (RF-24), empieza a funcionar solo.
 - **Cerca de un límite puede equivocarse** por uno o dos kilómetros, porque el mapa está simplificado. El este de Caracas, como Petare, es del estado Miranda. Para eso está «Elige tu estado».
 - **En el iPhone,** Safari puede no decir que el permiso ya estaba dado. En ese caso sale la tarjeta y basta un toque.

@@ -1,0 +1,32 @@
+digraph D {
+  graph [rankdir=LR, splines=polyline, nodesep=0.35, ranksep=0.75, pad=0.12, fontname="Inter", fontsize=13, newrank=true]
+  node  [shape=box3d, style=filled, fillcolor="#F5F8FC", color="#2F5D8A", penwidth=1.3, fontname="Inter", fontsize=12, margin="0.12,0.08"]
+  edge  [color="#4D4D4D", penwidth=1.3, arrowsize=0.75, fontname="Inter", fontsize=11, fontcolor="#262626"]
+
+  dev [label=<<TABLE BORDER="0" CELLSPACING="3" CELLPADDING="2"><TR><TD><B>Dispositivo del usuario</B></TD></TR><TR><TD><FONT POINT-SIZE="11" COLOR="#4D4D4D">teléfono o computadora</FONT></TD></TR><TR><TD BORDER="1" COLOR="#3A3A3A" BGCOLOR="#FFFFFF" CELLPADDING="5"><FONT POINT-SIZE="10" COLOR="#6B6B6B">«artefacto»</FONT><BR/>Navegador web<BR/>con Sabor Express (PWA)</TD></TR></TABLE>>]
+  net [label=<<TABLE BORDER="0" CELLSPACING="3" CELLPADDING="2"><TR><TD><B>Netlify</B></TD></TR><TR><TD><FONT POINT-SIZE="11" COLOR="#4D4D4D">servidor web (CDN)</FONT></TD></TR><TR><TD BORDER="1" COLOR="#3A3A3A" BGCOLOR="#FFFFFF" CELLPADDING="5"><FONT POINT-SIZE="10" COLOR="#6B6B6B">«artefacto»</FONT><BR/>Frontend React<BR/>(archivos compilados)</TD></TR></TABLE>>]
+  ren [label=<<TABLE BORDER="0" CELLSPACING="3" CELLPADDING="2"><TR><TD><B>Render</B></TD></TR><TR><TD><FONT POINT-SIZE="11" COLOR="#4D4D4D">servidor de aplicaciones</FONT></TD></TR><TR><TD BORDER="1" COLOR="#3A3A3A" BGCOLOR="#FFFFFF" CELLPADDING="5"><FONT POINT-SIZE="10" COLOR="#6B6B6B">«artefacto»</FONT><BR/>Backend Django<BR/>+ Django REST Framework</TD></TR></TABLE>>]
+  sup [label=<<TABLE BORDER="0" CELLSPACING="3" CELLPADDING="2"><TR><TD><B>Supabase</B></TD></TR><TR><TD><FONT POINT-SIZE="11" COLOR="#4D4D4D">servidor de base de datos</FONT></TD></TR><TR><TD BORDER="1" COLOR="#3A3A3A" BGCOLOR="#FFFFFF" CELLPADDING="5"><FONT POINT-SIZE="10" COLOR="#6B6B6B">«artefacto»</FONT><BR/>PostgreSQL<BR/>+ PostGIS</TD></TR></TABLE>>]
+
+  subgraph cluster_ext {
+    label=<<B>Servicios externos</B>>; labeljust=l; labelloc=b; style="rounded,dashed"; color="#8C8C8C"; penwidth=1.2; margin=10;
+    node [fillcolor="#F7F7F7", color="#6B6B6B"]
+    gm  [label=<<B>Google Maps</B><BR/><FONT POINT-SIZE="11">rutas</FONT>>]
+    osm [label=<<B>OpenStreetMap</B><BR/><FONT POINT-SIZE="11">mapas</FONT>>]
+    cl  [label=<<B>Cloudinary</B><BR/><FONT POINT-SIZE="11">fotos</FONT>>]
+    bcv [label=<<B>DolarApi</B><BR/><FONT POINT-SIZE="11">tasa del BCV</FONT>>]
+  }
+  gh [label=<<B>GitHub</B><BR/><FONT POINT-SIZE="11">repositorio del código</FONT>>, fillcolor="#FFFFFF", color="#3A3A3A"]
+
+  dev -> net [label=<<B>1.</B> descarga la app<BR/>(HTTPS)>]
+  dev -> ren [label=<<B>2.</B> solicita datos<BR/>(API REST, HTTPS)>]
+  ren -> sup [label=<<B>3.</B> consultas SQL<BR/>(conexión segura)>]
+  ren -> cl  [label="guarda fotos"]
+  ren -> bcv [headlabel="consulta la tasa", labeldistance=8, labelangle=18]
+  dev -> osm [label="carga mapas"]
+  dev -> gm  [label="abre rutas"]
+  net -> gh  [dir=back, style=dashed, label="publica cada\nactualización"]
+  ren -> gh  [dir=back, style=dashed]
+  { rank=same; net; ren }
+  { rank=same; gh; sup }
+}

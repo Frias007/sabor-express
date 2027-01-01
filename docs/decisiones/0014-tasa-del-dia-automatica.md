@@ -3,7 +3,7 @@
 - **Fecha:** 1 de enero de 2027. Jhonny lo pidió ese día.
 - **Estado:** aceptada al unir el pull request del Hilo 15.
 - **Requisitos:** RF-06 (precios en $ y Bs), RF-24 (gestionar contenido), RNF-05 (disponible) y RNF-08 (rechaza datos inválidos).
-- **Figuras:** cambian la 11 y la 22, en `TasaCambio` / `tasa_cambio`. Las demás quedan iguales. Completa la [ficha 0003](0003-modelo-de-datos.md).
+- **Figuras:** cambian la 11 y la 22, en `TasaCambio` / `tasa_cambio`, y la 19 y la 21, que ahora muestran DolarApi entre los servicios externos. Las demás quedan iguales. El texto de la ERS que lo nombra está en [Cambios en la ERS](../requisitos/README.md). Completa la [ficha 0003](0003-modelo-de-datos.md).
 
 ## Contexto: qué necesitamos
 
